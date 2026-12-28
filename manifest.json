@@ -1,9 +1,16 @@
 {
   "name": "ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.), ಕೆಳಗನಹಳ್ಳಿ",
   "short_name": "Valmiki Sanga",
-  "start_url": "./index.html",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#FDFBF7",
+  "background_color": "#5A060E",
   "theme_color": "#7D0A14",
-  "lang": "kn"
+  "lang": "kn",
+  "icons": [
+    {
+      "src": "assets/valme4main.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    }
+  ]
 }

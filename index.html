@@ -2,192 +2,301 @@
 <html lang="kn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#7D0A14" />
   <title>ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.), ಕೆಳಗನಹಳ್ಳಿ</title>
+  <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <div id="status-banner" class="banner hidden"></div>
+<div id="toast" class="toast"></div>
 
-  <!-- 1. LAUNCH SCREEN -->
-  <section id="launch-view" class="auth-screen">
-    <div class="auth-card center">
-      <div class="emblem">🏹</div>
-      <p class="invocation">|| ಶ್ರೀ ದೇವಮ್ಮ ಭೈರವೇಶ್ವರ ಸ್ವಾಮಿ ಪ್ರಸನ್ನ ||</p>
-      <h1 class="sangha-title">ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.), ಕೆಳಗನಹಳ್ಳಿ</h1>
-      <p class="subtitle">ರಾವಂದೂರು ಹೋಬಳಿ, ಪಿರಿಯಾಪಟ್ಟಣ ತಾ||, ಮೈಸೂರು ಜಿಲ್ಲೆ • ಪಿನ್: 571108</p>
-      <p class="meta-line">ನೋಂದಣಿ ಸಂಖ್ಯೆ: KRN-4-00093-2026-27 • ಟ್ರಸ್ಟ್ ದಿನಾಂಕ: 12-11-2026</p>
-      <div class="launch-actions">
-        <button id="btn-show-login" class="btn primary full">ಲಾಗಿನ್ (Login)</button>
-        <button id="btn-show-register" class="btn secondary full">ಮೊದಲ ಬಾರಿ ಲಾಗಿನ್? ನೋಂದಣಿ ಮಾಡಿ (Register)</button>
-      </div>
+<!-- FRONT / LAUNCH UI (MATCHING 501889_2.png) -->
+<section id="authView" class="front-screen">
+  <div class="front-frame">
+    <div class="front-top-invocation">
+      <span class="diya">🪔</span>
+      <p>|| ಶ್ರೀ ದೇವಮ್ಮ ಭೈರವೇಶ್ವರ ಸ್ವಾಮಿ ಪ್ರಸನ್ನ ||</p>
+      <span class="diya">🪔</span>
     </div>
-  </section>
 
-  <!-- 2. REGISTER SCREEN (DROPDOWN + OPTIONAL CUSTOM NAME) -->
-  <section id="register-view" class="auth-screen hidden">
-    <div class="auth-card">
-      <h2>ಹೊಸ ಸದಸ್ಯರ ನೋಂದಣಿ</h2>
-      <p class="subtitle">ಪಟ್ಟಿಯಿಂದ ನಿಮ್ಮ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ (ಅಥವಾ ಹೊಸ ಹೆಸರು ನಮೂದಿಸಿ), ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.</p>
-      <form id="register-form">
-        <label>ಪೂರ್ಣ ಹೆಸರು (Select Name)</label>
-        <select id="reg-member-select">
-          <option value="">-- ಹೆಸರು ಆಯ್ಕೆಮಾಡಿ --</option>
-          <option value="__custom__">+ ಹೊಸ ಹೆಸರು ನಮೂದಿಸಿ (Other / New Member)</option>
-        </select>
+    <div class="front-seal-wrap">
+      <img
+        src="assets/valme4main.jpg"
+        onerror="this.src='assets/hero.svg'"
+        alt="ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ ಲಾಂಛನ"
+        class="front-seal-img"
+      />
+    </div>
 
-        <div id="reg-custom-name-wrap" class="hidden">
-          <label>ಹೊಸ ಪೂರ್ಣ ಹೆಸರು (Custom Full Name)</label>
-          <input id="reg-name" type="text" placeholder="ಉದಾ: ಶ್ರೀ ಲೋಹಿತ್ ಕುಮಾರ್.ಕೆ.ಕೆ" />
+    <div class="front-meta">
+      <h1>ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.)</h1>
+      <p class="front-addr">ಕೆಳಗನಹಳ್ಳಿ, ಪಿರಿಯಾಪಟ್ಟಣ ತಾಲ್ಲೂಕು, ಮೈಸೂರು ಜಿಲ್ಲೆ</p>
+      <p class="front-reg">ನೋಂದಣಿ ಸಂಖ್ಯೆ: KRN-4-00093-2026-27 • ಪಿನ್: 571108</p>
+    </div>
+
+    <div class="front-card">
+      <!-- Primary Front Actions -->
+      <div id="frontActionButtons">
+        <button type="button" id="btnFrontLogin" class="front-btn-primary">
+          <span class="bow-ico">🏹</span>
+          <span>ಲಾಗಿನ್ (Login)</span>
+        </button>
+        <button type="button" id="btnFrontRegister" class="front-btn-secondary">
+          ಮೊದಲ ಬಾರಿ ಲಾಗಿನ್? ನೋಂದಣಿ ಮಾಡಿ (Register)
+        </button>
+        <p class="front-tagline">ಸಂಘಟನೆಯೇ ಶಕ್ತಿ • ಯುವ ಶಕ್ತಿಯೇ ಪ್ರಗತಿ</p>
+      </div>
+
+      <!-- Password-Only Login Form (NO OTP) -->
+      <div id="loginCard" class="auth-panel hidden">
+        <div class="panel-head">
+          <h3>ಸದಸ್ಯರ ಲಾಗಿನ್ (Password Only)</h3>
+          <button type="button" class="mini-back" data-back-front>← ಮುಖಪುಟ</button>
         </div>
-
-        <label>ಇಮೇಲ್ ವಿಳಾಸ (Email Address)</label>
-        <input id="reg-email" type="email" placeholder="example@gmail.com" required />
-
+        <label>ನಿಮ್ಮ ಹೆಸರು ಆಯ್ಕೆ ಮಾಡಿ</label>
+        <select id="loginMemberSelect"></select>
         <label>ಪಾಸ್‌ವರ್ಡ್ (Password)</label>
-        <input id="reg-password" type="password" placeholder="ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳು" minlength="6" required />
-
-        <button type="submit" class="btn primary full">ನೋಂದಣಿ ಮಾಡಿ (Register)</button>
-        <button type="button" class="btn ghost full back-to-launch">← ಹಿಂದಕ್ಕೆ (Back)</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- 3. LOGIN SCREEN (DROPDOWN + PASSWORD ONLY, NO OTP) -->
-  <section id="login-view" class="auth-screen hidden">
-    <div class="auth-card">
-      <h2>ಸದಸ್ಯರ ಲಾಗಿನ್</h2>
-      <p class="subtitle">ಪಾಸ್‌ವರ್ಡ್ ಮೂಲಕ ಮಾತ್ರ ಲಾಗಿನ್ (OTP ಇಲ್ಲ).</p>
-
-      <label>ನಿಮ್ಮ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ (Select Name)</label>
-      <select id="login-member-select">
-        <option value="">-- ಹೆಸರು ಆಯ್ಕೆಮಾಡಿ --</option>
-      </select>
-
-      <label>ಪಾಸ್‌ವರ್ಡ್ (Password)</label>
-      <input id="login-password" type="password" placeholder="ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ" autocomplete="current-password" />
-
-      <button id="btn-password-login" type="button" class="btn primary full">ಲಾಗಿನ್ ಮಾಡಿ (Login)</button>
-      <button id="btn-show-forgot" type="button" class="btn link full">ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ? (Forgot Password)</button>
-      <button type="button" class="btn ghost full back-to-launch">← ಹಿಂದಕ್ಕೆ (Back)</button>
-    </div>
-  </section>
-
-  <!-- 4. FORGOT PASSWORD SCREEN (ADMIN APPROVAL FLOW) -->
-  <section id="forgot-view" class="auth-screen hidden">
-    <div class="auth-card">
-      <h2>ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ವಿನಂತಿ</h2>
-      <p class="subtitle">ನಿಮ್ಮ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ ಅಡ್ಮಿನ್ ಅನುಮೋದನೆಗೆ ವಿನಂತಿ ಕಳುಹಿಸಿ.</p>
-
-      <label>ನಿಮ್ಮ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ</label>
-      <select id="forgot-member-select">
-        <option value="">-- ಹೆಸರು ಆಯ್ಕೆಮಾಡಿ --</option>
-      </select>
-
-      <button id="btn-request-reset" type="button" class="btn primary full">ಅಡ್ಮಿನ್ ಅನುಮೋದನೆಗೆ ವಿನಂತಿಸಿ</button>
-
-      <div id="approved-reset-box" class="hidden" style="margin-top: 1rem;">
-        <p class="badge success-badge">ಅಡ್ಮಿನ್ ಅನುಮೋದಿಸಿದ್ದಾರೆ!</p>
-        <button id="btn-send-reset-link" type="button" class="btn success full">Reset ಲಿಂಕ್ ಇಮೇಲ್‌ಗೆ ಕಳುಹಿಸಿ</button>
+        <input type="password" id="loginPasswordInput" placeholder="ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ" autocomplete="current-password" />
+        <button type="button" id="btnLoginSubmit" class="front-btn-primary">ಲಾಗಿನ್ ಮಾಡಿ (Login)</button>
+        <button type="button" id="btnShowForgot" class="link-btn">ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ? (Admin Approval Reset)</button>
       </div>
 
-      <button id="btn-back-to-login" type="button" class="btn ghost full">← ಲಾಗಿನ್‌ಗೆ ಹಿಂದಿರುಗಿ</button>
+      <!-- Register Form -->
+      <div id="registerCard" class="auth-panel hidden">
+        <div class="panel-head">
+          <h3>ಮೊದಲ ಬಾರಿ ನೋಂದಣಿ (20 ಸದಸ್ಯರು)</h3>
+          <button type="button" class="mini-back" data-back-front>← ಮುಖಪುಟ</button>
+        </div>
+        <label>ಸಂಸ್ಥಾಪಕ ಸದಸ್ಯರ ಹೆಸರು ಆಯ್ಕೆ ಮಾಡಿ</label>
+        <select id="regMemberSelect"></select>
+        <div id="regCustomNameWrap" class="hidden">
+          <label>ಹೊಸ ಪೂರ್ಣ ಹೆಸರು</label>
+          <input type="text" id="regCustomNameInput" placeholder="ಹೊಸ ಸದಸ್ಯರ ಹೆಸರು" />
+        </div>
+        <label>ಇಮೇಲ್ ವಿಳಾಸ (Email)</label>
+        <input type="email" id="regEmailInput" placeholder="example@gmail.com" required />
+        <label>ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (10 ಅಂಕಿ)</label>
+        <input type="tel" id="regMobileInput" maxlength="10" placeholder="ಉದಾ: 9902763780" />
+        <label>ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ (ಕನಿಷ್ಠ 6 ಅಕ್ಷರ)</label>
+        <input type="password" id="regPasswordInput" minlength="6" placeholder="ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ" required />
+        <button type="button" id="btnRegisterSubmit" class="front-btn-primary">ನೋಂದಣಿ ಮಾಡಿ (Register)</button>
+      </div>
+
+      <!-- Forgot Password -> Admin Approval -->
+      <div id="forgotCard" class="auth-panel hidden">
+        <div class="panel-head">
+          <h3>ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ವಿನಂತಿ</h3>
+          <button type="button" class="mini-back" data-back-front>← ಲಾಗಿನ್</button>
+        </div>
+        <label>ನಿಮ್ಮ ಹೆಸರು ಆಯ್ಕೆ ಮಾಡಿ</label>
+        <select id="forgotMemberSelect"></select>
+        <button type="button" id="btnRequestReset" class="front-btn-primary">ಅಡ್ಮಿನ್ ಅನುಮೋದನೆಗೆ ವಿನಂತಿಸಿ</button>
+        <div id="approvedResetBox" class="hidden" style="margin-top:8px;">
+          <span class="status-pill st-approved">ಅಡ್ಮಿನ್ ಅನುಮೋದಿಸಿದ್ದಾರೆ</span>
+          <button type="button" id="btnSendResetLink" class="front-btn-secondary" style="margin-top:8px;">Reset ಲಿಂಕ್ ಇಮೇಲ್‌ಗೆ ಕಳುಹಿಸಿ</button>
+        </div>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 5. MAIN APP DASHBOARD -->
-  <div id="app-view" class="app-layout hidden">
-    <aside class="sidebar">
-      <div class="brand" id="btn-brand-home" title="ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ">
-        <span class="brand-icon">🏹</span>
-        <div class="brand-text">
-          <div class="brand-name">ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.)</div>
-          <div class="brand-sub">ಕೆಳಗನಹಳ್ಳಿ • 571108</div>
-        </div>
-      </div>
-
-      <nav class="nav-menu">
-        <button class="nav-btn active" data-tab="tab-events">📅 ಕಾರ್ಯಕ್ರಮಗಳು</button>
-        <button class="nav-btn" data-tab="tab-completed">✅ ನಡೆದ ಸಭೆಗಳು</button>
-        <button class="nav-btn" data-tab="tab-trustees">👥 ಸಂಸ್ಥಾಪಕ ಟ್ರಸ್ಟಿಗಳು (20)</button>
-        <button id="nav-admin-btn" class="nav-btn hidden" data-tab="tab-admin">🛡️ ಅಡ್ಮಿನ್ ಅನುಮೋದನೆ</button>
-      </nav>
-
-      <div class="user-footer">
-        <div id="current-user-name" class="user-name"></div>
-        <div id="current-user-role-title" class="muted" style="color:#cbd5e1;font-size:0.8rem;"></div>
-        <div id="current-user-role" class="user-role badge" style="margin-top:0.35rem;"></div>
-        <button id="btn-logout" class="btn secondary small full" style="margin-top:0.6rem;">ಲಾಗ್ ಔಟ್</button>
-      </div>
-    </aside>
-
-    <main class="main-content">
-      <!-- Tab 1: ಕಾರ್ಯಕ್ರಮಗಳು -->
-      <section id="tab-events" class="tab-panel">
-        <div class="card">
-          <h2>ಕಾರ್ಯಕ್ರಮಗಳು — ಮಾಸಿಕ ಸಭೆ ವೇಳಾಪಟ್ಟಿ</h2>
-          <p class="muted">ಪ್ರತಿ ತಿಂಗಳ 10ರಂದು ಸಂಜೆ 7:00 ಗಂಟೆಗೆ • ಸ್ಥಳ: ದೇವನ ಮನೆ • ಮಾಸಿಕ ಉಳಿತಾಯ: ₹100 (ದಂಡ ₹125)</p>
-          <div id="masika-sabe-tree" class="tree-container"></div>
-        </div>
-      </section>
-
-      <!-- Tab 2: ನಡೆದ ಸಭೆಗಳು -->
-      <section id="tab-completed" class="tab-panel hidden">
-        <div class="card">
-          <h2>ನಡೆದ ಸಭೆಗಳು (Completed Sabe)</h2>
-          <form id="completed-sabe-form" class="sabe-form">
-            <div class="grid-2">
-              <div>
-                <label>ವರ್ಷ</label>
-                <input id="sabe-year" type="number" value="2026" required />
-              </div>
-              <div>
-                <label>ತಿಂಗಳು (1-12)</label>
-                <input id="sabe-month" type="number" min="1" max="12" value="12" required />
-              </div>
-            </div>
-            <div class="grid-2">
-              <div>
-                <label>ದಿನಾಂಕ</label>
-                <input id="sabe-date" type="date" required />
-              </div>
-              <div>
-                <label>ಸ್ಥಳ</label>
-                <input id="sabe-location" type="text" value="ದೇವನ ಮನೆ" required />
-              </div>
-            </div>
-            <label>ಸಭೆಯ ಸಾರಾಂಶ / ನಿರ್ಣಯಗಳು</label>
-            <textarea id="sabe-summary" rows="3" placeholder="ಸಭೆಯ ಪ್ರಮುಖ ವಿಷಯಗಳನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ..." required></textarea>
-            <button type="submit" class="btn primary">ಅಪ್‌ಡೇಟ್ ಉಳಿಸಿ</button>
-          </form>
-        </div>
-
-        <div class="card" style="margin-top:1rem;">
-          <h3>ಹಿಂದಿನ ಸಭೆಗಳ ದಾಖಲೆ</h3>
-          <div id="completed-sabe-list"></div>
-        </div>
-      </section>
-
-      <!-- Tab 3: ಸಂಸ್ಥಾಪಕ ಟ್ರಸ್ಟಿಗಳು -->
-      <section id="tab-trustees" class="tab-panel hidden">
-        <div class="card">
-          <h2>ಸಂಸ್ಥಾಪಕ ಟ್ರಸ್ಟಿಗಳು ಮತ್ತು ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ (20 ಸದಸ್ಯರು)</h2>
-          <p class="muted">ನೋಂದಣಿ ಸಂಖ್ಯೆ: KRN-4-00093-2026-27 • ಬ್ಯಾಂಕ್ ಜಂಟಿ ಖಾತೆ: ಬ್ಯಾಂಕ್ ಆಫ್ ಬರೋಡ (ರಾವಂದೂರು ಶಾಖೆ) — ಗೌರವಾಧ್ಯಕ್ಷರು, ಅಧ್ಯಕ್ಷರು ಮತ್ತು ಖಜಾಂಚಿ</p>
-          <div id="trustees-list"></div>
-        </div>
-      </section>
-
-      <!-- Tab 4: Admin Approvals -->
-      <section id="tab-admin" class="tab-panel hidden">
-        <div class="card">
-          <h2>ಅಡ್ಮಿನ್ ಅನುಮೋದನೆ — ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ವಿನಂತಿಗಳು</h2>
-          <div id="admin-requests-list"></div>
-        </div>
-      </section>
-    </main>
+<!-- MAIN APP SHELL (AFTER LOGIN) -->
+<div id="mainApp" class="app-shell hidden">
+  <div id="adminNotifBar" class="notif-bar hidden">
+    <span id="adminNotifText">🔔 ಅನುಮೋದನೆಗೆ ಬಾಕಿ ಇವೆ</span>
+    <button class="btn btn-gold btn-sm" id="btnOpenQueueFromBar">ಪರಿಶೀಲಿಸಿ</button>
   </div>
 
-  <script src="app.js"></script>
+  <header class="header">
+    <div class="header-motto">|| ಶ್ರೀ ದೇವಮ್ಮ ಭೈರವೇಶ್ವರ ಸ್ವಾಮಿ ಪ್ರಸನ್ನ ||</div>
+    <div class="header-row">
+      <img src="assets/logo.png" onerror="this.src='assets/logo.svg'" alt="Sanga Logo" class="logo-img" />
+      <div class="header-title">
+        <h1>ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.)</h1>
+        <p>ಕೆಳಗನಹಳ್ಳಿ | ನೋಂ. ಸಂ: KRN-4-00093-2026-27</p>
+      </div>
+      <div id="headerActions" class="header-actions">
+        <button class="icon-btn" id="btnAdminBell" title="Admin Approvals">
+          🔔<span id="pendingBadge" class="badge hidden">0</span>
+        </button>
+        <button class="icon-btn" id="btnProfileMenu" title="Member Profile">
+          <img id="headerAvatar" src="assets/logo.svg" alt="Profile" />
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- TAB 1: HOME -->
+    <section id="tab-home">
+      <div class="hero-card">
+        <img src="assets/valme4main.jpg" onerror="this.src='assets/hero.svg'" alt="Main Sanga Image" class="hero-img" />
+        <div class="hero-body">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <div>
+              <div class="muted">ನಮಸ್ಕಾರ,</div>
+              <div id="dashUserName" style="font-size:15px; font-weight:700; color:var(--maroon);"></div>
+              <div id="dashUserRole" class="muted"></div>
+            </div>
+            <span id="dashRoleBadge" class="role-pill">MEMBER</span>
+          </div>
+          <p class="muted" style="margin-top:8px;">
+            ಕೇಂದ್ರ ಕಛೇರಿ: ಕೆಳಗನಹಳ್ಳಿ ಗ್ರಾಮ, ರಾವಂದೂರು ಹೋಬಳಿ, ಪಿರಿಯಾಪಟ್ಟಣ ತಾ., ಮೈಸೂರು - 571108 | Bank of Baroda Joint A/c
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>💰 ರಿಜಿಸ್ಟ್ರೇಷನ್ ನಿಧಿ ಲೆಕ್ಕಪತ್ರ</span>
+          <button id="btnEditLedger" class="btn btn-gold btn-sm hidden">Edit Ledger</button>
+        </h2>
+        <div class="muted">20 ಸದಸ್ಯರು × ₹1,000 = ನಿರೀಕ್ಷಿತ ₹20,000</div>
+        <div class="progress-bar"><div id="ledgerProgress" class="progress-fill" style="width:95%;"></div></div>
+        <div style="font-size:11.5px; color:var(--maroon); font-weight:600; margin-bottom:8px;" id="ledgerPctText">95% ಜಮಾ ಆಗಿದೆ</div>
+        <div class="ledger-row"><span>ಜಮಾ ಆದಂತಹ ಹಣ (19 ಸದಸ್ಯರು)</span><strong id="lCollected">₹19,000</strong></div>
+        <div class="ledger-row"><span>ಬಾಕಿ (ಅಭಿಜಿತ್ ನಾಯಕ ಕೆ ಎಸ್)</span><strong style="color:var(--danger);" id="lPending">₹1,000</strong></div>
+        <div class="ledger-row"><span>ರಿಜಿಸ್ಟ್ರೇಷನ್, ಅಧಿಕಾರಿಗಳು & ಬ್ರೋಕರ್ ವೆಚ್ಚ</span><strong id="lExpReg">₹13,650</strong></div>
+        <div class="ledger-row"><span>ಸ್ಟಾಂಪ್ ಹಾಗೂ ಸೀಲು ವೆಚ್ಚ</span><strong id="lExpStamp">₹1,700</strong></div>
+        <div class="ledger-row"><span>ಒಟ್ಟು ವೆಚ್ಚ</span><strong id="lExpTotal">₹15,350</strong></div>
+        <div class="ledger-row total"><span>ಪ್ರಸ್ತುತ ಉಳಿಕೆ (ಖಜಾಂಚಿ ಶ್ರೀ ಕೆ.ಎಸ್. ಮಂಜುನಾಥ)</span><span id="lBalance">₹3,650</span></div>
+        <button class="btn btn-outline btn-sm" id="btnCopyLedger" style="width:100%; margin-top:10px;">📋 Copy Balance Sheet for WhatsApp</button>
+      </div>
+
+      <div class="card">
+        <h2>✅ ನಡೆದ ಸಭೆಗಳು (Completed Sabe)</h2>
+        <form id="completedSabeForm">
+          <div class="grid-2">
+            <div><label>ವರ್ಷ</label><input type="number" id="sabeYear" value="2026" required /></div>
+            <div><label>ತಿಂಗಳು (1-12)</label><input type="number" id="sabeMonth" min="1" max="12" value="12" required /></div>
+          </div>
+          <div class="grid-2">
+            <div><label>ದಿನಾಂಕ</label><input type="date" id="sabeDate" required /></div>
+            <div><label>ಸ್ಥಳ</label><input type="text" id="sabeLocation" value="ದೇವನ ಮನೆ" required /></div>
+          </div>
+          <label>ಸಭೆಯ ಸಾರಾಂಶ</label>
+          <textarea id="sabeSummary" rows="2" placeholder="ಸಭೆಯ ನಿರ್ಣಯಗಳು..." required></textarea>
+          <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">ಅಪ್‌ಡೇಟ್ ಉಳಿಸಿ</button>
+        </form>
+        <div id="completedSabeList" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: FEEDS -->
+    <section id="tab-feeds" class="hidden">
+      <div class="card">
+        <h2>✍️ ಹೊಸ ಫೀಡ್ / ಶುಭಾಶಯ / ಸಲಹೆ</h2>
+        <select id="feedType">
+          <option value="birthday">🎂 ಹುಟ್ಟುಹಬ್ಬದ ಶುಭಾಶಯ</option>
+          <option value="festival">🪔 ಹಬ್ಬದ ಶುಭಾಶಯ</option>
+          <option value="suggestion">💡 ಸಲಹೆ / ಮಾಹಿತಿ</option>
+        </select>
+        <textarea id="feedText" rows="3" placeholder="ನಿಮ್ಮ ಶುಭಾಶಯ ಅಥವಾ ಸಲಹೆಯನ್ನು ಬರೆಯಿರಿ..."></textarea>
+        <button class="btn btn-primary" id="btnSubmitFeed">ಅನುಮೋದನೆಗೆ ಕಳುಹಿಸಿ</button>
+      </div>
+      <div class="card"><h2>📌 ನನ್ನ ಫೀಡ್‌ಗಳ ಸ್ಥಿತಿ</h2><div id="myFeedsList"></div></div>
+      <div class="card"><h2>✨ ಅನುಮೋದಿತ ಫೀಡ್‌ಗಳು</h2><div id="approvedFeedsList"></div></div>
+    </section>
+
+    <!-- TAB 3: GALLERY -->
+    <section id="tab-gallery" class="hidden">
+      <div class="card">
+        <h2>🖼️ ಸಂಘದ ಗ್ಯಾಲರಿ & ಫೋಟೋ ಅಪ್‌ಲೋಡ್</h2>
+        <input type="text" id="galleryCaption" placeholder="ಫೋಟೋ ವಿವರ (Caption)..." />
+        <input type="file" id="galleryFileInput" accept="image/*" />
+        <button class="btn btn-gold" id="btnUploadGallery">ಗ್ಯಾಲರಿ ಅನುಮೋದನೆಗೆ ಕಳುಹಿಸಿ</button>
+      </div>
+      <div class="card"><h2>ಅನುಮೋದಿತ ಫೋಟೋಗಳು</h2><div id="galleryGrid" class="gallery-grid"></div></div>
+    </section>
+
+    <!-- TAB 4: EVENTS -->
+    <section id="tab-events" class="hidden">
+      <div class="filter-row">
+        <button class="chip active" id="subEventsBtn">ಕಾರ್ಯಕ್ರಮಗಳು</button>
+        <button class="chip" id="subBirthdaysBtn">ಸದಸ್ಯರ ಹುಟ್ಟುಹಬ್ಬ (20)</button>
+      </div>
+      <div id="eventsBox" class="card"></div>
+      <div id="birthdaysBox" class="card hidden"></div>
+    </section>
+
+    <!-- TAB 5: BYE-LAWS -->
+    <section id="tab-bylaws" class="hidden">
+      <div class="card card-maroon">
+        <h2>📄 ನೋಂದಣಿ ವಿವರ & PDF ಪ್ರತಿಗಳು</h2>
+        <div class="ledger-row"><span>ನೋಂದಣಿ ಸಂಖ್ಯೆ</span><strong>KRN-4-00093-2026-27</strong></div>
+        <div class="ledger-row"><span>ನೋಂದಣಿ ದಿನಾಂಕ</span><strong>09-12-2026 (ಟ್ರಸ್ಟ್ ಡೀಡ್: 12-11-2026)</strong></div>
+        <div class="ledger-row"><span>ಬ್ಯಾಂಕ್</span><strong>Bank of Baroda (Ravandur) Joint A/c</strong></div>
+        <div class="grid-2" style="margin-top:10px;">
+          <a class="btn btn-primary btn-sm" href="docs/trust-deed-bylaws.pdf" target="_blank">Trust Deed & Bye-Laws PDF</a>
+          <a class="btn btn-gold btn-sm" href="docs/registration-scan.pdf" target="_blank">Registration Scan PDF</a>
+        </div>
+      </div>
+      <div class="card" id="bylawsAccordion"></div>
+    </section>
+
+    <!-- TAB 6: MEMBERS -->
+    <section id="tab-members" class="hidden">
+      <div class="card"><h2>👥 ಸಂಸ್ಥಾಪಕ ಸದಸ್ಯರು (20)</h2><div id="membersDirectory"></div></div>
+      <div id="adminMembersCard" class="card card-maroon hidden"><h2>🛡️ Admin: ಸಕ್ರಿಯ ಸದಸ್ಯರ ವಿವರ</h2><div id="adminActiveMembersList"></div></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tab-home"><span>🏠</span>ಮುಖಪುಟ</button>
+    <button class="nav-btn" data-tab="tab-feeds"><span>📰</span>ಫೀಡ್ಸ್</button>
+    <button class="nav-btn" data-tab="tab-gallery"><span>🖼️</span>ಗ್ಯಾಲರಿ</button>
+    <button class="nav-btn" data-tab="tab-events"><span>🎉</span>ಹಬ್ಬ/ಬರ್ತ್‌ಡೇ</button>
+    <button class="nav-btn" data-tab="tab-bylaws"><span>📜</span>ಬೈಲಾ</button>
+    <button class="nav-btn" data-tab="tab-members"><span>👥</span>ಸದಸ್ಯರು</button>
+  </nav>
+</div>
+
+<!-- PROFILE MODAL -->
+<div id="profileModal" class="modal-backdrop">
+  <div class="modal">
+    <h2 style="font-size:15px; color:var(--maroon); margin-bottom:10px; display:flex; justify-content:space-between;">
+      <span>ಸದಸ್ಯರ ಪ್ರೊಫೈಲ್</span>
+      <button onclick="closeModal('profileModal')" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
+    </h2>
+    <div id="profileInfoBox" class="card card-maroon"></div>
+    <label>ಪ್ರೊಫೈಲ್ ಫೋಟೋ ಬದಲಾಯಿಸಿ</label>
+    <input type="file" id="profilePicInput" accept="image/*" />
+    <button class="btn btn-gold" id="btnRequestAvatar" style="margin-bottom:8px;">ಫೋಟೋ ಉಳಿಸಿ</button>
+    <button class="btn btn-danger" id="btnLogout">Logout</button>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div id="adminModal" class="modal-backdrop">
+  <div class="modal">
+    <h2 style="font-size:15px; color:var(--maroon); margin-bottom:10px; display:flex; justify-content:space-between;">
+      <span>Admin Approval Queue</span>
+      <button onclick="closeModal('adminModal')" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
+    </h2>
+    <h3>ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ವಿನಂತಿಗಳು</h3>
+    <div id="qResetRequests"></div>
+  </div>
+</div>
+
+<!-- LEDGER MODAL -->
+<div id="ledgerModal" class="modal-backdrop">
+  <div class="modal">
+    <h2 style="font-size:15px; color:var(--maroon); margin-bottom:10px; display:flex; justify-content:space-between;">
+      <span>ಲೆಕ್ಕಪತ್ರ ತಿದ್ದುಪಡಿ</span>
+      <button onclick="closeModal('ledgerModal')" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
+    </h2>
+    <label>ಜಮಾ ಆದ ಹಣ (₹)</label><input type="number" id="inCollected" />
+    <label>ರಿಜಿಸ್ಟ್ರೇಷನ್, ಅಧಿಕಾರಿಗಳು & ಬ್ರೋಕರ್ (₹)</label><input type="number" id="inExpReg" />
+    <label>ಸ್ಟಾಂಪ್ ಹಾಗೂ ಸೀಲು (₹)</label><input type="number" id="inExpStamp" />
+    <button class="btn btn-primary" id="btnSaveLedger">ಉಳಿಸಿ</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
 </body>
 </html>
