@@ -34,21 +34,9 @@ const BYLAWS = [
 ];
 const EVENTS = [
   { title: "ಮಾಸಿಕ ಸಭೆ", date: "ಪ್ರತಿ ತಿಂಗಳು 10ನೇ ತಾರೀಖು • ರಾತ್ರಿ 7:00", place: "ದೇವರ ಮನೆ, ಕೆಳಗನಹಳ್ಳಿ" },
-  { title: "ಭೈರವೇಶ್ವರ ಮನೆದೇವರ ಉತ್ಸವ", date: "ದಿನಾಂಕ ಅಪ್‌ಡೇಟ್ ಮಾಡಲಾಗುವುದು", place: "ಆದಿಚುಂಚನಗಿರಿ" },
-  { title: "ದೇವಮ್ಮ ಮನೆದೇವರ ಉತ್ಸವ", date: "ಪ್ರತಿ ವರ್ಷ ಕಡೆ ಕಾರ್ತಿಕ ಸೋಮವಾರ", place: "ಬೆಳವಾಡಿ, ಮೈಸೂರು" },
   { title: "ಟ್ರಸ್ಟ್ ನೋಂದಣಿ ದಿನ", date: "09-12-2026", place: "ಕೃಷ್ಣರಾಜ ನಗರ" },
+  { title: "ಟ್ರಸ್ಟ್ ಪತ್ರ ಘೋಷಣೆ", date: "12-11-2026", place: "ಕೆಳಗನಹಳ್ಳಿ" },
   { title: "ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಜಯಂತಿ", date: "ಅಕ್ಟೋಬರ್", place: "ಕೆಳಗನಹಳ್ಳಿ" }
-];
-const BIRTHDAYS = [
-  { name: "ಶ್ರೀ ಪ್ರಸನ್ನ ಕೆ.ಎಂ", date: "ಮಾರ್ಚ್ 17" },
-  { name: "ಶ್ರೀ ಕೀರ್ತಿ.ಕೆ.ಎಸ್", date: "ಮೇ 6" },
-  { name: "ಶ್ರೀ ಪುಟ್ಟನಾಯಕ", date: "ಮೇ 30" },
-  { name: "ಶ್ರೀ ಕೆ.ಎಸ್. ಮಂಜುನಾಥ", date: "ಜೂನ್ 5" },
-  { name: "ಶ್ರೀ ಲೋಹಿತ್ ಕುಮಾರ್.ಕೆ.ಕೆ", date: "ಜುಲೈ 27" },
-  { name: "ಶ್ರೀ ಪ್ರದೀಪ್ ಕೆ.ಎಂ", date: "ನವೆಂಬರ್ 11" },
-  { name: "ಶ್ರೀ ಮೋಹನ್ ಕೆ.ವಿ", date: "ನವೆಂಬರ್ 27" },
-  { name: "ಶ್ರೀ ಸಾಗರ್ ಕೆ.ವಿ", date: "ಡಿಸೆಂಬರ್ 27" },
-  { name: "ಶ್ರೀ ದೀಕ್ಷಿತ್.ಕೆ.ಎಸ್", date: "ಡಿಸೆಂಬರ್ 28" }
 ];
 const defaultState = {
   users: {
@@ -61,7 +49,6 @@ const defaultState = {
 };
 let state = JSON.parse(localStorage.getItem(LOCAL_KEY) || "null") || defaultState;
 let currentUser = null;
-const SESSION_KEY = "valmiki_sanga_v14_session_uid";
 let memberFilter = "all";
 let pendingAvatarUrl = "";
 const $ = (id) => document.getElementById(id);
@@ -84,8 +71,8 @@ document.querySelectorAll("[data-logo-home]").forEach((btn) => {
       switchTab("tab-home");
       toast("ಮುಖಪುಟ ರಿಫ್ರೆಶ್ ಆಗಿದೆ");
     } else {
-      $("mainApp").classList.add("hidden");
-      $("authView").classList.remove("hidden");
+      $("authView").classList.add("hidden");
+      $("welcomeView").classList.remove("hidden");
     }
   };
 });
@@ -132,9 +119,9 @@ $("btnLoginSubmit").onclick = () => {
 };
 
 function enterApp(mid) {
-  localStorage.setItem(SESSION_KEY, mid);
   const m = MEMBERS.find((x) => x.id === mid) || MEMBERS[0];
   currentUser = { ...m, isAdmin: Boolean(ADMINS[mid]) };
+  $("welcomeView").classList.add("hidden");
   $("authView").classList.add("hidden");
   $("mainApp").classList.remove("hidden");
   $("dashUserName").textContent = `ನಮಸ್ಕಾರ, ${m.name.replace(/^ಶ್ರೀ\s*/, "")}!`;
@@ -175,14 +162,6 @@ function renderHome() {
   $("corpusRemaining").textContent = `₹${rem.toLocaleString("en-IN")}`;
   $("corpusExpense").textContent = `₹${(expReg + expStamp).toLocaleString("en-IN")}`;
   $("corpusRing").style.setProperty("--pct", pct);
-
-  const approved = state.feeds.filter((f) => f.status === "approved").slice(0, 3);
-  $("homeLatestFeeds").innerHTML = approved.length
-    ? approved.map((f) => `<div class="list-item"><div><strong>${f.author}</strong> • <span class="muted">${f.type || "post"}</span><div>${f.text}</div></div></div>`).join("")
-    : `<p class="muted">ಯಾವುದೇ ಫೀಡ್‌ಗಳು ಇಲ್ಲ.</p>`;
-}
-if ($("btnDismissGreenNotice")) {
-  $("btnDismissGreenNotice").onclick = () => $("homeGreenNotification").classList.add("hidden");
 }
 
 function renderLedger() {
@@ -205,74 +184,20 @@ $("btnCopyLedger").onclick = () => {
 $("btnEditLedger").onclick = () => { $("inCollected").value = state.ledger.collected; $("inExpReg").value = state.ledger.expReg; $("inExpStamp").value = state.ledger.expStamp; $("ledgerModal").classList.add("open"); };
 $("btnSaveLedger").onclick = () => { state.ledger.collected = Number($("inCollected").value) || 0; state.ledger.expReg = Number($("inExpReg").value) || 0; state.ledger.expStamp = Number($("inExpStamp").value) || 0; save(); closeModal("ledgerModal"); renderHome(); renderLedger(); toast("ಲೆಕ್ಕಪತ್ರ ಉಳಿಸಲಾಗಿದೆ!"); };
 
-function renderAttachmentHtml(att) {
-  if (!att || !att.dataUrl) return "";
-  if ((att.mime || "").startsWith("image/")) {
-    return `<div class="feed-attachment"><img src="${att.dataUrl}" alt="${att.name || "attachment"}" /></div>`;
-  }
-  return `<div class="feed-attachment"><a class="feed-file-link" href="${att.dataUrl}" download="${att.name || "attachment"}">📎 ${att.name || "ಲಗತ್ತು ಡೌನ್‌ಲೋಡ್"}</a></div>`;
-}
-
 function renderFeeds() {
   const approved = state.feeds.filter((f) => f.status === "approved");
-  if (!approved.length) {
-    $("approvedFeedsList").innerHTML = `<p class="muted">ಯಾವುದೇ ಫೀಡ್‌ಗಳು ಇಲ್ಲ.</p>`;
-    return;
-  }
-  $("approvedFeedsList").innerHTML = approved.map((f) => {
-    const delBtn = currentUser?.isAdmin
-      ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteFeed('${f.id}')">Delete</button>`
-      : "";
-    return `<div class="list-item">
-      <div style="flex:1;">
-        <strong>${f.author}</strong> • <span class="muted">${f.type || "post"}</span>
-        <div>${f.text}</div>
-        ${renderAttachmentHtml(f.attachment)}
-      </div>
-      <div class="feed-actions">${delBtn}</div>
-    </div>`;
-  }).join("");
+  $("approvedFeedsList").innerHTML = approved.map((f) => `<div class="list-item"><div><strong>${f.author}</strong> • <span class="muted">${f.type || "post"}</span><div>${f.text}</div></div></div>`).join("");
 }
-
-window.deleteFeed = (id) => {
-  if (!currentUser?.isAdmin) return toast("Admin ಮಾತ್ರ ಅಳಿಸಬಹುದು");
-  state.feeds = state.feeds.filter((f) => f.id !== id);
-  save();
-  renderFeeds();
-  updateAdminBadge();
-  toast("ಫೀಡ್ ಅಳಿಸಲಾಗಿದೆ!");
-};
-
 $("btnSubmitFeed").onclick = () => {
   const text = $("feedText").value.trim();
-  const file = $("feedAttachmentInput")?.files?.[0];
-  if (!text && !file) return toast("ಸಂದೇಶ ಅಥವಾ ಲಗತ್ತು ಸೇರಿಸಿ");
-
-  const finishSave = (attachment) => {
-    state.feeds.unshift({
-      id: "f_" + Date.now(),
-      type: $("feedType").value,
-      author: currentUser.name,
-      text,
-      attachment,
-      status: currentUser.isAdmin ? "approved" : "pending"
-    });
-    save();
-    $("feedText").value = "";
-    if ($("feedAttachmentInput")) $("feedAttachmentInput").value = "";
-    renderFeeds();
-    updateAdminBadge();
-    toast(currentUser.isAdmin ? "ಫೀಡ್ ಪ್ರಕಟವಾಗಿದೆ!" : "Admin ಅನುಮೋದನೆಗೆ ಸಲ್ಲಿಸಲಾಗಿದೆ!");
-  };
-
-  if (!file) return finishSave(null);
-  const reader = new FileReader();
-  reader.onload = () => finishSave({ name: file.name, mime: file.type, dataUrl: reader.result });
-  reader.readAsDataURL(file);
+  if (!text) return toast("ಸಂದೇಶ ಬರೆಯಿರಿ");
+  state.feeds.unshift({ id: "f_" + Date.now(), type: $("feedType").value, author: currentUser.name, text, status: currentUser.isAdmin ? "approved" : "pending" });
+  save(); $("feedText").value = ""; renderFeeds(); updateAdminBadge();
+  toast(currentUser.isAdmin ? "ಫೀಡ್ ಪ್ರಕಟವಾಗಿದೆ!" : "Admin ಅನುಮೋದನೆಗೆ ಸಲ್ಲಿಸಲಾಗಿದೆ!");
 };
 
 function renderGallery() {
-  $("galleryGrid").innerHTML = state.gallery.map((g) => `<div class="gallery-item"><img src="${g.src}" onerror="this.src='assets/logo.svg'" alt="${g.caption}" onclick="openLightbox(this.src)" style="cursor:pointer;" /><div class="gallery-cap"><strong>${g.caption}</strong></div></div>`).join("");
+  $("galleryGrid").innerHTML = state.gallery.map((g) => `<div class="gallery-item"><img src="${g.src}" onerror="this.src='assets/logo.svg'" alt="${g.caption}" /><div class="gallery-cap"><strong>${g.caption}</strong></div></div>`).join("");
 }
 $("btnUploadGallery").onclick = () => {
   const f = $("galleryFileInput").files?.[0];
@@ -284,13 +209,6 @@ $("btnUploadGallery").onclick = () => {
 
 function renderEvents() {
   $("eventsBox").innerHTML = EVENTS.map((e) => `<div class="event-row"><div class="event-ico">📅</div><div><strong>${e.title}</strong><div class="muted">${e.date} • ${e.place}</div></div></div>`).join("");
-  if ($("birthdaysBox")) {
-    $("birthdaysBox").innerHTML = `<h2>🎂 ಸದಸ್ಯರ ಹುಟ್ಟುಹಬ್ಬದ ಪಟ್ಟಿ</h2>` + BIRTHDAYS.map((b) => `<div class="list-item"><strong>${b.name}</strong><span>${b.date}</span></div>`).join("");
-  }
-}
-if ($("subEventsBtn") && $("subBirthdaysBtn")) {
-  $("subEventsBtn").onclick = () => { $("subEventsBtn").classList.add("active"); $("subBirthdaysBtn").classList.remove("active"); $("eventsBox").classList.remove("hidden"); $("birthdaysBox").classList.add("hidden"); };
-  $("subBirthdaysBtn").onclick = () => { $("subBirthdaysBtn").classList.add("active"); $("subEventsBtn").classList.remove("active"); $("birthdaysBox").classList.remove("hidden"); $("eventsBox").classList.add("hidden"); };
 }
 
 function renderBylaws() {
@@ -306,7 +224,7 @@ function renderMembers() {
     const photo = u.avatar || "assets/logo.png";
     const phone = u.mobile ? `+91 ${u.mobile}` : m.phone;
     return `<div class="member-card">
-      <img src="${photo}" onerror="this.src='assets/logo.svg'" alt="${m.name}" class="member-photo" onclick="openLightbox(this.src)" style="cursor:pointer;" />
+      <img src="${photo}" onerror="this.src='assets/logo.svg'" alt="${m.name}" class="member-photo" />
       <div class="member-meta">
         <div><strong>${i + 1}. ${m.name}</strong></div>
         <div class="muted">${m.role}</div>
@@ -351,7 +269,7 @@ $("btnRequestAvatar").onclick = () => {
   reader.onload = () => submitPhoto(reader.result);
   reader.readAsDataURL(f);
 };
-$("btnLogout").onclick = () => { currentUser = null; localStorage.removeItem(SESSION_KEY); closeModal("profileModal"); $("mainApp").classList.add("hidden"); $("authView").classList.remove("hidden"); };
+$("btnLogout").onclick = () => { currentUser = null; closeModal("profileModal"); $("mainApp").classList.add("hidden"); $("authView").classList.remove("hidden"); };
 
 function updateAdminBadge() {
   if (!currentUser?.isAdmin) return;
@@ -369,23 +287,9 @@ $("btnAdminBell").onclick = () => {
   const pAvs = Object.entries(state.users).filter(([, u]) => u.pendingAvatar);
   $("qAvatars").innerHTML = pAvs.length ? pAvs.map(([id, u]) => `<div class="list-item"><div style="display:flex;gap:8px;align-items:center;"><img src="${u.pendingAvatar}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;"/><strong>${MEMBERS.find((m) => m.id === id)?.name || id}</strong></div><button type="button" class="btn btn-success btn-sm" onclick="approveAvatar('${id}')">Approve</button></div>`).join("") : `<p class="muted">ಇಲ್ಲ</p>`;
   const pFeeds = state.feeds.filter((f) => f.status === "pending");
-  $("qFeeds").innerHTML = pFeeds.length ? pFeeds.map((f) => `<div class="list-item"><div><strong>${f.author}</strong><div>${f.text}</div>${renderAttachmentHtml(f.attachment)}</div><div class="feed-actions"><button type="button" class="btn btn-success btn-sm" onclick="approveFeed('${f.id}')">Approve</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteFeed('${f.id}'); $('btnAdminBell').click();">Delete</button></div></div>`).join("") : `<p class="muted">ಇಲ್ಲ</p>`;
+  $("qFeeds").innerHTML = pFeeds.length ? pFeeds.map((f) => `<div class="list-item"><div><strong>${f.author}</strong><div>${f.text}</div></div><button type="button" class="btn btn-success btn-sm" onclick="approveFeed('${f.id}')">Approve</button></div>`).join("") : `<p class="muted">ಇಲ್ಲ</p>`;
   $("adminModal").classList.add("open");
 };
 window.approveUser = (id) => { state.users[id].status = "approved"; save(); renderMembers(); updateAdminBadge(); $("btnAdminBell").click(); toast("ನೋಂದಣಿ ಅನುಮೋದಿಸಲಾಗಿದೆ!"); };
 window.approveAvatar = (id) => { state.users[id].avatar = state.users[id].pendingAvatar; state.users[id].pendingAvatar = ""; save(); renderMembers(); updateAdminBadge(); $("btnAdminBell").click(); toast("ಫೋಟೋ ಅನುಮೋದಿಸಲಾಗಿದೆ!"); };
 window.approveFeed = (id) => { const f = state.feeds.find((x) => x.id === id); if (f) f.status = "approved"; save(); renderFeeds(); updateAdminBadge(); $("btnAdminBell").click(); toast("ಫೀಡ್ ಪ್ರಕಟವಾಗಿದೆ!"); };
-
-(function restoreSession(){ const saved = localStorage.getItem(SESSION_KEY); if (saved && (state.users[saved] || ADMINS[saved])) { enterApp(saved); } })();
-
-window.openLightbox = (src) => {
-  if (!src) return;
-  $("lightboxImg").src = src;
-  $("photoLightbox").classList.add("open");
-};
-if ($("btnCloseLightbox")) {
-  $("btnCloseLightbox").onclick = () => $("photoLightbox").classList.remove("open");
-}
-if ($("photoLightbox")) {
-  $("photoLightbox").onclick = (e) => { if (e.target === $("photoLightbox")) $("photoLightbox").classList.remove("open"); };
-}
