@@ -51,7 +51,9 @@ const EVENTS = [
   { title: "ಸಂಘದ ಸಂಸ್ಥಾಪನಾ ದಿನ", date: "ನವೆಂಬರ್ 12", place: "ಕೆಳಗನಹಳ್ಳಿ" }
 ];
 
-const LOCAL_KEY = "valmiki_sanga_v7_local";
+const LOCAL_KEY = "valmiki_sanga_v9_local";
+let pendingAvatarDataUrl = "";
+function applyAvatarEverywhere(src) { const s = src || "assets/logo.png"; if ($("headerAvatar")) $("headerAvatar").src = s; if ($("homeProfilePhoto")) $("homeProfilePhoto").src = s; if ($("profilePreviewImg")) $("profilePreviewImg").src = s; }
 let state = JSON.parse(localStorage.getItem(LOCAL_KEY) || "null") || {
   ledger: { expected: 20000, collected: 19000, expReg: 13650, expStamp: 1700 },
   feeds: [
@@ -139,20 +141,27 @@ $("regMemberSelect").onchange = () => {
 $("btnRegisterSubmit").onclick = async () => {
   const selName = $("regMemberSelect").value;
   const fullName = selName === "__custom__" ? $("regCustomNameInput").value.trim() : selName.trim();
-  const email = $("regEmailInput").value.trim().toLowerCase();
+  const rawEmail = ($("regEmailInput")?.value || "").trim().toLowerCase();
+  const mobile = ($("regMobileInput")?.value || "").replace(/\D/g, "").slice(-10);
   const password = $("regPasswordInput").value;
   if (!fullName) return toast("ಹೆಸರು ಆಯ್ಕೆಮಾಡಿ.", true);
-  if (!email) return toast("ಇಮೇಲ್ ನಮೂದಿಸಿ.", true);
   if (password.length < 6) return toast("ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರ ಇರಲಿ.", true);
 
   const matched = MEMBERS.find((m) => m.name.trim() === fullName);
+  const fallbackSlug = (matched?.id || fullName.replace(/[^a-zA-Z0-9]/g, "") || "member").toLowerCase();
+  const authEmail = rawEmail || (mobile ? `m${mobile}@valmikisanga.local` : `${fallbackSlug}@valmikisanga.local`);
   const role = matched?.role || "member";
-  const { data, error } = await sb.auth.signUp({ email, password });
+
+  const { data, error } = await sb.auth.signUp({ email: authEmail, password });
   if (error) return toast(error.message, true);
   if (data.user) {
-    const { error: dbErr } = await sb.from("members").upsert({ id: data.user.id, full_name: fullName, email, role }, { onConflict: "id" });
+    const payload = { id: data.user.id, full_name: fullName, email: authEmail, role };
+    const { error: dbErr } = await sb.from("members").upsert(payload, { onConflict: "id" });
     if (dbErr) return toast("ನೋಂದಣಿ ವಿವರ ಉಳಿಸಲು ದೋಷ: " + dbErr.message, true);
   }
+  if ($("regEmailInput")) $("regEmailInput").value = "";
+  if ($("regMobileInput")) $("regMobileInput").value = "";
+  $("regPasswordInput").value = "";
   toast("ನೋಂದಣಿ ಯಶಸ್ವಿಯಾಗಿದೆ! ಈಗ ಲಾಗಿನ್ ಮಾಡಿ.");
   await loadMembersDropdowns();
   showFrontPanel("loginCard");
@@ -209,7 +218,7 @@ async function enterApp(user) {
   badge.className = "role-pill" + (isAdmin ? " admin" : "");
   $("btnEditLedger").classList.toggle("hidden", !isAdmin);
   $("adminMembersCard").classList.toggle("hidden", !isAdmin);
-  $("headerAvatar").src = state.avatars[user.id] || "assets/logo.svg";
+  applyAvatarEverywhere(state.avatars[user.id] || "assets/logo.png");
 
   renderLedger(); renderFeeds(); renderGallery(); renderEventsAndBirthdays(); renderBylaws(); renderMembers();
   await loadCompletedSabe();
@@ -225,7 +234,7 @@ $("btnRequestAvatar").onclick = () => {
   const f = $("profilePicInput").files[0];
   if (!f || !currentUser) return toast("ಫೋಟೋ ಆಯ್ಕೆ ಮಾಡಿ.", true);
   const reader = new FileReader();
-  reader.onload = () => { state.avatars[currentUser.id] = reader.result; saveLocal(); $("headerAvatar").src = reader.result; toast("ಫೋಟೋ ಉಳಿಸಲಾಗಿದೆ!"); };
+  reader.onload = () => { state.avatars[currentUser.id] = reader.result; saveLocal(); $("headerAvatar").src = reader.result; closeModal("profileModal"); toast("ಪ್ರೊಫೈಲ್ ಫೋಟೋ ಯಶಸ್ವಿಯಾಗಿ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ!"); };
   reader.readAsDataURL(f);
 };
 $("btnLogout").onclick = async () => {
@@ -316,7 +325,27 @@ async function loadAdminQueue() {
 window.actReset = async (id, status) => { await sb.from("password_reset_requests").update({ status, approved_at: new Date().toISOString(), approved_by: currentUser.id }).eq("id", id); toast("ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ."); await loadAdminQueue(); };
 $("btnAdminBell").onclick = async () => { await loadAdminQueue(); $("adminModal").classList.add("open"); };
 $("btnOpenQueueFromBar").onclick = async () => { await loadAdminQueue(); $("adminModal").classList.add("open"); };
-document.querySelectorAll(".nav-btn").forEach((btn) => { btn.onclick = () => { document.querySelectorAll("#mainApp > section").forEach((s) => s.classList.add("hidden")); $(btn.dataset.tab).classList.remove("hidden"); document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b === btn)); }; });
+function switchTab(tabId) {
+  const sections = document.querySelectorAll("#mainApp > section");
+  sections.forEach((s) => s.classList.add("hidden"));
+  const target = $(tabId);
+  if (target) target.classList.remove("hidden");
+  document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+  const mainEl = document.querySelector("#mainApp .content");
+  if (mainEl) mainEl.scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: "instant" });
+
+  if (tabId === "tab-home") { renderLedger(); loadCompletedSabe(); }
+  else if (tabId === "tab-feeds") { renderFeeds(); }
+  else if (tabId === "tab-gallery") { renderGallery(); }
+  else if (tabId === "tab-events") { renderEventsAndBirthdays(); }
+  else if (tabId === "tab-bylaws") { renderBylaws(); }
+  else if (tabId === "tab-members") { renderMembers(); }
+}
+
+document.querySelectorAll(".nav-btn").forEach((btn) => {
+  btn.onclick = () => switchTab(btn.dataset.tab);
+});
 $("subEventsBtn").onclick = () => { $("subEventsBtn").classList.add("active"); $("subBirthdaysBtn").classList.remove("active"); $("eventsBox").classList.remove("hidden"); $("birthdaysBox").classList.add("hidden"); };
 $("subBirthdaysBtn").onclick = () => { $("subBirthdaysBtn").classList.add("active"); $("subEventsBtn").classList.remove("active"); $("birthdaysBox").classList.remove("hidden"); $("eventsBox").classList.add("hidden"); };
 

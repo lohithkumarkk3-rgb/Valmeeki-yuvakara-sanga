@@ -26,8 +26,8 @@
 
     <div class="front-seal-wrap">
       <img
-        src="assets/valme4main.jpg"
-        onerror="this.src='assets/hero.svg'"
+        src="assets/logo.png"
+        onerror="this.src='assets/logo.svg'"
         alt="ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ ಲಾಂಛನ"
         class="front-seal-img"
       />
@@ -78,8 +78,7 @@
           <label>ಹೊಸ ಪೂರ್ಣ ಹೆಸರು</label>
           <input type="text" id="regCustomNameInput" placeholder="ಹೊಸ ಸದಸ್ಯರ ಹೆಸರು" />
         </div>
-        <label>ಇಮೇಲ್ ವಿಳಾಸ (Email)</label>
-        <input type="email" id="regEmailInput" placeholder="example@gmail.com" required />
+
         <label>ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (10 ಅಂಕಿ)</label>
         <input type="tel" id="regMobileInput" maxlength="10" placeholder="ಉದಾ: 9902763780" />
         <label>ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ (ಕನಿಷ್ಠ 6 ಅಕ್ಷರ)</label>
@@ -135,7 +134,7 @@
     <!-- TAB 1: HOME -->
     <section id="tab-home">
       <div class="hero-card">
-        <img src="assets/valme4main.jpg" onerror="this.src='assets/hero.svg'" alt="Main Sanga Image" class="hero-img" />
+        <div class="hero-profile-banner"><img id="homeProfilePhoto" src="assets/logo.png" onerror="this.src='assets/logo.svg'" alt="Profile" class="home-avatar-lg" />
         <div class="hero-body">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
             <div>
@@ -266,6 +265,7 @@
     <div id="profileInfoBox" class="card card-maroon"></div>
     <label>ಪ್ರೊಫೈಲ್ ಫೋಟೋ ಬದಲಾಯಿಸಿ</label>
     <input type="file" id="profilePicInput" accept="image/*" />
+    <img id="profilePreviewImg" src="assets/logo.png" onerror="this.src='assets/logo.svg'" alt="Preview" class="modal-avatar-preview" />
     <button class="btn btn-gold" id="btnRequestAvatar" style="margin-bottom:8px;">ಫೋಟೋ ಉಳಿಸಿ</button>
     <button class="btn btn-danger" id="btnLogout">Logout</button>
   </div>
