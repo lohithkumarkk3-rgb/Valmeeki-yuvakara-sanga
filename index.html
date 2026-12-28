@@ -3,185 +3,168 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ — ಕೆಳಗನಹಳ್ಳಿ</title>
+  <title>ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.), ಕೆಳಗನಹಳ್ಳಿ</title>
   <link rel="stylesheet" href="styles.css" />
-  <!-- Supabase JS SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <header class="top-header">
-    <div class="header-top-row">
-      <span class="blessing">ಶ್ರೀ ದೇವಮ್ಮ ಭೈರವೇಶ್ವರ ಸ್ವಾಮಿ ಪ್ರಸನ್ನ</span>
-      <span class="reg-no">ನೋಂದಣಿ ಸಂಖ್ಯೆ: KRN-4-00093-2026-27</span>
-    </div>
-    <h1>ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ</h1>
-    <p class="subtitle">ಕೆಳಗನಹಳ್ಳಿ • ಪಿರಿಯಾಪಟ್ಟಣ ತಾಲೂಕು • ಮೈಸೂರು ಜಿಲ್ಲೆ — 571108</p>
-  </header>
+  <div id="status-banner" class="banner hidden"></div>
 
-  <main class="container">
-    <!-- Toast / Status Banner -->
-    <div id="status-banner" class="banner hidden"></div>
-
-    <!-- 1. LAUNCH SCREEN (Two simple options) -->
-    <section id="launch-view" class="card">
-      <h2>ಸ್ವಾಗತ / Welcome</h2>
-      <p class="muted">ಮುಂದುವರಿಯಲು ನಿಮ್ಮ ಆಯ್ಕೆಯನ್ನು ಆರಿಸಿ:</p>
+  <!-- 1. LAUNCH SCREEN -->
+  <section id="launch-view" class="auth-screen">
+    <div class="auth-card center">
+      <div class="emblem">🏹</div>
+      <h1 class="sangha-title">ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.), ಕೆಳಗನಹಳ್ಳಿ</h1>
+      <p class="subtitle">ನೋಂದಣಿ ಸಂಖ್ಯೆ: KRN-4-00093-2026-27 • ಪಿನ್: 571108</p>
       <div class="launch-actions">
-        <button id="btn-show-register" class="btn primary">
-          ಮೊದಲ ಬಾರಿ ಲಾಗಿನ್? ನೋಂದಣಿ ಮಾಡಿ (Register)
-        </button>
-        <button id="btn-show-login" class="btn secondary">
-          ಈಗಾಗಲೇ ಸದಸ್ಯರಾಗಿದ್ದೀರಾ? ಲಾಗಿನ್ ಮಾಡಿ (Login)
-        </button>
+        <button id="btn-show-login" class="btn primary full">ಲಾಗಿನ್ (Login)</button>
+        <button id="btn-show-register" class="btn secondary full">ಮೊದಲ ಬಾರಿ ಲಾಗಿನ್? ನೋಂದಣಿ ಮಾಡಿ (Register)</button>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 2A. REGISTER VIEW -->
-    <section id="register-view" class="card hidden">
-      <button class="btn-link back-to-launch">← ಹಿಂದಕ್ಕೆ (Back)</button>
-      <h2>ಹೊಸ ಸದಸ್ಯರ ನೋಂದಣಿ (Register)</h2>
+  <!-- 2. REGISTER SCREEN -->
+  <section id="register-view" class="auth-screen hidden">
+    <div class="auth-card">
+      <h2>ಹೊಸ ಸದಸ್ಯರ ನೋಂದಣಿ</h2>
+      <p class="subtitle">ನಿಮ್ಮ ಹೆಸರು, ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.</p>
       <form id="register-form">
         <label>ಪೂರ್ಣ ಹೆಸರು (Full Name)</label>
-        <input type="text" id="reg-name" placeholder="ಉದಾ: ಕೀರ್ತಿ ಕೆ.ಎಸ್." required />
+        <input id="reg-name" type="text" placeholder="ಉದಾ: ಶ್ರೀ ಲೋಹಿತ್ ಕುಮಾರ್ ಕೆ.ಕೆ." required />
 
-        <label>ಇಮೇಲ್ ವಿಳಾಸ (Email for OTP & Login)</label>
-        <input type="email" id="reg-email" placeholder="example@gmail.com" required />
+        <label>ಇಮೇಲ್ ವಿಳಾಸ (Email Address)</label>
+        <input id="reg-email" type="email" placeholder="example@gmail.com" required />
 
         <label>ಪಾಸ್‌ವರ್ಡ್ (Password)</label>
-        <input type="password" id="reg-password" minlength="6" placeholder="ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳು" required />
+        <input id="reg-password" type="password" placeholder="ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳು" minlength="6" required />
 
-        <button type="submit" class="btn primary full">ನೋಂದಣಿ ಪೂರ್ಣಗೊಳಿಸಿ (Register)</button>
+        <button type="submit" class="btn primary full">ನೋಂದಣಿ ಮಾಡಿ (Register)</button>
+        <button type="button" class="btn ghost full back-to-launch">← ಹಿಂದಕ್ಕೆ (Back)</button>
       </form>
-    </section>
+    </div>
+  </section>
 
-    <!-- 2B. LOGIN VIEW (Dropdown + OTP Recommended / Password + Forgot Password) -->
-    <section id="login-view" class="card hidden">
-      <button class="btn-link back-to-launch">← ಹಿಂದಕ್ಕೆ (Back)</button>
-      <h2>ಸದಸ್ಯರ ಲಾಗಿನ್ (Member Login)</h2>
+  <!-- 3. LOGIN SCREEN (DROPDOWN + PASSWORD ONLY) -->
+  <section id="login-view" class="auth-screen hidden">
+    <div class="auth-card">
+      <h2>ಸದಸ್ಯರ ಲಾಗಿನ್</h2>
 
-      <label for="login-member-select">ನಿಮ್ಮ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ (Select Your Name)</label>
-      <select id="login-member-select" required>
+      <label>ನಿಮ್ಮ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ (Select Name)</label>
+      <select id="login-member-select">
         <option value="">-- ಹೆಸರು ಆಯ್ಕೆಮಾಡಿ --</option>
       </select>
 
-      <div class="tabs">
-        <button type="button" class="tab active" data-auth="otp">OTP ಲಾಗಿನ್ (ಶಿಫಾರಸು / Recommended)</button>
-        <button type="button" class="tab" data-auth="password">ಪಾಸ್‌ವರ್ಡ್ (Password)</button>
-      </div>
+      <label>ಪಾಸ್‌ವರ್ಡ್ (Password)</label>
+      <input id="login-password" type="password" placeholder="ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ" />
 
-      <!-- OTP Login Panel -->
-      <div id="auth-otp-panel">
-        <button type="button" id="btn-send-otp" class="btn primary full">OTP ಕಳುಹಿಸಿ (Send Real-time OTP)</button>
-        <div id="otp-verify-box" class="hidden mt-1">
-          <label>6-ಅಂಕಿಯ OTP ನಮೂದಿಸಿ (Enter OTP from Email)</label>
-          <input type="text" id="login-otp-code" maxlength="6" placeholder="123456" />
-          <button type="button" id="btn-verify-otp" class="btn success full">OTP ಪರಿಶೀಲಿಸಿ & ಲಾಗಿನ್</button>
-        </div>
-      </div>
+      <button id="btn-password-login" type="button" class="btn primary full">ಲಾಗಿನ್ ಮಾಡಿ (Login)</button>
+      <button id="btn-show-forgot" type="button" class="btn link full">ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ? (Forgot Password)</button>
+      <button type="button" class="btn ghost full back-to-launch">← ಹಿಂದಕ್ಕೆ (Back)</button>
+    </div>
+  </section>
 
-      <!-- Password Login Panel -->
-      <div id="auth-password-panel" class="hidden">
-        <label>ಪಾಸ್‌ವರ್ಡ್ (Password)</label>
-        <input type="password" id="login-password" placeholder="ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್" />
-        <button type="button" id="btn-password-login" class="btn primary full">ಲಾಗಿನ್ (Login)</button>
-        <button type="button" id="btn-show-forgot" class="btn-link mt-1">
-          ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿದ್ದೀರಾ? (Forgot Password — Admin Approval)
-        </button>
-      </div>
-    </section>
+  <!-- 4. FORGOT PASSWORD SCREEN (ADMIN APPROVAL FLOW) -->
+  <section id="forgot-view" class="auth-screen hidden">
+    <div class="auth-card">
+      <h2>ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ವಿನಂತಿ</h2>
+      <p class="subtitle">ನಿಮ್ಮ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ ಅಡ್ಮಿನ್ ಅನುಮೋದನೆಗೆ ವಿನಂತಿ ಕಳುಹಿಸಿ.</p>
 
-    <!-- 2C. FORGOT PASSWORD (ADMIN APPROVAL REQUEST) -->
-    <section id="forgot-view" class="card hidden">
-      <button class="btn-link" id="btn-back-to-login">← ಲಾಗಿನ್‌ಗೆ ಹಿಂದಿರುಗಿ</button>
-      <h2>ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ವಿನಂತಿ (Reset Request)</h2>
-      <p class="muted">
-        ನಿಮ್ಮ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ ವಿನಂತಿ ಕಳುಹಿಸಿ. ಅಧ್ಯಕ್ಷರು/ಅಡ್ಮಿನ್ ಅನುಮೋದಿಸಿದ ನಂತರ ಮಾತ್ರ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಬಹುದು.
-      </p>
-      <label for="forgot-member-select">ಹೆಸರು ಆಯ್ಕೆಮಾಡಿ (Select Username)</label>
+      <label>ನಿಮ್ಮ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ</label>
       <select id="forgot-member-select">
         <option value="">-- ಹೆಸರು ಆಯ್ಕೆಮಾಡಿ --</option>
       </select>
-      <button type="button" id="btn-request-reset" class="btn primary full">
-        ಅಡ್ಮಿನ್ ಅನುಮೋದನೆಗಾಗಿ ವಿನಂತಿ ಕಳುಹಿಸಿ
-      </button>
 
-      <div id="approved-reset-box" class="hidden mt-1">
-        <hr />
-        <h3>ಅನುಮೋದನೆ ದೊರೆತಿದೆ! ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಿ</h3>
-        <p class="muted">ನಿಮ್ಮ ಇಮೇಲ್‌ಗೆ ಬಂದ ಮರುಹೊಂದಿಸುವ ಲಿಂಕ್ / OTP ಬಳಸಿ ಅಥವಾ ಕೆಳಗಿನಿಂದ OTP ಪಡೆಯಿರಿ.</p>
-        <button type="button" id="btn-send-reset-otp" class="btn success full">
-          Reset OTP / Link ಕಳುಹಿಸಿ
-        </button>
+      <button id="btn-request-reset" type="button" class="btn primary full">ಅಡ್ಮಿನ್ ಅನುಮೋದನೆಗೆ ವಿನಂತಿಸಿ</button>
+
+      <div id="approved-reset-box" class="hidden" style="margin-top: 1rem;">
+        <p class="badge success-badge">ಅಡ್ಮಿನ್ ಅನುಮೋದಿಸಿದ್ದಾರೆ!</p>
+        <button id="btn-send-reset-link" type="button" class="btn success full">Reset ಲಿಂಕ್ ಇಮೇಲ್‌ಗೆ ಕಳುಹಿಸಿ</button>
       </div>
-    </section>
 
-    <!-- 3. DASHBOARD (After Login) -->
-    <section id="app-view" class="hidden">
-      <div class="card user-bar">
-        <div>
-          <strong id="current-user-name">ಸದಸ್ಯರು</strong>
-          <span id="current-user-role" class="badge">member</span>
+      <button id="btn-back-to-login" type="button" class="btn ghost full">← ಲಾಗಿನ್‌ಗೆ ಹಿಂದಿರುಗಿ</button>
+    </div>
+  </section>
+
+  <!-- 5. MAIN APP DASHBOARD -->
+  <div id="app-view" class="app-layout hidden">
+    <aside class="sidebar">
+      <div class="brand" id="btn-brand-home" title="ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ">
+        <span class="brand-icon">🏹</span>
+        <div class="brand-text">
+          <div class="brand-name">ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.)</div>
+          <div class="brand-sub">ಕೆಳಗನಹಳ್ಳಿ • 571108</div>
         </div>
-        <button id="btn-logout" class="btn secondary small">ಲಾಗ್ ಔಟ್ (Logout)</button>
       </div>
 
-      <!-- Navigation -->
-      <nav class="nav-tabs">
-        <button class="nav-btn active" data-tab="events-tab">ಕಾರ್ಯಕ್ರಮಗಳು (Events)</button>
-        <button class="nav-btn" data-tab="completed-tab">ನಡೆದ ಸಭೆಗಳು (Completed Sabe)</button>
-        <button class="nav-btn hidden" id="nav-admin-btn" data-tab="admin-tab">ಅಡ್ಮಿನ್ ಅನುಮೋದನೆ (Admin)</button>
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-tab="tab-events">📅 ಕಾರ್ಯಕ್ರಮಗಳು</button>
+        <button class="nav-btn" data-tab="tab-completed">✅ ನಡೆದ ಸಭೆಗಳು</button>
+        <button id="nav-admin-btn" class="nav-btn hidden" data-tab="tab-admin">🛡️ ಅಡ್ಮಿನ್ ಅನುಮೋದನೆ</button>
       </nav>
 
-      <!-- EVENTS (Kannada labels + Masika Sabe Tree) -->
-      <div id="events-tab" class="card tab-panel">
-        <h2>ಕಾರ್ಯಕ್ರಮಗಳು (Events)</h2>
-        <div class="event-chips">
-          <span class="chip">ಹಬ್ಬಗಳು (Habba)</span>
-          <span class="chip">ಹುಟ್ಟುಹಬ್ಬಗಳು (Birthday)</span>
-          <span class="chip active">ಮಾಸಿಕ ಸಭೆ (Masika Sabe)</span>
+      <div class="user-footer">
+        <div id="current-user-name" class="user-name"></div>
+        <div id="current-user-role" class="user-role badge"></div>
+        <button id="btn-logout" class="btn secondary small full" style="margin-top:0.6rem;">ಲಾಗ್ ಔಟ್</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <!-- Tab 1: ಕಾರ್ಯಕ್ರಮಗಳು -->
+      <section id="tab-events" class="tab-panel">
+        <div class="card">
+          <h2>ಕಾರ್ಯಕ್ರಮಗಳು — ಮಾಸಿಕ ಸಭೆ ವೇಳಾಪಟ್ಟಿ</h2>
+          <p class="muted">ಪ್ರತಿ ತಿಂಗಳ 10ರಂದು ಸಂಜೆ 7:00 ಗಂಟೆಗೆ • ಸ್ಥಳ: ದೇವನ ಮನೆ</p>
+          <div id="masika-sabe-tree" class="tree-container"></div>
+        </div>
+      </section>
+
+      <!-- Tab 2: ನಡೆದ ಸಭೆಗಳು -->
+      <section id="tab-completed" class="tab-panel hidden">
+        <div class="card">
+          <h2>ನಡೆದ ಸಭೆಗಳು (Completed Sabe)</h2>
+          <form id="completed-sabe-form" class="sabe-form">
+            <div class="grid-2">
+              <div>
+                <label>ವರ್ಷ</label>
+                <input id="sabe-year" type="number" value="2026" required />
+              </div>
+              <div>
+                <label>ತಿಂಗಳು (1-12)</label>
+                <input id="sabe-month" type="number" min="1" max="12" value="12" required />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label>ದಿನಾಂಕ</label>
+                <input id="sabe-date" type="date" required />
+              </div>
+              <div>
+                <label>ಸ್ಥಳ</label>
+                <input id="sabe-location" type="text" value="ದೇವನ ಮನೆ" required />
+              </div>
+            </div>
+            <label>ಸಭೆಯ ಸಾರಾಂಶ / ನಿರ್ಣಯಗಳು</label>
+            <textarea id="sabe-summary" rows="3" placeholder="ಸಭೆಯ ಪ್ರಮುಖ ವಿಷಯಗಳನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ..." required></textarea>
+            <button type="submit" class="btn primary">ಅಪ್‌ಡೇಟ್ ಉಳಿಸಿ</button>
+          </form>
         </div>
 
-        <h3 class="mt-1">ಮಾಸಿಕ ಸಭೆ — ಟ್ರೀ ರಚನೆ (Tree Structure)</h3>
-        <p class="muted">ಪ್ರತಿ ತಿಂಗಳು <strong>10ನೇ ತಾರೀಕು, ಸಂಜೆ 7:00 ಗಂಟೆಗೆ</strong> — ಸ್ಥಳ: <strong>ದೇವನ ಮನೆ (Devana Mane)</strong></p>
-        <div id="masika-sabe-tree" class="tree-root"></div>
-      </div>
+        <div class="card" style="margin-top:1rem;">
+          <h3>ಹಿಂದಿನ ಸಭೆಗಳ ದಾಖಲೆ</h3>
+          <div id="completed-sabe-list"></div>
+        </div>
+      </section>
 
-      <!-- COMPLETED SABE ARCHIVE -->
-      <div id="completed-tab" class="card tab-panel hidden">
-        <h2>ನಡೆದ ಸಭೆಗಳು (Already Done Sabe)</h2>
-        <p class="muted">ಪ್ರತಿ ತಿಂಗಳ ಮಾಸಿಕ ಸಭೆಯಲ್ಲಿ ನಡೆದ ಚರ್ಚೆ ಮತ್ತು ಸಣ್ಣ ಅಪ್‌ಡೇಟ್ ದಾಖಲೆಗಳು.</p>
-
-        <form id="completed-sabe-form" class="sub-card">
-          <h3>ಹೊಸ ಸಭೆಯ ಅಪ್‌ಡೇಟ್ ಸೇರಿಸಿ</h3>
-          <div class="grid-2">
-            <div>
-              <label>ವರ್ಷ (Year)</label>
-              <input type="number" id="sabe-year" value="2026" min="2025" max="2035" required />
-            </div>
-            <div>
-              <label>ತಿಂಗಳು (Month 1-12)</label>
-              <input type="number" id="sabe-month" value="12" min="1" max="12" required />
-            </div>
-          </div>
-          <label>ಸಭೆ ನಡೆದ ದಿನಾಂಕ</label>
-          <input type="date" id="sabe-date" required />
-          <label>ಸ್ಥಳ</label>
-          <input type="text" id="sabe-location" value="ದೇವನ ಮನೆ (Devana Mane)" required />
-          <label>ಸಭೆಯಲ್ಲಿ ನಡೆದದ್ದು (Small Update)</label>
-          <textarea id="sabe-summary" rows="3" placeholder="ಉದಾ: ನೋಂದಣಿ ದಾಖಲೆಗಳ ಪರಿಶೀಲನೆ ಮತ್ತು ಮುಂದಿನ ತಿಂಗಳ ಯೋಜನೆ..." required></textarea>
-          <button type="submit" class="btn primary full">ದಾಖಲೆ ಉಳಿಸಿ (Save Sabe Update)</button>
-        </form>
-
-        <div id="completed-sabe-list" class="sabe-list mt-1"></div>
-      </div>
-
-      <!-- ADMIN RESET APPROVAL PANEL -->
-      <div id="admin-tab" class="card tab-panel hidden">
-        <h2>ಅಡ್ಮಿನ್ ಅನುಮೋದನೆ (Password Reset Requests)</h2>
-        <div id="admin-requests-list"></div>
-      </div>
-    </section>
-  </main>
+      <!-- Tab 3: Admin Approvals -->
+      <section id="tab-admin" class="tab-panel hidden">
+        <div class="card">
+          <h2>ಅಡ್ಮಿನ್ ಅನುಮೋದನೆ — ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ವಿನಂತಿಗಳು</h2>
+          <div id="admin-requests-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <script src="app.js"></script>
 </body>

@@ -2,7 +2,15 @@
 const SUPABASE_URL = "https://gmqoncbgmeveffayydzv.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_sq0xiY8idEn5LTNyz_e_XQ_pbK-tavw";
 
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// Persistent session in localStorage until explicit Logout
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: {
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: true,
+    storage: window.localStorage
+  }
+});
 
 const KANNADA_MONTHS = [
   "ಜನವರಿ (Jan)", "ಫೆಬ್ರವರಿ (Feb)", "ಮಾರ್ಚ್ (Mar)", "ಏಪ್ರಿಲ್ (Apr)",
@@ -12,10 +20,9 @@ const KANNADA_MONTHS = [
 
 let membersCache = [];
 let currentUserProfile = null;
-let selectedLoginEmail = "";
 
-// UI Helpers
 const $ = (id) => document.getElementById(id);
+
 function showBanner(msg, isError = false) {
   const b = $("status-banner");
   b.textContent = msg;
@@ -29,24 +36,28 @@ function showView(viewId) {
     .forEach((id) => $(id).classList.toggle("hidden", id !== viewId));
 }
 
-// Load member dropdowns
+// Load available member names into dropdowns
 async function loadMembersDropdown() {
   const { data, error } = await sb
     .from("members")
     .select("id, full_name, email, role")
     .order("full_name");
+
   if (error) {
     showBanner("ಸದಸ್ಯರ ಪಟ್ಟಿ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.", true);
     return;
   }
   membersCache = data || [];
   const options = `<option value="">-- ಹೆಸರು ಆಯ್ಕೆಮಾಡಿ --</option>` +
-    membersCache.map((m) => `<option value="${m.email}">${m.full_name}</option>`).join("");
+    membersCache
+      .filter((m) => m.email)
+      .map((m) => `<option value="${m.email}">${m.full_name}</option>`)
+      .join("");
   $("login-member-select").innerHTML = options;
   $("forgot-member-select").innerHTML = options;
 }
 
-// Navigation buttons on launch screen
+// Navigation
 $("btn-show-register").onclick = () => showView("register-view");
 $("btn-show-login").onclick = async () => {
   await loadMembersDropdown();
@@ -60,17 +71,9 @@ $("btn-show-forgot").onclick = async () => {
   showView("forgot-view");
 };
 $("btn-back-to-login").onclick = () => showView("login-view");
-
-// Auth tabs (OTP recommended / Password)
-document.querySelectorAll(".tab").forEach((tab) => {
-  tab.onclick = () => {
-    document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
-    tab.classList.add("active");
-    const mode = tab.dataset.auth;
-    $("auth-otp-panel").classList.toggle("hidden", mode !== "otp");
-    $("auth-password-panel").classList.toggle("hidden", mode !== "password");
-  };
-});
+$("btn-brand-home").onclick = () => {
+  document.querySelector('.nav-btn[data-tab="tab-events"]').click();
+};
 
 // 1. Register Flow
 $("register-form").onsubmit = async (e) => {
@@ -96,35 +99,7 @@ $("register-form").onsubmit = async (e) => {
   showView("login-view");
 };
 
-// 2A. Real-time OTP Login (Recommended)
-$("btn-send-otp").onclick = async () => {
-  selectedLoginEmail = $("login-member-select").value;
-  if (!selectedLoginEmail) return showBanner("ದಯವಿಟ್ಟು ಮೊದಲು ನಿಮ್ಮ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ.", true);
-
-  const { error } = await sb.auth.signInWithOtp({
-    email: selectedLoginEmail,
-    options: { shouldCreateUser: false }
-  });
-  if (error) return showBanner("OTP ಕಳುಹಿಸಲು ದೋಷ: " + error.message, true);
-
-  $("otp-verify-box").classList.remove("hidden");
-  showBanner("ನಿಮ್ಮ ಇಮೇಲ್‌ಗೆ OTP ಕಳುಹಿಸಲಾಗಿದೆ!");
-};
-
-$("btn-verify-otp").onclick = async () => {
-  const token = $("login-otp-code").value.trim();
-  if (!selectedLoginEmail || !token) return showBanner("OTP ನಮೂದಿಸಿ.", true);
-
-  const { data, error } = await sb.auth.verifyOtp({
-    email: selectedLoginEmail,
-    token,
-    type: "email"
-  });
-  if (error) return showBanner("ತಪ್ಪಾದ OTP: " + error.message, true);
-  await enterApp(data.user);
-};
-
-// 2B. Real-time Password Login
+// 2. Password-Only Login (Name Dropdown)
 $("btn-password-login").onclick = async () => {
   const email = $("login-member-select").value;
   const password = $("login-password").value;
@@ -135,14 +110,13 @@ $("btn-password-login").onclick = async () => {
   await enterApp(data.user);
 };
 
-// 2C. Forgot Password -> Admin Approval Request
+// 3. Forgot Password -> Admin Approval Queue
 $("btn-request-reset").onclick = async () => {
   const email = $("forgot-member-select").value;
   if (!email) return showBanner("ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ.", true);
   const member = membersCache.find((m) => m.email === email);
   if (!member) return;
 
-  // Check if already approved
   const { data: existing } = await sb
     .from("password_reset_requests")
     .select("*")
@@ -152,7 +126,7 @@ $("btn-request-reset").onclick = async () => {
 
   if (existing && existing[0]?.status === "approved") {
     $("approved-reset-box").classList.remove("hidden");
-    showBanner("ಅಡ್ಮಿನ್ ಈಗಾಗಲೇ ಅನುಮೋದಿಸಿದ್ದಾರೆ! ಕೆಳಗೆ ಕ್ಲಿಕ್ ಮಾಡಿ Reset ಲಿಂಕ್ ಪಡೆಯಿರಿ.");
+    showBanner("ಅಡ್ಮಿನ್ ಈಗಾಗಲೇ ಅನುಮೋದಿಸಿದ್ದಾರೆ!");
     return;
   }
 
@@ -166,14 +140,14 @@ $("btn-request-reset").onclick = async () => {
   showBanner("ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ವಿನಂತಿ ಅಡ್ಮಿನ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ.");
 };
 
-$("btn-send-reset-otp").onclick = async () => {
+$("btn-send-reset-link").onclick = async () => {
   const email = $("forgot-member-select").value;
   const { error } = await sb.auth.resetPasswordForEmail(email);
   if (error) return showBanner(error.message, true);
   showBanner("ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ಲಿಂಕ್ ನಿಮ್ಮ ಇಮೇಲ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ.");
 };
 
-// Enter Dashboard
+// Enter Dashboard (Home Page)
 async function enterApp(user) {
   const { data } = await sb
     .from("members")
@@ -194,10 +168,13 @@ async function enterApp(user) {
   if (isAdmin) await loadAdminRequests();
 }
 
+// Explicit Logout clears persistent session and returns to login options
 $("btn-logout").onclick = async () => {
   await sb.auth.signOut();
   currentUserProfile = null;
+  $("login-password").value = "";
   showView("launch-view");
+  showBanner("ಯಶಸ್ವಿಯಾಗಿ ಲಾಗ್ ಔಟ್ ಮಾಡಲಾಗಿದೆ.");
 };
 
 // Dashboard Navigation
@@ -212,7 +189,7 @@ document.querySelectorAll(".nav-btn").forEach((btn) => {
   };
 });
 
-// 3. Masika Sabe Tree Structure (Every month 10th, 7 PM at Devana Mane)
+// Masika Sabe Tree
 function renderMasikaSabeTree() {
   const years = [2026, 2027];
   const html = years.map((yr, idx) => {
@@ -226,7 +203,6 @@ function renderMasikaSabeTree() {
         </div>
       </details>
     `).join("");
-
     return `
       <details ${idx === 0 ? "open" : ""}>
         <summary>📁 ${yr} ಮಾಸಿಕ ಸಭೆಗಳು (Masika Sabe)</summary>
@@ -237,7 +213,7 @@ function renderMasikaSabeTree() {
   $("masika-sabe-tree").innerHTML = html;
 }
 
-// 4. Completed Sabe Archive
+// Completed Sabe Archive
 async function loadCompletedSabe() {
   const { data, error } = await sb
     .from("completed_sabe")
@@ -314,8 +290,22 @@ window.updateResetStatus = async (reqId, status) => {
   await loadAdminRequests();
 };
 
-// Auto-restore active session on reload
+// Persistent Login Listener: keep user on Home page until explicit Logout
+sb.auth.onAuthStateChange(async (event, session) => {
+  if (event === "SIGNED_OUT") {
+    currentUserProfile = null;
+    showView("launch-view");
+  } else if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") && session?.user) {
+    await enterApp(session.user);
+  }
+});
+
+// Immediate check on page load
 (async () => {
   const { data: { session } } = await sb.auth.getSession();
-  if (session?.user) await enterApp(session.user);
+  if (session?.user) {
+    await enterApp(session.user);
+  } else {
+    showView("launch-view");
+  }
 })();
