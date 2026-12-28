@@ -44,35 +44,42 @@ body {
 }
 .banner.error { background: var(--danger); }
 
-/* Auth Screens */
+/* Shared background for Launch, Login, Register, and Forgot Password */
 .auth-screen {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: linear-gradient(135deg, #fffbeb 0%, #f4f6f9 60%, #e2e8f0 100%);
+  background:
+    linear-gradient(rgba(255, 251, 235, 0.72), rgba(15, 23, 42, 0.55)),
+    url("assets/valme4main.jpg") center / cover no-repeat fixed;
 }
 
 .auth-card {
   width: 100%;
   max-width: 440px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(180, 83, 9, 0.25);
   border-radius: var(--radius);
   padding: 1.8rem 1.5rem;
-  box-shadow: var(--shadow);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
 }
 
 .auth-card.center { text-align: center; }
 
-.emblem {
-  font-size: 2.5rem;
-  margin-bottom: 0.4rem;
+.emblem { font-size: 2.4rem; margin-bottom: 0.25rem; }
+
+.invocation {
+  margin: 0 0 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--primary-hover);
 }
 
 .sangha-title {
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   margin: 0 0 0.4rem;
   color: var(--accent);
   line-height: 1.4;
@@ -81,14 +88,21 @@ body {
 .subtitle {
   color: var(--muted);
   font-size: 0.9rem;
-  margin: 0 0 1.2rem;
+  margin: 0 0 0.6rem;
+}
+
+.meta-line {
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin: 0 0 1rem;
 }
 
 .launch-actions {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  margin-top: 1.2rem;
+  margin-top: 1rem;
 }
 
 /* Forms */
@@ -137,10 +151,7 @@ input:focus, select:focus, textarea:focus {
 .btn.link { background: transparent; color: var(--primary); text-decoration: underline; }
 
 /* App Layout */
-.app-layout {
-  display: flex;
-  min-height: 100vh;
-}
+.app-layout { display: flex; min-height: 100vh; }
 
 .sidebar {
   width: 270px;
@@ -165,12 +176,7 @@ input:focus, select:focus, textarea:focus {
 .brand-name { font-weight: 700; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand-sub { font-size: 0.78rem; color: #cbd5e1; }
 
-.nav-menu {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  flex: 1;
-}
+.nav-menu { display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
 
 .nav-btn {
   text-align: left;
@@ -184,15 +190,9 @@ input:focus, select:focus, textarea:focus {
   cursor: pointer;
 }
 
-.nav-btn:hover, .nav-btn.active {
-  background: var(--primary);
-  color: #fff;
-}
+.nav-btn:hover, .nav-btn.active { background: var(--primary); color: #fff; }
 
-.user-footer {
-  border-top: 1px solid var(--accent-soft);
-  padding-top: 0.8rem;
-}
+.user-footer { border-top: 1px solid var(--accent-soft); padding-top: 0.8rem; }
 .user-name { font-weight: 700; font-size: 0.9rem; }
 
 .badge {
@@ -206,11 +206,7 @@ input:focus, select:focus, textarea:focus {
 }
 .success-badge { background: var(--success); }
 
-.main-content {
-  flex: 1;
-  padding: 1.2rem;
-  overflow-y: auto;
-}
+.main-content { flex: 1; padding: 1.2rem; overflow-y: auto; }
 
 .card {
   background: var(--surface);
@@ -230,18 +226,10 @@ input:focus, select:focus, textarea:focus {
   padding: 0.45rem 0.75rem;
   background: #f8fafc;
 }
-.tree-container summary {
-  font-weight: 600;
-  cursor: pointer;
-  color: var(--accent);
-}
-.tree-leaf {
-  padding: 0.5rem 0.25rem;
-  font-size: 0.9rem;
-  color: var(--text);
-}
+.tree-container summary { font-weight: 600; cursor: pointer; color: var(--accent); }
+.tree-leaf { padding: 0.5rem 0.25rem; font-size: 0.9rem; color: var(--text); }
 
-.sabe-item, .req-item {
+.sabe-item, .req-item, .trustee-item {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 0.75rem;
@@ -250,13 +238,8 @@ input:focus, select:focus, textarea:focus {
 }
 .req-actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
 
-.grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 
-/* Mobile Responsive */
 @media (max-width: 768px) {
   .app-layout { flex-direction: column; }
   .sidebar { width: 100%; }

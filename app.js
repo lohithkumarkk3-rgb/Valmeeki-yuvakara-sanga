@@ -2,15 +2,40 @@
 const SUPABASE_URL = "https://gmqoncbgmeveffayydzv.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_sq0xiY8idEn5LTNyz_e_XQ_pbK-tavw";
 
-// Persistent session in localStorage until explicit Logout
+// Persistent session in localStorage until explicit Logout (password-only login, no OTP)
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: {
     persistSession: true,
     autoRefreshToken: true,
-    detectSessionInUrl: true,
+    detectSessionInUrl: false,
+    flowType: "pkce",
     storage: window.localStorage
   }
 });
+
+// Hardcoded 20 founding trustees from Trust Deed & Bye-Laws (12-11-2026)
+const SANGHA_TRUSTEES = [
+  { name: "ಶ್ರೀ ಲೋಹಿತ್ ಕುಮಾರ್.ಕೆ.ಕೆ", roleTitle: "ಸಂಸ್ಥಾಪಕ ಗೌರವ ಅಧ್ಯಕ್ಷರು", role: "admin" },
+  { name: "ಶ್ರೀ ಕೀರ್ತಿ.ಕೆ.ಎಸ್", roleTitle: "ಅಧ್ಯಕ್ಷರು", role: "admin" },
+  { name: "ಶ್ರೀ ಚೇತನ್ ಕೆ.ಪಿ", roleTitle: "ಉಪಾಧ್ಯಕ್ಷರು", role: "member" },
+  { name: "ಶ್ರೀ ಮೋಹನ್ ಕೆ.ವಿ", roleTitle: "ಕಾರ್ಯದರ್ಶಿ", role: "member" },
+  { name: "ಶ್ರೀ ಪ್ರಸನ್ನ ಕೆ.ಎಂ", roleTitle: "ಸಹಕಾರ್ಯದರ್ಶಿ", role: "member" },
+  { name: "ಶ್ರೀ ಕೆ.ಎಸ್. ಮಂಜುನಾಥ", roleTitle: "ಖಜಾಂಚಿ", role: "member" },
+  { name: "ಶ್ರೀ ಕುಮಾರ", roleTitle: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", role: "member" },
+  { name: "ಶ್ರೀ ಮೋಹನ", roleTitle: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", role: "member" },
+  { name: "ಶ್ರೀ ಮಂಜ.ಕೆ", roleTitle: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", role: "member" },
+  { name: "ಶ್ರೀ ನಾಗನಾಯಕ", roleTitle: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", role: "member" },
+  { name: "ಶ್ರೀ ಪುಟ್ಟನಾಯಕ", roleTitle: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", role: "member" },
+  { name: "ಶ್ರೀ ಶೇಖರ.ಕೆ", roleTitle: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", role: "member" },
+  { name: "ಶ್ರೀ ಸಾಗರ್ ಕೆ.ವಿ", roleTitle: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", role: "member" },
+  { name: "ಶ್ರೀ ಸಂಜಯ್ ಕೆ.ಎಮ್", roleTitle: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", role: "member" },
+  { name: "ಶ್ರೀ ಪ್ರದೀಪ್ ಕೆ.ಎಂ", roleTitle: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", role: "member" },
+  { name: "ಶ್ರೀ ದರ್ಶನ್.ಕೆ.ಎಸ್", roleTitle: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", role: "member" },
+  { name: "ಶ್ರೀ ದೀಕ್ಷಿತ್.ಕೆ.ಎಸ್", roleTitle: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", role: "member" },
+  { name: "ಶ್ರೀ ಅಭಿಷೇಕ", roleTitle: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", role: "member" },
+  { name: "ಶ್ರೀ ಸತೀಶ", roleTitle: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", role: "member" },
+  { name: "ಶ್ರೀ ಅಭಿಜಿತ್ ನಾಯಕ ಕೆ ಎಸ್", roleTitle: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", role: "member" },
+];
 
 const KANNADA_MONTHS = [
   "ಜನವರಿ (Jan)", "ಫೆಬ್ರವರಿ (Feb)", "ಮಾರ್ಚ್ (Mar)", "ಏಪ್ರಿಲ್ (Apr)",
@@ -22,6 +47,14 @@ let membersCache = [];
 let currentUserProfile = null;
 
 const $ = (id) => document.getElementById(id);
+
+function escapeHtml(str = "") {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
 function showBanner(msg, isError = false) {
   const b = $("status-banner");
@@ -36,7 +69,35 @@ function showView(viewId) {
     .forEach((id) => $(id).classList.toggle("hidden", id !== viewId));
 }
 
-// Load available member names into dropdowns
+// Merge hardcoded Trust Deed trustees with Supabase members (Supabase email takes precedence)
+function buildMergedMembers(dbRows = []) {
+  const byName = new Map();
+
+  for (const t of SANGHA_TRUSTEES) {
+    byName.set(t.name.trim(), {
+      id: null,
+      full_name: t.name.trim(),
+      roleTitle: t.roleTitle,
+      role: t.role,
+      email: ""
+    });
+  }
+
+  for (const row of dbRows) {
+    const key = (row.full_name || "").trim();
+    if (!key) continue;
+    const existing = byName.get(key) || { roleTitle: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", role: "member" };
+    byName.set(key, {
+      ...existing,
+      ...row,
+      full_name: key
+    });
+  }
+
+  return Array.from(byName.values());
+}
+
+// Load available member names into login, forgot-password, and register dropdowns
 async function loadMembersDropdown() {
   const { data, error } = await sb
     .from("members")
@@ -44,21 +105,60 @@ async function loadMembersDropdown() {
     .order("full_name");
 
   if (error) {
-    showBanner("ಸದಸ್ಯರ ಪಟ್ಟಿ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.", true);
-    return;
+    console.error("loadMembersDropdown error:", error);
+    showBanner("Supabase ಪಟ್ಟಿ ಲೋಡ್ ಆಗಿಲ್ಲ; ಸಂಘದ ಟ್ರಸ್ಟಿ ಪಟ್ಟಿ ತೋರಿಸಲಾಗುತ್ತಿದೆ.", true);
   }
-  membersCache = data || [];
-  const options = `<option value="">-- ಹೆಸರು ಆಯ್ಕೆಮಾಡಿ --</option>` +
-    membersCache
-      .filter((m) => m.email)
-      .map((m) => `<option value="${m.email}">${m.full_name}</option>`)
-      .join("");
-  $("login-member-select").innerHTML = options;
-  $("forgot-member-select").innerHTML = options;
+
+  membersCache = buildMergedMembers(data || []);
+
+  const placeholder = `<option value="">-- ಹೆಸರು ಆಯ್ಕೆಮಾಡಿ --</option>`;
+
+  const loginRows = membersCache.map((m) => {
+    const val = m.email ? escapeHtml(m.email) : "";
+    const label = m.email
+      ? `${escapeHtml(m.full_name)} (${escapeHtml(m.roleTitle)})`
+      : `${escapeHtml(m.full_name)} — ನೋಂದಣಿ ಅಗತ್ಯ`;
+    return `<option value="${val}" data-name="${escapeHtml(m.full_name)}">${label}</option>`;
+  }).join("");
+
+  const forgotRows = membersCache.map((m) => {
+    const val = m.email ? escapeHtml(m.email) : "";
+    const label = `${escapeHtml(m.full_name)} (${escapeHtml(m.roleTitle)})`;
+    return `<option value="${val}" data-name="${escapeHtml(m.full_name)}">${label}</option>`;
+  }).join("");
+
+  $("login-member-select").innerHTML = placeholder + loginRows;
+  $("forgot-member-select").innerHTML = placeholder + forgotRows;
+
+  const regRows = membersCache.map((m) =>
+    `<option value="${escapeHtml(m.full_name)}">${escapeHtml(m.full_name)} (${escapeHtml(m.roleTitle)})</option>`
+  ).join("");
+
+  $("reg-member-select").innerHTML =
+    placeholder +
+    regRows +
+    `<option value="__custom__">+ ಹೊಸ ಹೆಸರು ನಮೂದಿಸಿ (Other / New Member)</option>`;
+
+  toggleRegisterCustomName();
 }
 
+function toggleRegisterCustomName() {
+  const sel = $("reg-member-select");
+  const wrap = $("reg-custom-name-wrap");
+  const input = $("reg-name");
+  const isCustom = sel.value === "__custom__";
+  wrap.classList.toggle("hidden", !isCustom);
+  input.required = isCustom;
+  if (!isCustom) input.value = "";
+}
+
+$("reg-member-select").onchange = toggleRegisterCustomName;
+
 // Navigation
-$("btn-show-register").onclick = () => showView("register-view");
+$("btn-show-register").onclick = async () => {
+  await loadMembersDropdown();
+  showView("register-view");
+};
 $("btn-show-login").onclick = async () => {
   await loadMembersDropdown();
   showView("login-view");
@@ -75,35 +175,51 @@ $("btn-brand-home").onclick = () => {
   document.querySelector('.nav-btn[data-tab="tab-events"]').click();
 };
 
-// 1. Register Flow
+// 1. Register Flow (Dropdown + Optional Custom Name, password-only auth)
 $("register-form").onsubmit = async (e) => {
   e.preventDefault();
-  const fullName = $("reg-name").value.trim();
+  const selectedName = $("reg-member-select").value;
+  const fullName = selectedName === "__custom__"
+    ? $("reg-name").value.trim()
+    : selectedName.trim();
+
+  if (!fullName) {
+    return showBanner("ದಯವಿಟ್ಟು ಪಟ್ಟಿಯಿಂದ ಹೆಸರು ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಹೊಸ ಹೆಸರು ನಮೂದಿಸಿ.", true);
+  }
+
   const email = $("reg-email").value.trim().toLowerCase();
   const password = $("reg-password").value;
+
+  const matchedTrustee = SANGHA_TRUSTEES.find((t) => t.name.trim() === fullName);
+  const defaultRole = matchedTrustee?.role || "member";
 
   const { data, error } = await sb.auth.signUp({ email, password });
   if (error) return showBanner(error.message, true);
 
   if (data.user) {
-    const { error: dbErr } = await sb.from("members").insert({
+    const { error: dbErr } = await sb.from("members").upsert({
       id: data.user.id,
       full_name: fullName,
       email,
-      role: "member"
-    });
+      role: defaultRole
+    }, { onConflict: "id" });
     if (dbErr) return showBanner("ನೋಂದಣಿ ವಿವರ ಉಳಿಸಲು ದೋಷ: " + dbErr.message, true);
   }
-  showBanner("ನೋಂದಣಿ ಯಶಸ್ವಿಯಾಗಿದೆ! ಈಗ ಲಾಗಿನ್ ಮಾಡಿ.");
+  showBanner("ನೋಂದಣಿ ಯಶಸ್ವಿಯಾಗಿದೆ! ಈಗ ಪಾಸ್‌ವರ್ಡ್ ಮೂಲಕ ಲಾಗಿನ್ ಮಾಡಿ.");
   await loadMembersDropdown();
   showView("login-view");
 };
 
-// 2. Password-Only Login (Name Dropdown)
+// 2. Password-Only Login (Name Dropdown, NO OTP)
 $("btn-password-login").onclick = async () => {
-  const email = $("login-member-select").value;
+  const selectEl = $("login-member-select");
+  const email = selectEl.value;
   const password = $("login-password").value;
-  if (!email || !password) return showBanner("ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.", true);
+
+  if (!email) {
+    return showBanner("ಈ ಸದಸ್ಯರು ಇನ್ನೂ ನೋಂದಣಿಯಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು ಮೊದಲು Register ಮಾಡಿ.", true);
+  }
+  if (!password) return showBanner("ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.", true);
 
   const { data, error } = await sb.auth.signInWithPassword({ email, password });
   if (error) return showBanner("ಲಾಗಿನ್ ವಿಫಲ: " + error.message, true);
@@ -112,28 +228,33 @@ $("btn-password-login").onclick = async () => {
 
 // 3. Forgot Password -> Admin Approval Queue
 $("btn-request-reset").onclick = async () => {
-  const email = $("forgot-member-select").value;
-  if (!email) return showBanner("ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ.", true);
-  const member = membersCache.find((m) => m.email === email);
-  if (!member) return;
+  const selectEl = $("forgot-member-select");
+  const email = selectEl.value;
+  const selectedName = selectEl.options[selectEl.selectedIndex]?.dataset?.name || "";
+  if (!selectedName) return showBanner("ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ.", true);
 
-  const { data: existing } = await sb
-    .from("password_reset_requests")
-    .select("*")
-    .eq("member_id", member.id)
-    .order("requested_at", { ascending: false })
-    .limit(1);
+  const member = membersCache.find((m) => (email && m.email === email) || m.full_name === selectedName);
+  if (!member) return showBanner("ಸದಸ್ಯರ ವಿವರ ಸಿಗಲಿಲ್ಲ.", true);
 
-  if (existing && existing[0]?.status === "approved") {
-    $("approved-reset-box").classList.remove("hidden");
-    showBanner("ಅಡ್ಮಿನ್ ಈಗಾಗಲೇ ಅನುಮೋದಿಸಿದ್ದಾರೆ!");
-    return;
+  if (member.id) {
+    const { data: existing } = await sb
+      .from("password_reset_requests")
+      .select("*")
+      .eq("member_id", member.id)
+      .order("requested_at", { ascending: false })
+      .limit(1);
+
+    if (existing && existing[0]?.status === "approved") {
+      $("approved-reset-box").classList.remove("hidden");
+      showBanner("ಅಡ್ಮಿನ್ ಈಗಾಗಲೇ ಅನುಮೋದಿಸಿದ್ದಾರೆ!");
+      return;
+    }
   }
 
   const { error } = await sb.from("password_reset_requests").insert({
     member_id: member.id,
     member_name: member.full_name,
-    member_email: member.email,
+    member_email: member.email || email || null,
     status: "pending"
   });
   if (error) return showBanner("ವಿನಂತಿ ಕಳುಹಿಸಲು ದೋಷ: " + error.message, true);
@@ -142,6 +263,7 @@ $("btn-request-reset").onclick = async () => {
 
 $("btn-send-reset-link").onclick = async () => {
   const email = $("forgot-member-select").value;
+  if (!email) return showBanner("ನೋಂದಾಯಿತ ಇಮೇಲ್ ಲಭ್ಯವಿಲ್ಲ.", true);
   const { error } = await sb.auth.resetPasswordForEmail(email);
   if (error) return showBanner(error.message, true);
   showBanner("ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ಲಿಂಕ್ ನಿಮ್ಮ ಇಮೇಲ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ.");
@@ -155,15 +277,21 @@ async function enterApp(user) {
     .eq("id", user.id)
     .single();
 
+  const matchedTrustee = SANGHA_TRUSTEES.find(
+    (t) => t.name.trim() === (data?.full_name || "").trim()
+  );
+
   currentUserProfile = data || { full_name: user.email, role: "member" };
   $("current-user-name").textContent = currentUserProfile.full_name;
+  $("current-user-role-title").textContent = matchedTrustee?.roleTitle || "ಸದಸ್ಯರು";
   $("current-user-role").textContent = currentUserProfile.role;
 
-  const isAdmin = currentUserProfile.role === "admin";
+  const isAdmin = currentUserProfile.role === "admin" || matchedTrustee?.role === "admin";
   $("nav-admin-btn").classList.toggle("hidden", !isAdmin);
 
   showView("app-view");
   renderMasikaSabeTree();
+  renderTrusteesList();
   await loadCompletedSabe();
   if (isAdmin) await loadAdminRequests();
 }
@@ -188,6 +316,16 @@ document.querySelectorAll(".nav-btn").forEach((btn) => {
     });
   };
 });
+
+// Trustees Directory (20 Founding Members)
+function renderTrusteesList() {
+  $("trustees-list").innerHTML = SANGHA_TRUSTEES.map((t, idx) => `
+    <div class="trustee-item">
+      <strong>${idx + 1}. ${escapeHtml(t.name)}</strong>
+      <div class="muted">ಹುದ್ದೆ: ${escapeHtml(t.roleTitle)}</div>
+    </div>
+  `).join("");
+}
 
 // Masika Sabe Tree
 function renderMasikaSabeTree() {
@@ -230,7 +368,7 @@ async function loadCompletedSabe() {
     <div class="sabe-item">
       <strong>${KANNADA_MONTHS[s.month_num - 1]} ${s.year_num}</strong>
       <div class="muted">ದಿನಾಂಕ: ${s.meeting_date} • ಸ್ಥಳ: ${s.location}</div>
-      <p style="margin:0.4rem 0 0;">${s.summary_update}</p>
+      <p style="margin:0.4rem 0 0;">${escapeHtml(s.summary_update)}</p>
     </div>
   `).join("");
 }
@@ -269,7 +407,7 @@ async function loadAdminRequests() {
   }
   container.innerHTML = data.map((r) => `
     <div class="req-item">
-      <strong>${r.member_name}</strong> (${r.member_email}) — <span class="badge">${r.status}</span>
+      <strong>${escapeHtml(r.member_name)}</strong> (${escapeHtml(r.member_email || "—")}) — <span class="badge">${escapeHtml(r.status)}</span>
       ${r.status === "pending" ? `
         <div class="req-actions">
           <button class="btn success small" onclick="updateResetStatus('${r.id}', 'approved')">ಅನುಮೋದಿಸಿ (Approve)</button>

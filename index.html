@@ -14,8 +14,10 @@
   <section id="launch-view" class="auth-screen">
     <div class="auth-card center">
       <div class="emblem">🏹</div>
+      <p class="invocation">|| ಶ್ರೀ ದೇವಮ್ಮ ಭೈರವೇಶ್ವರ ಸ್ವಾಮಿ ಪ್ರಸನ್ನ ||</p>
       <h1 class="sangha-title">ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.), ಕೆಳಗನಹಳ್ಳಿ</h1>
-      <p class="subtitle">ನೋಂದಣಿ ಸಂಖ್ಯೆ: KRN-4-00093-2026-27 • ಪಿನ್: 571108</p>
+      <p class="subtitle">ರಾವಂದೂರು ಹೋಬಳಿ, ಪಿರಿಯಾಪಟ್ಟಣ ತಾ||, ಮೈಸೂರು ಜಿಲ್ಲೆ • ಪಿನ್: 571108</p>
+      <p class="meta-line">ನೋಂದಣಿ ಸಂಖ್ಯೆ: KRN-4-00093-2026-27 • ಟ್ರಸ್ಟ್ ದಿನಾಂಕ: 12-11-2026</p>
       <div class="launch-actions">
         <button id="btn-show-login" class="btn primary full">ಲಾಗಿನ್ (Login)</button>
         <button id="btn-show-register" class="btn secondary full">ಮೊದಲ ಬಾರಿ ಲಾಗಿನ್? ನೋಂದಣಿ ಮಾಡಿ (Register)</button>
@@ -23,14 +25,22 @@
     </div>
   </section>
 
-  <!-- 2. REGISTER SCREEN -->
+  <!-- 2. REGISTER SCREEN (DROPDOWN + OPTIONAL CUSTOM NAME) -->
   <section id="register-view" class="auth-screen hidden">
     <div class="auth-card">
       <h2>ಹೊಸ ಸದಸ್ಯರ ನೋಂದಣಿ</h2>
-      <p class="subtitle">ನಿಮ್ಮ ಹೆಸರು, ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.</p>
+      <p class="subtitle">ಪಟ್ಟಿಯಿಂದ ನಿಮ್ಮ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ (ಅಥವಾ ಹೊಸ ಹೆಸರು ನಮೂದಿಸಿ), ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.</p>
       <form id="register-form">
-        <label>ಪೂರ್ಣ ಹೆಸರು (Full Name)</label>
-        <input id="reg-name" type="text" placeholder="ಉದಾ: ಶ್ರೀ ಲೋಹಿತ್ ಕುಮಾರ್ ಕೆ.ಕೆ." required />
+        <label>ಪೂರ್ಣ ಹೆಸರು (Select Name)</label>
+        <select id="reg-member-select">
+          <option value="">-- ಹೆಸರು ಆಯ್ಕೆಮಾಡಿ --</option>
+          <option value="__custom__">+ ಹೊಸ ಹೆಸರು ನಮೂದಿಸಿ (Other / New Member)</option>
+        </select>
+
+        <div id="reg-custom-name-wrap" class="hidden">
+          <label>ಹೊಸ ಪೂರ್ಣ ಹೆಸರು (Custom Full Name)</label>
+          <input id="reg-name" type="text" placeholder="ಉದಾ: ಶ್ರೀ ಲೋಹಿತ್ ಕುಮಾರ್.ಕೆ.ಕೆ" />
+        </div>
 
         <label>ಇಮೇಲ್ ವಿಳಾಸ (Email Address)</label>
         <input id="reg-email" type="email" placeholder="example@gmail.com" required />
@@ -44,10 +54,11 @@
     </div>
   </section>
 
-  <!-- 3. LOGIN SCREEN (DROPDOWN + PASSWORD ONLY) -->
+  <!-- 3. LOGIN SCREEN (DROPDOWN + PASSWORD ONLY, NO OTP) -->
   <section id="login-view" class="auth-screen hidden">
     <div class="auth-card">
       <h2>ಸದಸ್ಯರ ಲಾಗಿನ್</h2>
+      <p class="subtitle">ಪಾಸ್‌ವರ್ಡ್ ಮೂಲಕ ಮಾತ್ರ ಲಾಗಿನ್ (OTP ಇಲ್ಲ).</p>
 
       <label>ನಿಮ್ಮ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ (Select Name)</label>
       <select id="login-member-select">
@@ -55,7 +66,7 @@
       </select>
 
       <label>ಪಾಸ್‌ವರ್ಡ್ (Password)</label>
-      <input id="login-password" type="password" placeholder="ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ" />
+      <input id="login-password" type="password" placeholder="ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ" autocomplete="current-password" />
 
       <button id="btn-password-login" type="button" class="btn primary full">ಲಾಗಿನ್ ಮಾಡಿ (Login)</button>
       <button id="btn-show-forgot" type="button" class="btn link full">ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ? (Forgot Password)</button>
@@ -99,12 +110,14 @@
       <nav class="nav-menu">
         <button class="nav-btn active" data-tab="tab-events">📅 ಕಾರ್ಯಕ್ರಮಗಳು</button>
         <button class="nav-btn" data-tab="tab-completed">✅ ನಡೆದ ಸಭೆಗಳು</button>
+        <button class="nav-btn" data-tab="tab-trustees">👥 ಸಂಸ್ಥಾಪಕ ಟ್ರಸ್ಟಿಗಳು (20)</button>
         <button id="nav-admin-btn" class="nav-btn hidden" data-tab="tab-admin">🛡️ ಅಡ್ಮಿನ್ ಅನುಮೋದನೆ</button>
       </nav>
 
       <div class="user-footer">
         <div id="current-user-name" class="user-name"></div>
-        <div id="current-user-role" class="user-role badge"></div>
+        <div id="current-user-role-title" class="muted" style="color:#cbd5e1;font-size:0.8rem;"></div>
+        <div id="current-user-role" class="user-role badge" style="margin-top:0.35rem;"></div>
         <button id="btn-logout" class="btn secondary small full" style="margin-top:0.6rem;">ಲಾಗ್ ಔಟ್</button>
       </div>
     </aside>
@@ -114,7 +127,7 @@
       <section id="tab-events" class="tab-panel">
         <div class="card">
           <h2>ಕಾರ್ಯಕ್ರಮಗಳು — ಮಾಸಿಕ ಸಭೆ ವೇಳಾಪಟ್ಟಿ</h2>
-          <p class="muted">ಪ್ರತಿ ತಿಂಗಳ 10ರಂದು ಸಂಜೆ 7:00 ಗಂಟೆಗೆ • ಸ್ಥಳ: ದೇವನ ಮನೆ</p>
+          <p class="muted">ಪ್ರತಿ ತಿಂಗಳ 10ರಂದು ಸಂಜೆ 7:00 ಗಂಟೆಗೆ • ಸ್ಥಳ: ದೇವನ ಮನೆ • ಮಾಸಿಕ ಉಳಿತಾಯ: ₹100 (ದಂಡ ₹125)</p>
           <div id="masika-sabe-tree" class="tree-container"></div>
         </div>
       </section>
@@ -156,7 +169,16 @@
         </div>
       </section>
 
-      <!-- Tab 3: Admin Approvals -->
+      <!-- Tab 3: ಸಂಸ್ಥಾಪಕ ಟ್ರಸ್ಟಿಗಳು -->
+      <section id="tab-trustees" class="tab-panel hidden">
+        <div class="card">
+          <h2>ಸಂಸ್ಥಾಪಕ ಟ್ರಸ್ಟಿಗಳು ಮತ್ತು ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ (20 ಸದಸ್ಯರು)</h2>
+          <p class="muted">ನೋಂದಣಿ ಸಂಖ್ಯೆ: KRN-4-00093-2026-27 • ಬ್ಯಾಂಕ್ ಜಂಟಿ ಖಾತೆ: ಬ್ಯಾಂಕ್ ಆಫ್ ಬರೋಡ (ರಾವಂದೂರು ಶಾಖೆ) — ಗೌರವಾಧ್ಯಕ್ಷರು, ಅಧ್ಯಕ್ಷರು ಮತ್ತು ಖಜಾಂಚಿ</p>
+          <div id="trustees-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Admin Approvals -->
       <section id="tab-admin" class="tab-panel hidden">
         <div class="card">
           <h2>ಅಡ್ಮಿನ್ ಅನುಮೋದನೆ — ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ವಿನಂತಿಗಳು</h2>
