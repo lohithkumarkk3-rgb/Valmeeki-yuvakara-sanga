@@ -95,39 +95,102 @@ $("btnEnterAuth").onclick = () => { $("welcomeView").classList.add("hidden"); $(
 function initAuthSelects() {
   const lSel = $("loginMemberSelect");
   const rSel = $("regMemberSelect");
-  lSel.innerHTML = ""; rSel.innerHTML = "";
-  MEMBERS.forEach((m) => {
-    lSel.add(new Option(`${m.name} (${m.role})`, m.id));
-    if (m.id !== "trustee_01") rSel.add(new Option(`${m.name} (${m.role})`, m.id));
-  });
+  const fpSel = $("fpMemberSelect");
+  if (lSel) {
+    lSel.innerHTML = "";
+    MEMBERS.forEach((m) => lSel.add(new Option(`${m.name} (${m.role})`, m.id)));
+  }
+  if (rSel) {
+    rSel.innerHTML = "";
+    MEMBERS.forEach((m) => {
+      if (m.id !== "trustee_01") rSel.add(new Option(`${m.name} (${m.role})`, m.id));
+    });
+  }
+  if (fpSel) {
+    fpSel.innerHTML = "";
+    MEMBERS.forEach((m) => fpSel.add(new Option(`${m.name} (${m.role})`, m.id)));
+  }
 }
 initAuthSelects();
 
 $("modeLoginBtn").onclick = () => { $("modeLoginBtn").classList.add("active"); $("modeRegisterBtn").classList.remove("active"); $("loginCard").classList.remove("hidden"); $("registerCard").classList.add("hidden"); };
 $("modeRegisterBtn").onclick = () => { $("modeRegisterBtn").classList.add("active"); $("modeLoginBtn").classList.remove("active"); $("registerCard").classList.remove("hidden"); $("loginCard").classList.add("hidden"); };
 
+function normalizeKey(v) {
+  return (v || "").toString().trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function findMemberByInput(raw) {
+  const cleaned = normalizeKey(raw);
+  if (!cleaned) return null;
+  const byId = MEMBERS.find((m) => normalizeKey(m.id) === cleaned);
+  if (byId) return byId;
+  const byName = MEMBERS.find((m) => normalizeKey(m.name) === cleaned);
+  if (byName) return byName;
+  const withoutSri = cleaned.replace(/^ಶ್ರೀ\s+/u, "");
+  return MEMBERS.find((m) => normalizeKey(m.name).replace(/^ಶ್ರೀ\s+/u, "") === withoutSri) || null;
+}
+
 $("btnRegisterSubmit").onclick = () => {
   const mid = $("regMemberSelect").value;
   const mobile = $("regMobileInput").value.replace(/\D/g, "").slice(-10);
   const pwd = $("regPasswordInput").value;
+  const confirmPwd = $("regConfirmPasswordInput")?.value ?? "";
   if (mobile.length !== 10) return toast("10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ");
   if (pwd.length < 6) return toast("ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರ ಇರಲಿ");
+  if (pwd !== confirmPwd) return toast("ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ (Passwords do not match)");
+
   const isAdmin = Boolean(ADMINS[mid]);
-  state.users[mid] = { ...(state.users[mid] || {}), mobile, password: pwd, status: isAdmin ? "approved" : "pending", avatar: state.users[mid]?.avatar || "assets/logo.png", pendingAvatar: "" };
+  const existing = state.users[mid] || {};
+  state.users[mid] = {
+    ...existing,
+    mobile,
+    password: pwd,
+    status: isAdmin ? "approved" : "pending",
+    avatar: existing.avatar || "assets/logo.png",
+    pendingAvatar: ""
+  };
   save();
-  $("regMobileInput").value = ""; $("regPasswordInput").value = "";
+  $("regMobileInput").value = "";
+  $("regPasswordInput").value = "";
+  if ($("regConfirmPasswordInput")) $("regConfirmPasswordInput").value = "";
+  if ($("loginMemberSelect")) $("loginMemberSelect").value = mid;
+  $("loginPasswordInput").value = "";
   updateAdminBadge();
-  toast(isAdmin ? "ನೋಂದಣಿ ಯಶಸ್ವಿಯಾಗಿದೆ!" : "ನೋಂದಣಿ ಸಲ್ಲಿಸಲಾಗಿದೆ! Admin ಅನುಮೋದನೆಗಾಗಿ ಕಾಯಿರಿ.");
+  toast(isAdmin ? "ನೋಂದಣಿ ಯಶಸ್ವಿಯಾಗಿದೆ! ಈಗ ಲಾಗಿನ್ ಮಾಡಿ." : "ನೋಂದಣಿ ಸಲ್ಲಿಸಲಾಗಿದೆ! Admin ಅನುಮೋದನೆಗಾಗಿ ಕಾಯಿರಿ.");
   $("modeLoginBtn").click();
 };
 
 $("btnLoginSubmit").onclick = () => {
-  const mid = $("loginMemberSelect").value;
+  const selectedVal = $("loginMemberSelect").value;
+  const member = findMemberByInput(selectedVal);
+  const mid = member ? member.id : selectedVal;
   const pwd = $("loginPasswordInput").value;
   const rec = state.users[mid];
-  if (!rec && !ADMINS[mid]) return toast("ಮೊದಲು ನೋಂದಣಿ ಮಾಡಿ");
-  if (rec?.password && pwd && rec.password !== pwd) return toast("ತಪ್ಪಾದ ಪಾಸ್‌ವರ್ಡ್");
-  if (rec && rec.status === "pending" && !ADMINS[mid]) return toast("ನಿಮ್ಮ ನೋಂದಣಿ Admin ಅನುಮೋದನೆಗೆ ಬಾಕಿಯಿದೆ");
+
+  if (!pwd) return toast("ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ");
+
+  // Pre-approved admins can set their initial password on first login if not yet registered
+  if (!rec && ADMINS[mid]) {
+    if (pwd.length < 6) return toast("ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರ ಇರಲಿ");
+    state.users[mid] = {
+      mobile: mid === "trustee_01" ? "9902763780" : "7353684290",
+      password: pwd,
+      status: "approved",
+      avatar: "assets/logo.png",
+      pendingAvatar: ""
+    };
+    save();
+    $("loginPasswordInput").value = "";
+    return enterApp(mid);
+  }
+
+  if (!rec) return toast("ಈ ಸದಸ್ಯರ ನೋಂದಣಿ ಇನ್ನೂ ಇಲ್ಲ. ಮೊದಲು ನೋಂದಣಿ ಮಾಡಿ.");
+  if (rec.status === "pending" && !ADMINS[mid]) return toast("ನಿಮ್ಮ ನೋಂದಣಿ Admin ಅನುಮೋದನೆಗೆ ಬಾಕಿಯಿದೆ");
+  if (!rec.password) return toast("ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಲಾಗಿಲ್ಲ. 'ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ?' ಬಳಸಿ.");
+  if (rec.password !== pwd) return toast("ತಪ್ಪಾದ ಪಾಸ್‌ವರ್ಡ್ (Incorrect password)");
+
+  $("loginPasswordInput").value = "";
   enterApp(mid);
 };
 
@@ -389,3 +452,45 @@ if ($("btnCloseLightbox")) {
 if ($("photoLightbox")) {
   $("photoLightbox").onclick = (e) => { if (e.target === $("photoLightbox")) $("photoLightbox").classList.remove("open"); };
 }
+
+(function initForgotPassword() {
+  const fpSel = $("fpMemberSelect");
+  if (fpSel && fpSel.options.length === 0) {
+    MEMBERS.forEach((m) => fpSel.add(new Option(`${m.name} (${m.role})`, m.id)));
+  }
+  if ($("btnOpenForgotPassword")) {
+    $("btnOpenForgotPassword").onclick = () => {
+      const curLogin = $("loginMemberSelect")?.value;
+      if (curLogin && fpSel) fpSel.value = curLogin;
+      if ($("fpMobileInput")) $("fpMobileInput").value = "";
+      if ($("fpNewPasswordInput")) $("fpNewPasswordInput").value = "";
+      if ($("fpConfirmPasswordInput")) $("fpConfirmPasswordInput").value = "";
+      $("forgotPasswordModal").classList.add("open");
+    };
+  }
+  if ($("btnResetPasswordSubmit")) {
+    $("btnResetPasswordSubmit").onclick = () => {
+      const mid = $("fpMemberSelect").value;
+      const mobile = ($("fpMobileInput").value || "").replace(/\D/g, "").slice(-10);
+      const newPwd = $("fpNewPasswordInput").value || "";
+      const confirmPwd = $("fpConfirmPasswordInput")?.value || "";
+      if (mobile.length !== 10) return toast("10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ");
+      if (newPwd.length < 6) return toast("ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರ ಇರಲಿ");
+      if (newPwd !== confirmPwd) return toast("ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ");
+
+      const rec = state.users[mid];
+      if (!rec) {
+        return toast("ಈ ಸದಸ್ಯರ ನೋಂದಣಿ ಇನ್ನೂ ಇಲ್ಲ. ದಯವಿಟ್ಟು ಮೊದಲು ನೋಂದಣಿ ಮಾಡಿ.");
+      }
+      if (rec.mobile && rec.mobile !== mobile) {
+        return toast("ನೋಂದಾಯಿತ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.");
+      }
+      state.users[mid] = { ...rec, mobile, password: newPwd };
+      save();
+      closeModal("forgotPasswordModal");
+      if ($("loginMemberSelect")) $("loginMemberSelect").value = mid;
+      if ($("loginPasswordInput")) $("loginPasswordInput").value = "";
+      toast("ಪಾಸ್‌ವರ್ಡ್ ಯಶಸ್ವಿಯಾಗಿ ಮರುಹೊಂದಿಸಲಾಗಿದೆ! ಈಗ ಲಾಗಿನ್ ಮಾಡಿ.");
+    };
+  }
+})();
