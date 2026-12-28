@@ -2,1022 +2,187 @@
 <html lang="kn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#7D0A14" />
-  <title>ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.), ಕೆಳಗನಹಳ್ಳಿ</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --maroon: #7D0A14;
-      --maroon-dark: #5A060E;
-      --gold: #D4AF37;
-      --gold-light: #F5E6B3;
-      --saffron: #FF9933;
-      --cream: #FDFBF7;
-      --card: #FFFFFF;
-      --text: #212121;
-      --muted: #666666;
-      --border: #E8DEC8;
-      --success: #1B7A3D;
-      --danger: #B3261E;
-      --warn: #8A5300;
-      --amber-bg: #FFF6E0;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Noto Sans Kannada', 'Inter', system-ui, sans-serif;
-      background: #ECE6DA;
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-    }
-    .app-shell {
-      width: 100%;
-      max-width: 520px;
-      background: var(--cream);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      box-shadow: 0 0 30px rgba(0,0,0,0.12);
-    }
-    .demo-banner {
-      background: var(--amber-bg);
-      color: var(--warn);
-      font-size: 11px;
-      padding: 6px 12px;
-      text-align: center;
-      border-bottom: 1px solid #F0D999;
-      font-weight: 600;
-    }
-    .header {
-      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
-      color: #fff;
-      padding: 10px 12px;
-      border-bottom: 3px solid var(--gold);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .header-motto {
-      font-size: 10px;
-      color: var(--gold-light);
-      text-align: center;
-      margin-bottom: 4px;
-    }
-    .header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .logo-img {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2px solid var(--gold);
-      object-fit: cover;
-      background: #fff;
-      flex-shrink: 0;
-    }
-    .header-title { flex: 1; line-height: 1.22; }
-    .header-title h1 { font-size: 13px; font-weight: 700; color: #fff; }
-    .header-title p { font-size: 9.8px; color: var(--gold-light); }
-    .header-actions { display: flex; align-items: center; gap: 6px; }
-    .icon-btn {
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(212,175,55,0.55);
-      color: #fff;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      cursor: pointer;
-      position: relative;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .icon-btn img { width: 100%; height: 100%; object-fit: cover; }
-    .badge {
-      position: absolute;
-      top: -3px;
-      right: -3px;
-      background: var(--saffron);
-      color: #000;
-      font-size: 9px;
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 10px;
-    }
-    .content { flex: 1; padding: 12px 12px 86px; overflow-y: auto; }
-    .hero-card {
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1.5px solid var(--gold);
-      background: #fff;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    }
-    .hero-img { width: 100%; height: 220px; object-fit: cover; display: block; background: var(--maroon-dark); }
-    .hero-body { padding: 12px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px;
-      margin-bottom: 12px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-    }
-    .card-maroon {
-      background: linear-gradient(135deg, #FFFDF8, #FBF2DC);
-      border: 1px solid var(--gold);
-    }
-    .card h2 {
-      font-size: 13.8px;
-      color: var(--maroon);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .card h3 { font-size: 13px; color: var(--maroon); margin-bottom: 6px; }
-    .role-pill {
-      display: inline-block;
-      background: var(--maroon);
-      color: var(--gold-light);
-      font-size: 10px;
-      padding: 2px 8px;
-      border-radius: 12px;
-      font-weight: 600;
-    }
-    .role-pill.admin { background: var(--gold); color: var(--maroon-dark); }
-    .status-pill {
-      display: inline-block;
-      font-size: 10px;
-      padding: 2px 7px;
-      border-radius: 10px;
-      font-weight: 700;
-    }
-    .st-pending { background: #FFF3CD; color: #7A4F01; }
-    .st-approved { background: #D4EDDA; color: #155724; }
-    .st-ignored { background: #E2E3E5; color: #383D41; }
-    .btn {
-      width: 100%;
-      padding: 10px 12px;
-      border: none;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-decoration: none;
-    }
-    .btn-primary { background: var(--maroon); color: #fff; }
-    .btn-gold { background: var(--gold); color: var(--maroon-dark); }
-    .btn-outline { background: transparent; color: var(--maroon); border: 1.5px solid var(--maroon); }
-    .btn-sm { padding: 5px 9px; font-size: 11.5px; width: auto; border-radius: 8px; }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-muted { background: #6C757D; color: #fff; }
-    input, select, textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid #CFC3A8;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 13px;
-      background: #fff;
-      color: var(--text);
-      margin-bottom: 9px;
-    }
-    label { display: block; font-size: 11.8px; font-weight: 600; color: var(--maroon-dark); margin-bottom: 4px; }
-    .progress-bar { width: 100%; height: 10px; background: #EDE3CC; border-radius: 6px; overflow: hidden; margin: 8px 0; }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--maroon), var(--saffron)); }
-    .ledger-row { display: flex; justify-content: space-between; font-size: 12.2px; padding: 5px 0; border-bottom: 1px dashed #EAE0C8; }
-    .ledger-row:last-child { border-bottom: none; }
-    .ledger-row.total { border-top: 1.5px solid var(--maroon); border-bottom: none; margin-top: 4px; padding-top: 7px; font-weight: 700; color: var(--maroon); font-size: 13px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .gallery-item { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
-    .gallery-item img { width: 100%; height: 130px; object-fit: cover; display: block; }
-    .gallery-cap { padding: 6px 8px; font-size: 11px; }
-    .filter-row { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
-    .chip { padding: 5px 10px; border-radius: 16px; font-size: 11.2px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-weight: 600; }
-    .chip.active { background: var(--maroon); color: #fff; border-color: var(--maroon); }
-    .list-item { border-bottom: 1px solid #EFE7D6; padding: 9px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; font-size: 12.3px; }
-    .list-item:last-child { border-bottom: none; }
-    .muted { color: var(--muted); font-size: 11.3px; }
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      width: 100%;
-      max-width: 520px;
-      background: #fff;
-      border-top: 2px solid var(--gold);
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      z-index: 25;
-    }
-    .nav-btn {
-      background: transparent;
-      border: none;
-      padding: 7px 2px;
-      font-family: inherit;
-      font-size: 9.5px;
-      color: #666;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-weight: 600;
-    }
-    .nav-btn.active { color: var(--maroon); background: #FBF4E4; }
-    .accordion-header {
-      width: 100%;
-      background: #FAF3E3;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 11px;
-      text-align: left;
-      font-family: inherit;
-      font-size: 12.2px;
-      font-weight: 700;
-      color: var(--maroon);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
-    .accordion-body { font-size: 11.9px; line-height: 1.55; padding: 6px 10px 10px; color: #333; display: none; }
-    .accordion-body.open { display: block; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 50; display: none; align-items: center; justify-content: center; padding: 14px; }
-    .modal-backdrop.open { display: flex; }
-    .modal { background: var(--cream); border: 2px solid var(--gold); border-radius: 14px; width: 100%; max-width: 460px; max-height: 86vh; overflow-y: auto; padding: 15px; }
-    .toast { position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%); background: #222; color: #fff; padding: 8px 14px; border-radius: 20px; font-size: 12px; z-index: 100; display: none; }
-    .hidden { display: none !important; }
-    .notif-bar { background: #FFF3E0; border-left: 4px solid var(--saffron); padding: 8px 10px; border-radius: 8px; font-size: 11.8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ — ಕೆಳಗನಹಳ್ಳಿ</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Supabase JS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<div class="app-shell">
-  <div id="demoBanner" class="demo-banner">
-    Testing Mode: Demo OTP is <strong>123456</strong> (Password login also supported after registration). Zero Aadhaar numbers stored.
-  </div>
-
-  <!-- HEADER -->
-  <header class="header">
-    <div class="header-motto">ಶ್ರೀ ದೇವಮ್ಮ ಭೈರವೇಶ್ವರ ಸ್ವಾಮಿ ಪ್ರಸನ್ನ</div>
-    <div class="header-row">
-      <img src="assets/logo.png" onerror="this.src='assets/logo.svg'" alt="Sanga Logo" class="logo-img" />
-      <div class="header-title">
-        <h1>ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.)</h1>
-        <p>ಕೆಳಗನಹಳ್ಳಿ | ನೋಂ. ಸಂ: KRN-4-00093-2026-27</p>
-      </div>
-      <div id="headerActions" class="header-actions hidden">
-        <button class="icon-btn" id="btnAdminBell" title="Admin Approvals">
-          🔔<span id="pendingBadge" class="badge hidden">0</span>
-        </button>
-        <button class="icon-btn" id="btnProfileMenu" title="Member Profile">
-          <img id="headerAvatar" src="assets/logo.svg" alt="Profile" />
-        </button>
-      </div>
+  <header class="top-header">
+    <div class="header-top-row">
+      <span class="blessing">ಶ್ರೀ ದೇವಮ್ಮ ಭೈರವೇಶ್ವರ ಸ್ವಾಮಿ ಪ್ರಸನ್ನ</span>
+      <span class="reg-no">ನೋಂದಣಿ ಸಂಖ್ಯೆ: KRN-4-00093-2026-27</span>
     </div>
+    <h1>ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ</h1>
+    <p class="subtitle">ಕೆಳಗನಹಳ್ಳಿ • ಪಿರಿಯಾಪಟ್ಟಣ ತಾಲೂಕು • ಮೈಸೂರು ಜಿಲ್ಲೆ — 571108</p>
   </header>
 
-  <!-- AUTH / FIRST-TIME REGISTRATION VIEW -->
-  <main id="authView" class="content">
-    <div class="hero-card">
-      <img src="assets/hero.jpg" onerror="this.src='assets/hero.svg'" alt="Main Sanga Image" class="hero-img" />
-      <div class="hero-body">
-        <h2 style="font-size:14.5px; color:var(--maroon);">ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.), ಕೆಳಗನಹಳ್ಳಿ</h2>
-        <p class="muted">ನೋಂದಣಿ ಸಂಖ್ಯೆ: KRN-4-00093-2026-27 | ಟ್ರಸ್ಟ್ ಡೀಡ್: 12-11-2026 | ಪಿರಿಯಾಪಟ್ಟಣ ತಾ. - 571108</p>
+  <main class="container">
+    <!-- Toast / Status Banner -->
+    <div id="status-banner" class="banner hidden"></div>
+
+    <!-- 1. LAUNCH SCREEN (Two simple options) -->
+    <section id="launch-view" class="card">
+      <h2>ಸ್ವಾಗತ / Welcome</h2>
+      <p class="muted">ಮುಂದುವರಿಯಲು ನಿಮ್ಮ ಆಯ್ಕೆಯನ್ನು ಆರಿಸಿ:</p>
+      <div class="launch-actions">
+        <button id="btn-show-register" class="btn primary">
+          ಮೊದಲ ಬಾರಿ ಲಾಗಿನ್? ನೋಂದಣಿ ಮಾಡಿ (Register)
+        </button>
+        <button id="btn-show-login" class="btn secondary">
+          ಈಗಾಗಲೇ ಸದಸ್ಯರಾಗಿದ್ದೀರಾ? ಲಾಗಿನ್ ಮಾಡಿ (Login)
+        </button>
       </div>
-    </div>
+    </section>
 
-    <div class="filter-row">
-      <button class="chip active" id="modeLoginBtn">ಸದಸ್ಯರ ಲಾಗಿನ್ (Login)</button>
-      <button class="chip" id="modeRegisterBtn">ಮೊದಲ ಬಾರಿ ನೋಂದಣಿ (20 ಸದಸ್ಯರು ಮಾತ್ರ)</button>
-    </div>
+    <!-- 2A. REGISTER VIEW -->
+    <section id="register-view" class="card hidden">
+      <button class="btn-link back-to-launch">← ಹಿಂದಕ್ಕೆ (Back)</button>
+      <h2>ಹೊಸ ಸದಸ್ಯರ ನೋಂದಣಿ (Register)</h2>
+      <form id="register-form">
+        <label>ಪೂರ್ಣ ಹೆಸರು (Full Name)</label>
+        <input type="text" id="reg-name" placeholder="ಉದಾ: ಕೀರ್ತಿ ಕೆ.ಎಸ್." required />
 
-    <!-- LOGIN CARD -->
-    <div id="loginCard" class="card">
-      <h3>ಲಾಗಿನ್ (Password ಅಥವಾ OTP)</h3>
-      <label>ನಿಮ್ಮ ಹೆಸರು ಆಯ್ಕೆ ಮಾಡಿ</label>
-      <select id="loginMemberSelect"></select>
-      <label>ಲಾಗಿನ್ ವಿಧಾನ</label>
-      <select id="loginMethod">
-        <option value="password">ಪಾಸ್‌ವರ್ಡ್ (Password)</option>
-        <option value="otp">OTP (Demo: 123456)</option>
+        <label>ಇಮೇಲ್ ವಿಳಾಸ (Email for OTP & Login)</label>
+        <input type="email" id="reg-email" placeholder="example@gmail.com" required />
+
+        <label>ಪಾಸ್‌ವರ್ಡ್ (Password)</label>
+        <input type="password" id="reg-password" minlength="6" placeholder="ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳು" required />
+
+        <button type="submit" class="btn primary full">ನೋಂದಣಿ ಪೂರ್ಣಗೊಳಿಸಿ (Register)</button>
+      </form>
+    </section>
+
+    <!-- 2B. LOGIN VIEW (Dropdown + OTP Recommended / Password + Forgot Password) -->
+    <section id="login-view" class="card hidden">
+      <button class="btn-link back-to-launch">← ಹಿಂದಕ್ಕೆ (Back)</button>
+      <h2>ಸದಸ್ಯರ ಲಾಗಿನ್ (Member Login)</h2>
+
+      <label for="login-member-select">ನಿಮ್ಮ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ (Select Your Name)</label>
+      <select id="login-member-select" required>
+        <option value="">-- ಹೆಸರು ಆಯ್ಕೆಮಾಡಿ --</option>
       </select>
-      <div id="loginPasswordBox">
-        <label>ಪಾಸ್‌ವರ್ಡ್</label>
-        <input type="password" id="loginPasswordInput" placeholder="ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ" />
+
+      <div class="tabs">
+        <button type="button" class="tab active" data-auth="otp">OTP ಲಾಗಿನ್ (ಶಿಫಾರಸು / Recommended)</button>
+        <button type="button" class="tab" data-auth="password">ಪಾಸ್‌ವರ್ಡ್ (Password)</button>
       </div>
-      <div id="loginOtpBox" class="hidden">
-        <label>6-ಅಂಕಿಯ OTP</label>
-        <input type="text" id="loginOtpInput" maxlength="6" placeholder="123456" inputmode="numeric" />
+
+      <!-- OTP Login Panel -->
+      <div id="auth-otp-panel">
+        <button type="button" id="btn-send-otp" class="btn primary full">OTP ಕಳುಹಿಸಿ (Send Real-time OTP)</button>
+        <div id="otp-verify-box" class="hidden mt-1">
+          <label>6-ಅಂಕಿಯ OTP ನಮೂದಿಸಿ (Enter OTP from Email)</label>
+          <input type="text" id="login-otp-code" maxlength="6" placeholder="123456" />
+          <button type="button" id="btn-verify-otp" class="btn success full">OTP ಪರಿಶೀಲಿಸಿ & ಲಾಗಿನ್</button>
+        </div>
       </div>
-      <button class="btn btn-primary" id="btnLoginSubmit">ಲಾಗಿನ್ ಮಾಡಿ</button>
-      <p class="muted" style="margin-top:8px;">
-        ಗಮನಿಸಿ: <strong>ಶ್ರೀ ಲೋಹಿತ್ ಕುಮಾರ್.ಕೆ.ಕೆ</strong> (Admin) ಮೊದಲೇ ಸಕ್ರಿಯರಾಗಿದ್ದಾರೆ. ಇತರ 19 ಸದಸ್ಯರು ಮೊದಲು ನೋಂದಣಿ ಮಾಡಿ Admin ಅನುಮೋದನೆ ಪಡೆಯಬೇಕು.
+
+      <!-- Password Login Panel -->
+      <div id="auth-password-panel" class="hidden">
+        <label>ಪಾಸ್‌ವರ್ಡ್ (Password)</label>
+        <input type="password" id="login-password" placeholder="ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್" />
+        <button type="button" id="btn-password-login" class="btn primary full">ಲಾಗಿನ್ (Login)</button>
+        <button type="button" id="btn-show-forgot" class="btn-link mt-1">
+          ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿದ್ದೀರಾ? (Forgot Password — Admin Approval)
+        </button>
+      </div>
+    </section>
+
+    <!-- 2C. FORGOT PASSWORD (ADMIN APPROVAL REQUEST) -->
+    <section id="forgot-view" class="card hidden">
+      <button class="btn-link" id="btn-back-to-login">← ಲಾಗಿನ್‌ಗೆ ಹಿಂದಿರುಗಿ</button>
+      <h2>ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ವಿನಂತಿ (Reset Request)</h2>
+      <p class="muted">
+        ನಿಮ್ಮ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ ವಿನಂತಿ ಕಳುಹಿಸಿ. ಅಧ್ಯಕ್ಷರು/ಅಡ್ಮಿನ್ ಅನುಮೋದಿಸಿದ ನಂತರ ಮಾತ್ರ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಬಹುದು.
       </p>
-    </div>
+      <label for="forgot-member-select">ಹೆಸರು ಆಯ್ಕೆಮಾಡಿ (Select Username)</label>
+      <select id="forgot-member-select">
+        <option value="">-- ಹೆಸರು ಆಯ್ಕೆಮಾಡಿ --</option>
+      </select>
+      <button type="button" id="btn-request-reset" class="btn primary full">
+        ಅಡ್ಮಿನ್ ಅನುಮೋದನೆಗಾಗಿ ವಿನಂತಿ ಕಳುಹಿಸಿ
+      </button>
 
-    <!-- FIRST-TIME REGISTRATION CARD -->
-    <div id="registerCard" class="card hidden">
-      <h3>ಮೊದಲ ಬಾರಿ ಸದಸ್ಯತ್ವ ನೋಂದಣಿ (20 ಸಂಸ್ಥಾಪಕ ಸದಸ್ಯರು ಮಾತ್ರ)</h3>
-      <label>ಸಂಸ್ಥಾಪಕ ಸದಸ್ಯರ ಹೆಸರು ಆಯ್ಕೆ ಮಾಡಿ</label>
-      <select id="regMemberSelect"></select>
-      <label>ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (10 ಅಂಕಿ)</label>
-      <input type="tel" id="regMobileInput" maxlength="10" placeholder="ಉದಾ: 9876543210" />
-      <label>ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ರಚಿಸಿ (ಕನಿಷ್ಠ 4 ಅಕ್ಷರ)</label>
-      <input type="password" id="regPasswordInput" placeholder="ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ" />
-      <label>OTP ದೃಢೀಕರಣ (Testing Mode: 123456)</label>
-      <input type="text" id="regOtpInput" maxlength="6" placeholder="123456" inputmode="numeric" />
-      <button class="btn btn-gold" id="btnRegisterSubmit">ಅನುಮೋದನೆಗೆ ಸಲ್ಲಿಸಿ (Lohith / Keerthi)</button>
-    </div>
+      <div id="approved-reset-box" class="hidden mt-1">
+        <hr />
+        <h3>ಅನುಮೋದನೆ ದೊರೆತಿದೆ! ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಿ</h3>
+        <p class="muted">ನಿಮ್ಮ ಇಮೇಲ್‌ಗೆ ಬಂದ ಮರುಹೊಂದಿಸುವ ಲಿಂಕ್ / OTP ಬಳಸಿ ಅಥವಾ ಕೆಳಗಿನಿಂದ OTP ಪಡೆಯಿರಿ.</p>
+        <button type="button" id="btn-send-reset-otp" class="btn success full">
+          Reset OTP / Link ಕಳುಹಿಸಿ
+        </button>
+      </div>
+    </section>
 
-    <!-- PENDING APPROVAL SCREEN -->
-    <div id="pendingApprovalCard" class="card card-maroon hidden" style="text-align:center;">
-      <div style="font-size:32px;">⏳</div>
-      <h2 style="justify-content:center; margin-top:4px;">ನಿರ್ವಾಹಕರ ಅನುಮೋದನೆ ಬಾಕಿಯಿದೆ</h2>
-      <p class="muted" id="pendingDetailText" style="margin:8px 0;"></p>
-      <button class="btn btn-outline btn-sm" id="btnBackToLoginFromPending">ಲಾಗಿನ್ ಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ</button>
-    </div>
-  </main>
+    <!-- 3. DASHBOARD (After Login) -->
+    <section id="app-view" class="hidden">
+      <div class="card user-bar">
+        <div>
+          <strong id="current-user-name">ಸದಸ್ಯರು</strong>
+          <span id="current-user-role" class="badge">member</span>
+        </div>
+        <button id="btn-logout" class="btn secondary small">ಲಾಗ್ ಔಟ್ (Logout)</button>
+      </div>
 
-  <!-- MAIN APP -->
-  <main id="mainApp" class="content hidden">
-    <div id="adminNotifBar" class="notif-bar hidden">
-      <span id="adminNotifText">🔔 ಅನುಮೋದನೆಗೆ ಬಾಕಿ ಇವೆ</span>
-      <button class="btn btn-gold btn-sm" id="btnOpenQueueFromBar">ಪರಿಶೀಲಿಸಿ</button>
-    </div>
+      <!-- Navigation -->
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-tab="events-tab">ಕಾರ್ಯಕ್ರಮಗಳು (Events)</button>
+        <button class="nav-btn" data-tab="completed-tab">ನಡೆದ ಸಭೆಗಳು (Completed Sabe)</button>
+        <button class="nav-btn hidden" id="nav-admin-btn" data-tab="admin-tab">ಅಡ್ಮಿನ್ ಅನುಮೋದನೆ (Admin)</button>
+      </nav>
 
-    <!-- TAB 1: MAIN / HOME & DASHBOARD -->
-    <section id="tab-home">
-      <div class="hero-card">
-        <img src="assets/hero.jpg" onerror="this.src='assets/hero.svg'" alt="Main Sanga Image" class="hero-img" />
-        <div class="hero-body">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+      <!-- EVENTS (Kannada labels + Masika Sabe Tree) -->
+      <div id="events-tab" class="card tab-panel">
+        <h2>ಕಾರ್ಯಕ್ರಮಗಳು (Events)</h2>
+        <div class="event-chips">
+          <span class="chip">ಹಬ್ಬಗಳು (Habba)</span>
+          <span class="chip">ಹುಟ್ಟುಹಬ್ಬಗಳು (Birthday)</span>
+          <span class="chip active">ಮಾಸಿಕ ಸಭೆ (Masika Sabe)</span>
+        </div>
+
+        <h3 class="mt-1">ಮಾಸಿಕ ಸಭೆ — ಟ್ರೀ ರಚನೆ (Tree Structure)</h3>
+        <p class="muted">ಪ್ರತಿ ತಿಂಗಳು <strong>10ನೇ ತಾರೀಕು, ಸಂಜೆ 7:00 ಗಂಟೆಗೆ</strong> — ಸ್ಥಳ: <strong>ದೇವನ ಮನೆ (Devana Mane)</strong></p>
+        <div id="masika-sabe-tree" class="tree-root"></div>
+      </div>
+
+      <!-- COMPLETED SABE ARCHIVE -->
+      <div id="completed-tab" class="card tab-panel hidden">
+        <h2>ನಡೆದ ಸಭೆಗಳು (Already Done Sabe)</h2>
+        <p class="muted">ಪ್ರತಿ ತಿಂಗಳ ಮಾಸಿಕ ಸಭೆಯಲ್ಲಿ ನಡೆದ ಚರ್ಚೆ ಮತ್ತು ಸಣ್ಣ ಅಪ್‌ಡೇಟ್ ದಾಖಲೆಗಳು.</p>
+
+        <form id="completed-sabe-form" class="sub-card">
+          <h3>ಹೊಸ ಸಭೆಯ ಅಪ್‌ಡೇಟ್ ಸೇರಿಸಿ</h3>
+          <div class="grid-2">
             <div>
-              <div class="muted">ನಮಸ್ಕಾರ,</div>
-              <div id="dashUserName" style="font-size:15px; font-weight:700; color:var(--maroon);"></div>
-              <div id="dashUserRole" class="muted"></div>
+              <label>ವರ್ಷ (Year)</label>
+              <input type="number" id="sabe-year" value="2026" min="2025" max="2035" required />
             </div>
-            <span id="dashRoleBadge" class="role-pill">MEMBER</span>
+            <div>
+              <label>ತಿಂಗಳು (Month 1-12)</label>
+              <input type="number" id="sabe-month" value="12" min="1" max="12" required />
+            </div>
           </div>
-          <p class="muted" style="margin-top:8px;">
-            ಕೇಂದ್ರ ಕಛೇರಿ: ಕೆಳಗನಹಳ್ಳಿ ಗ್ರಾಮ, ರಾವಂದೂರು ಹೋಬಳಿ, ಪಿರಿಯಾಪಟ್ಟಣ ತಾ., ಮೈಸೂರು - 571108 | Bank of Baroda Joint A/c
-          </p>
-        </div>
+          <label>ಸಭೆ ನಡೆದ ದಿನಾಂಕ</label>
+          <input type="date" id="sabe-date" required />
+          <label>ಸ್ಥಳ</label>
+          <input type="text" id="sabe-location" value="ದೇವನ ಮನೆ (Devana Mane)" required />
+          <label>ಸಭೆಯಲ್ಲಿ ನಡೆದದ್ದು (Small Update)</label>
+          <textarea id="sabe-summary" rows="3" placeholder="ಉದಾ: ನೋಂದಣಿ ದಾಖಲೆಗಳ ಪರಿಶೀಲನೆ ಮತ್ತು ಮುಂದಿನ ತಿಂಗಳ ಯೋಜನೆ..." required></textarea>
+          <button type="submit" class="btn primary full">ದಾಖಲೆ ಉಳಿಸಿ (Save Sabe Update)</button>
+        </form>
+
+        <div id="completed-sabe-list" class="sabe-list mt-1"></div>
       </div>
 
-      <!-- DASHBOARD LEDGER -->
-      <div class="card">
-        <h2>
-          <span>💰 ರಿಜಿಸ್ಟ್ರೇಷನ್ ನಿಧಿ ಲೆಕ್ಕಪತ್ರ</span>
-          <button id="btnEditLedger" class="btn btn-gold btn-sm hidden">Edit Ledger</button>
-        </h2>
-        <div class="muted">20 ಸದಸ್ಯರು × ₹1,000 = ನಿರೀಕ್ಷಿತ ₹20,000</div>
-        <div class="progress-bar"><div id="ledgerProgress" class="progress-fill" style="width:95%;"></div></div>
-        <div style="font-size:11.5px; color:var(--maroon); font-weight:600; margin-bottom:8px;" id="ledgerPctText">95% ಜಮಾ ಆಗಿದೆ</div>
-        <div class="ledger-row"><span>ಜಮಾ ಆದಂತಹ ಹಣ (19 ಸದಸ್ಯರು)</span><strong id="lCollected">₹19,000</strong></div>
-        <div class="ledger-row"><span>ಬಾಕಿ (ಅಭಿಜಿತ್ ನಾಯಕ ಕೆ ಎಸ್)</span><strong style="color:var(--danger);" id="lPending">₹1,000</strong></div>
-        <div class="ledger-row"><span>ರಿಜಿಸ್ಟ್ರೇಷನ್, ಅಧಿಕಾರಿಗಳು & ಬ್ರೋಕರ್ ವೆಚ್ಚ</span><strong id="lExpReg">₹13,650</strong></div>
-        <div class="ledger-row"><span>ಸ್ಟಾಂಪ್ ಹಾಗೂ ಸೀಲು ವೆಚ್ಚ</span><strong id="lExpStamp">₹1,700</strong></div>
-        <div class="ledger-row"><span>ಒಟ್ಟು ವೆಚ್ಚ</span><strong id="lExpTotal">₹15,350</strong></div>
-        <div class="ledger-row total"><span>ಪ್ರಸ್ತುತ ಉಳಿಕೆ (ಖಜಾಂಚಿ ಶ್ರೀ ಕೆ.ಎಸ್. ಮಂಜುನಾಥ)</span><span id="lBalance">₹3,650</span></div>
-        <button class="btn btn-outline btn-sm" id="btnCopyLedger" style="width:100%; margin-top:10px;">📋 Copy Balance Sheet for WhatsApp</button>
-      </div>
-    </section>
-
-    <!-- TAB 2: FEEDS -->
-    <section id="tab-feeds" class="hidden">
-      <div class="card">
-        <h2>✍️ ಹೊಸ ಫೀಡ್ / ಶುಭಾಶಯ / ಸಲಹೆ</h2>
-        <select id="feedType">
-          <option value="birthday">🎂 ಹುಟ್ಟುಹಬ್ಬದ ಶುಭಾಶಯ</option>
-          <option value="festival">🪔 ಹಬ್ಬದ ಶುಭಾಶಯ</option>
-          <option value="suggestion">💡 ಸಲಹೆ / ಮಾಹಿತಿ</option>
-        </select>
-        <textarea id="feedText" rows="3" placeholder="ನಿಮ್ಮ ಶುಭಾಶಯ ಅಥವಾ ಸಲಹೆಯನ್ನು ಬರೆಯಿರಿ..."></textarea>
-        <button class="btn btn-primary" id="btnSubmitFeed">ಅನುಮೋದನೆಗೆ ಕಳುಹಿಸಿ</button>
-      </div>
-
-      <div class="card">
-        <h2>📌 ನನ್ನ ಫೀಡ್‌ಗಳ ಸ್ಥಿತಿ (My Feed Status)</h2>
-        <div id="myFeedsList"></div>
-      </div>
-
-      <div class="card">
-        <h2>✨ ಅನುಮೋದಿತ ಫೀಡ್‌ಗಳು (Approved Feeds)</h2>
-        <div id="approvedFeedsList"></div>
-      </div>
-    </section>
-
-    <!-- TAB 3: GALLERY -->
-    <section id="tab-gallery" class="hidden">
-      <div class="card">
-        <h2>🖼️ ಸಂಘದ ಗ್ಯಾಲರಿ & ಫೋಟೋ ಅಪ್‌ಲೋಡ್</h2>
-        <input type="text" id="galleryCaption" placeholder="ಫೋಟೋ ವಿವರ (Caption)..." />
-        <input type="file" id="galleryFileInput" accept="image/*" />
-        <button class="btn btn-gold" id="btnUploadGallery">ಗ್ಯಾಲರಿ ಅನುಮೋದನೆಗೆ ಕಳುಹಿಸಿ</button>
-        <p class="muted" style="margin-top:6px;">Admin ಅನುಮೋದನೆಯ ನಂತರ ಫೋಟೋ ಗ್ಯಾಲರಿಯಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.</p>
-      </div>
-      <div class="card">
-        <h2>ಅನುಮೋದಿತ ಫೋಟೋಗಳು</h2>
-        <div id="galleryGrid" class="gallery-grid"></div>
-      </div>
-    </section>
-
-    <!-- TAB 4: EVENTS & BIRTHDAYS -->
-    <section id="tab-events" class="hidden">
-      <div class="filter-row">
-        <button class="chip active" id="subEventsBtn">ಕಾರ್ಯಕ್ರಮಗಳು</button>
-        <button class="chip" id="subBirthdaysBtn">ಸದಸ್ಯರ ಹುಟ್ಟುಹಬ್ಬ (20)</button>
-      </div>
-      <div id="eventsBox" class="card"></div>
-      <div id="birthdaysBox" class="card hidden"></div>
-    </section>
-
-    <!-- TAB 5: BYE-LAWS & REGISTRATION PDF -->
-    <section id="tab-bylaws" class="hidden">
-      <div class="card card-maroon">
-        <h2>📄 ನೋಂದಣಿ ವಿವರ & PDF ಪ್ರತಿಗಳು</h2>
-        <div class="ledger-row"><span>ನೋಂದಣಿ ಸಂಖ್ಯೆ</span><strong>KRN-4-00093-2026-27</strong></div>
-        <div class="ledger-row"><span>ನೋಂದಣಿ ದಿನಾಂಕ</span><strong>09-12-2026 (ಟ್ರಸ್ಟ್ ಡೀಡ್: 12-11-2026)</strong></div>
-        <div class="ledger-row"><span>ಬ್ಯಾಂಕ್</span><strong>Bank of Baroda (Ravandur) Joint A/c</strong></div>
-        <div class="grid-2" style="margin-top:10px;">
-          <a class="btn btn-primary btn-sm" href="docs/trust-deed-bylaws.pdf" target="_blank">Trust Deed & Bye-Laws PDF</a>
-          <a class="btn btn-gold btn-sm" href="docs/registration-scan.pdf" target="_blank">Registration Scan PDF</a>
-        </div>
-        <p class="muted" style="margin-top:6px;">GitHub repo ನ <code>docs/</code> ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ನಿಮ್ಮ PDF ಫೈಲ್‌ಗಳನ್ನು ಇರಿಸಿ.</p>
-      </div>
-
-      <div class="card" id="bylawsAccordion">
-        <h2>📜 ಸಂಪೂರ್ಣ ಟ್ರಸ್ಟ್ ಪತ್ರ ಮತ್ತು ಬೈಲಾ (1–16)</h2>
-      </div>
-    </section>
-
-    <!-- TAB 6: MEMBERS & ADMIN DIRECTORY -->
-    <section id="tab-members" class="hidden">
-      <div class="card">
-        <h2>👥 ಸಂಸ್ಥಾಪಕ ಸದಸ್ಯರು (20)</h2>
-        <div id="membersDirectory"></div>
-      </div>
-      <div id="adminMembersCard" class="card card-maroon hidden">
-        <h2>🛡️ Admin: ಸಕ್ರಿಯ ಸದಸ್ಯರ ವಿವರ & ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</h2>
-        <div id="adminActiveMembersList"></div>
+      <!-- ADMIN RESET APPROVAL PANEL -->
+      <div id="admin-tab" class="card tab-panel hidden">
+        <h2>ಅಡ್ಮಿನ್ ಅನುಮೋದನೆ (Password Reset Requests)</h2>
+        <div id="admin-requests-list"></div>
       </div>
     </section>
   </main>
 
-  <!-- BOTTOM NAV -->
-  <nav id="bottomNav" class="bottom-nav hidden">
-    <button class="nav-btn active" data-tab="tab-home"><span>🏠</span>ಮುಖಪುಟ</button>
-    <button class="nav-btn" data-tab="tab-feeds"><span>📰</span>ಫೀಡ್ಸ್</button>
-    <button class="nav-btn" data-tab="tab-gallery"><span>🖼️</span>ಗ್ಯಾಲರಿ</button>
-    <button class="nav-btn" data-tab="tab-events"><span>🎉</span>ಹಬ್ಬ/ಬರ್ತ್‌ಡೇ</button>
-    <button class="nav-btn" data-tab="tab-bylaws"><span>📜</span>ಬೈಲಾ</button>
-    <button class="nav-btn" data-tab="tab-members"><span>👥</span>ಸದಸ್ಯರು</button>
-  </nav>
-</div>
-
-<!-- PROFILE MODAL -->
-<div id="profileModal" class="modal-backdrop">
-  <div class="modal">
-    <h2 style="font-size:15px; color:var(--maroon); margin-bottom:10px; display:flex; justify-content:space-between;">
-      <span>ಸದಸ್ಯರ ಪ್ರೊಫೈಲ್</span>
-      <button onclick="closeModal('profileModal')" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
-    </h2>
-    <div id="profileInfoBox" class="card card-maroon"></div>
-    <label>ಪ್ರೊಫೈಲ್ ಫೋಟೋ ಬದಲಾಯಿಸಿ (Admin Approval Required)</label>
-    <input type="file" id="profilePicInput" accept="image/*" />
-    <button class="btn btn-gold" id="btnRequestAvatar" style="margin-bottom:8px;">ಫೋಟೋ ಅನುಮೋದನೆಗೆ ಕಳುಹಿಸಿ</button>
-    <button class="btn btn-danger" id="btnLogout">Logout</button>
-  </div>
-</div>
-
-<!-- ADMIN APPROVAL QUEUE MODAL -->
-<div id="adminModal" class="modal-backdrop">
-  <div class="modal">
-    <h2 style="font-size:15px; color:var(--maroon); margin-bottom:10px; display:flex; justify-content:space-between;">
-      <span>Admin Approval Queue</span>
-      <button onclick="closeModal('adminModal')" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
-    </h2>
-    <h3>1. ಸದಸ್ಯತ್ವ ನೋಂದಣಿಗಳು</h3>
-    <div id="qRegistrations" style="margin-bottom:10px;"></div>
-    <h3>2. ಪ್ರೊಫೈಲ್ ಫೋಟೋ ಬದಲಾವಣೆಗಳು</h3>
-    <div id="qAvatars" style="margin-bottom:10px;"></div>
-    <h3>3. ಫೀಡ್‌ಗಳು (Approve / Ignore / Delete)</h3>
-    <div id="qFeeds" style="margin-bottom:10px;"></div>
-    <h3>4. ಗ್ಯಾಲರಿ ಫೋಟೋಗಳು</h3>
-    <div id="qGallery"></div>
-  </div>
-</div>
-
-<!-- EDIT LEDGER MODAL -->
-<div id="ledgerModal" class="modal-backdrop">
-  <div class="modal">
-    <h2 style="font-size:15px; color:var(--maroon); margin-bottom:10px; display:flex; justify-content:space-between;">
-      <span>ಲೆಕ್ಕಪತ್ರ ತಿದ್ದುಪಡಿ</span>
-      <button onclick="closeModal('ledgerModal')" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
-    </h2>
-    <label>ಜಮಾ ಆದ ಹಣ (₹)</label><input type="number" id="inCollected" />
-    <label>ರಿಜಿಸ್ಟ್ರೇಷನ್, ಅಧಿಕಾರಿಗಳು & ಬ್ರೋಕರ್ (₹)</label><input type="number" id="inExpReg" />
-    <label>ಸ್ಟಾಂಪ್ ಹಾಗೂ ಸೀಲು (₹)</label><input type="number" id="inExpStamp" />
-    <button class="btn btn-primary" id="btnSaveLedger">ಉಳಿಸಿ</button>
-  </div>
-</div>
-
-<div id="toast" class="toast"></div>
-
-<script>
-  const ADMINS = {
-    "trustee_01": { name: "ಶ್ರೀ ಲೋಹಿತ್ ಕುಮಾರ್.ಕೆ.ಕೆ", phone: "9902763780" },
-    "trustee_02": { name: "ಶ್ರೀ ಕೀರ್ತಿ.ಕೆ.ಎಸ್", phone: "7353684290" }
-  };
-
-  // Exact 20 Founding Trustees from Trust Deed (zero Aadhaar numbers)
-  const MEMBERS = [
-    { id: "trustee_01", name: "ಶ್ರೀ ಲೋಹಿತ್ ಕುಮಾರ್.ಕೆ.ಕೆ", role: "ಸಂಸ್ಥಾಪಕ ಗೌರವ ಅಧ್ಯಕ್ಷರು", birthday: "ಜುಲೈ 27", mobile: "9902763780" },
-    { id: "trustee_02", name: "ಶ್ರೀ ಕೀರ್ತಿ.ಕೆ.ಎಸ್", role: "ಅಧ್ಯಕ್ಷರು", birthday: "ಮೇ 6", mobile: "7353684290" },
-    { id: "trustee_03", name: "ಶ್ರೀ ಚೇತನ್ ಕೆ.ಪಿ", role: "ಉಪಾಧ್ಯಕ್ಷರು", birthday: "ಅಪ್‌ಡೇಟ್ ಬಾಕಿ", mobile: "" },
-    { id: "trustee_04", name: "ಶ್ರೀ ಮೋಹನ್ ಕೆ.ವಿ", role: "ಕಾರ್ಯದರ್ಶಿ", birthday: "ನವೆಂಬರ್ 27", mobile: "" },
-    { id: "trustee_05", name: "ಶ್ರೀ ಪ್ರಸನ್ನ ಕೆ.ಎಂ", role: "ಸಹಕಾರ್ಯದರ್ಶಿ", birthday: "ಮಾರ್ಚ್ 17", mobile: "" },
-    { id: "trustee_06", name: "ಶ್ರೀ ಕೆ.ಎಸ್. ಮಂಜುನಾಥ", role: "ಖಜಾಂಚಿ", birthday: "ಜೂನ್ 5", mobile: "" },
-    { id: "trustee_07", name: "ಶ್ರೀ ಕುಮಾರ", role: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", birthday: "ಅಪ್‌ಡೇಟ್ ಬಾಕಿ", mobile: "" },
-    { id: "trustee_08", name: "ಶ್ರೀ ಮೋಹನ", role: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", birthday: "ಅಪ್‌ಡೇಟ್ ಬಾಕಿ", mobile: "" },
-    { id: "trustee_09", name: "ಶ್ರೀ ಮಂಜ.ಕೆ", role: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", birthday: "ಅಪ್‌ಡೇಟ್ ಬಾಕಿ", mobile: "" },
-    { id: "trustee_10", name: "ಶ್ರೀ ನಾಗನಾಯಕ", role: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", birthday: "ಅಪ್‌ಡೇಟ್ ಬಾಕಿ", mobile: "" },
-    { id: "trustee_11", name: "ಶ್ರೀ ಪುಟ್ಟನಾಯಕ", role: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", birthday: "ಮೇ 30", mobile: "" },
-    { id: "trustee_12", name: "ಶ್ರೀ ಶೇಖರ.ಕೆ", role: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", birthday: "ಅಪ್‌ಡೇಟ್ ಬಾಕಿ", mobile: "" },
-    { id: "trustee_13", name: "ಶ್ರೀ ಸಾಗರ್ ಕೆ.ವಿ", role: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", birthday: "ಡಿಸೆಂಬರ್ 27", mobile: "" },
-    { id: "trustee_14", name: "ಶ್ರೀ ಸಂಜಯ್ ಕೆ.ಎಮ್", role: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", birthday: "ಅಪ್‌ಡೇಟ್ ಬಾಕಿ", mobile: "" },
-    { id: "trustee_15", name: "ಶ್ರೀ ಪ್ರದೀಪ್ ಕೆ.ಎಂ", role: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", birthday: "ನವೆಂಬರ್ 11", mobile: "" },
-    { id: "trustee_16", name: "ಶ್ರೀ ದರ್ಶನ್.ಕೆ.ಎಸ್", role: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", birthday: "ಅಪ್‌ಡೇಟ್ ಬಾಕಿ", mobile: "" },
-    { id: "trustee_17", name: "ಶ್ರೀ ದೀಕ್ಷಿತ್.ಕೆ.ಎಸ್", role: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", birthday: "ಡಿಸೆಂಬರ್ 28", mobile: "" },
-    { id: "trustee_18", name: "ಶ್ರೀ ಅಭಿಷೇಕ", role: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", birthday: "ಅಪ್‌ಡೇಟ್ ಬಾಕಿ", mobile: "" },
-    { id: "trustee_19", name: "ಶ್ರೀ ಸತೀಶ", role: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", birthday: "ಅಪ್‌ಡೇಟ್ ಬಾಕಿ", mobile: "" },
-    { id: "trustee_20", name: "ಶ್ರೀ ಅಭಿಜಿತ್ ನಾಯಕ ಕೆ ಎಸ್", role: "ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು", birthday: "ಅಪ್‌ಡೇಟ್ ಬಾಕಿ", mobile: "" }
-  ];
-
-  const BYLAWS = [
-    ["1. ಟ್ರಸ್ಟಿನ ಹೆಸರು ಮತ್ತು ಕಾರ್ಯಕ್ಷೇತ್ರ", "ಹೆಸರು: ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ. ಕಾರ್ಯಕ್ಷೇತ್ರ: ಸದ್ಯಕ್ಕೆ ಮೈಸೂರು ಜಿಲ್ಲೆ (ಮುಂದೆ ಕರ್ನಾಟಕ). ಕೇಂದ್ರ ಕಛೇರಿ: ಕೆಳಗನಹಳ್ಳಿ ಗ್ರಾಮ, ರಾವಂದೂರು ಹೋಬಳಿ, ಪಿರಿಯಾಪಟ್ಟಣ ತಾ., ಮೈಸೂರು ಜಿಲ್ಲೆ."],
-    ["2. ಟ್ರಸ್ಟಿನ ಸ್ವರೂಪ", "ಸಾರ್ವಜನಿಕ, ಧರ್ಮಾರ್ಥ, ಧಾರ್ಮಿಕ, ಶೈಕ್ಷಣಿಕ ಮತ್ತು ಸಾಂಸ್ಕೃತಿಕ ಪ್ರತಿಷ್ಠಾನ. ಆದಾಯ ತೆರಿಗೆ ಕಾಯ್ದೆ 1961ರ ಕಲಂ 13ರಂತೆ ವೈಯಕ್ತಿಕ ಬಳಕೆ ನಿಷೇಧ."],
-    ["3. ಟ್ರಸ್ಟಿನ ಉದ್ದೇಶಗಳು (1–17)", "ಧಾರ್ಮಿಕ ಪರಂಪರೆ, ಶಾಲೆ/ಕಾಲೇಜು/ಯೋಗ/ಧ್ಯಾನ ಕೇಂದ್ರ, ನೈತಿಕ ಶಿಕ್ಷಣ, ವಸತಿಗೃಹ/ವೃದ್ಧಾಶ್ರಮ/ಅನಾಥಾಶ್ರಮ, ವಾಲ್ಮೀಕಿ ಸಮುದಾಯ ಭವನ, ಗ್ರಂಥಾಲಯ, ರಕ್ತದಾನ & ಆರೋಗ್ಯ ಶಿಬಿರ, ಸಾಂಸ್ಕೃತಿಕ ಕಾರ್ಯಕ್ರಮ & ಜಯಂತಿ, ದಾನ/ಅನುದಾನ ಸ್ವೀಕಾರ, ಸಾಮೂಹಿಕ ವಿವಾಹ, ರಂಗಮಂಟಪ."],
-    ["4. ಟ್ರಸ್ಟಿನ ರಚನೆ ಮತ್ತು ಅವಧಿ", "ಸಂಸ್ಥಾಪಕ ಗೌರವಾಧ್ಯಕ್ಷರು-1, ಅಧ್ಯಕ್ಷರು-1, ಉಪಾಧ್ಯಕ್ಷರು-1, ಕಾರ್ಯದರ್ಶಿ-1, ಸಹಕಾರ್ಯದರ್ಶಿ-1, ಖಜಾಂಚಿ-1 ಹಾಗೂ 14 ಕಾರ್ಯಕಾರಿ ಸದಸ್ಯರು = ಒಟ್ಟು 20 ಟ್ರಸ್ಟಿಗಳು. ಮೊದಲ ಅವಧಿ 5 ವರ್ಷ."],
-    ["5. ಸದಸ್ಯತ್ವ ಶುಲ್ಕ & ಹೊಸ ಸದಸ್ಯರು", "ಪೋಷಕರು: ₹5,000 | ಆಜೀವ ಸದಸ್ಯರು: ₹1,000 | ಸಾಮಾನ್ಯ ಸದಸ್ಯರು: ₹250/ವರ್ಷ. 20 ಸಂಸ್ಥಾಪಕ ಸದಸ್ಯರ ಜೊತೆಗೆ ಗರಿಷ್ಠ 50 ಸದಸ್ಯರ ಸೇರ್ಪಡೆಗೆ ಅವಕಾಶ."],
-    ["5(ಎ). ಮಾಸಿಕ ಉಳಿತಾಯ & ₹50,000 ಸಾಲ ನಿಯಮ", "ಪ್ರತಿ ತಿಂಗಳು 10ರೊಳಗೆ ₹100 ಕಡ್ಡಾಯ ಉಳಿತಾಯ (UPI/ಬ್ಯಾಂಕ್ ಜಮಾ). ಒಟ್ಟು ನಿಧಿ ₹50,000 ದಾಟಿದ ನಂತರವೇ ಸಾಲ ನಿರ್ಣಯ; ₹50,000 ಮೂಲನಿಧಿ ಶಾಶ್ವತವಾಗಿ ಕಾಯ್ದಿರಿಸಬೇಕು."],
-    ["6. ಸದಸ್ಯತ್ವ ರದ್ದು, 25% ದಂಡ & ಅಮಾನತು", "ವಿಳಂಬ ಶುಲ್ಕ: 25% ದಂಡದೊಂದಿಗೆ ₹125. ಸತತ 6 ತಿಂಗಳು ಬಾಕಿ: ತಾತ್ಕಾಲಿಕ ಅಮಾನತು. 12 ತಿಂಗಳಲ್ಲಿ ಪಾವತಿಸದಿದ್ದರೆ ಶಾಶ್ವತ ವಜಾ. 6 ಬಾರಿ ಅನುಮತಿಯಿಲ್ಲದೆ ಗೈರು ಹಾಜರಾದರೆ ರದ್ದು."],
-    ["7. ವಿವರಣೆ", "ವ್ಯಕ್ತಿ ಎಂದರೆ ವ್ಯಕ್ತಿ, ಅವಿಭಕ್ತ ಕುಟುಂಬ ಅಥವಾ ಸಂಸ್ಥೆ. ಪಾವತಿಸಿದ ಸದಸ್ಯತ್ವ ಹಣ ಹಿಂತಿರುಗಿಸಲಾಗುವುದಿಲ್ಲ."],
-    ["8. ಮಹಾಸಮಿತಿಯ ಅಧಿಕಾರಗಳು", "ವಾರ್ಷಿಕ ವರದಿ & ಲೆಕ್ಕಪತ್ರ ಅನುಮೋದನೆ, ವಾರ್ಷಿಕ ಸಭೆ, ನಿಯಮ ತಿದ್ದುಪಡಿ. ಕೋರಂ 2/3 ಭಾಗ."],
-    ["9. ಮಹಾಸಮಿತಿಯ ಆಡಳಿತ", "ಸಾಮಾನ್ಯ ಸಭೆ, ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಮತ್ತು ಪದಾಧಿಕಾರಿಗಳ ಮೂಲಕ ಆಡಳಿತ."],
-    ["10. ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಶಿಸ್ತು", "ಜಾತಿ/ಮತ/ಭಾಷೆ ತಾರತಮ್ಯವಿಲ್ಲ. ವೈಯಕ್ತಿಕವಾಗಿ ಹಣಕಾಸು/ಆಸ್ತಿ ನಿರ್ಧಾರ ನಿಷೇಧ; ಬಹುಮತದ ನಿರ್ಣಯ ಕಡ್ಡಾಯ."],
-    ["11. ಪದಾಧಿಕಾರಿಗಳ ಕರ್ತವ್ಯಗಳು", "ಗೌರವಾಧ್ಯಕ್ಷರು (ಸಲಹೆ/ಮೇಲ್ವಿಚಾರಣೆ), ಅಧ್ಯಕ್ಷರು (ಮುಖ್ಯಸ್ಥರು), ಉಪಾಧ್ಯಕ್ಷರು, ಕಾರ್ಯದರ್ಶಿ (ದಾಖಲೆ/ಕಾನೂನು), ಸಹಕಾರ್ಯದರ್ಶಿ, ಖಜಾಂಚಿ (ಲೆಕ್ಕ/ರಸೀದಿ/ಆಡಿಟ್), 14 ಟ್ರಸ್ಟಿಗಳು."],
-    ["12. ತಿದ್ದುಪಡಿ ಮತ್ತು ಮೂಲನಿಧಿ", "2/3 ಬಹುಮತದ ತಿದ್ದುಪಡಿ. ಆರ್ಥಿಕ ವರ್ಷ: ಏಪ್ರಿಲ್ 1 – ಮಾರ್ಚ್ 31. ಆರಂಭಿಕ ಠೇವಣಿ: 20 × ₹1,000 = ₹20,000."],
-    ["13. ಸ್ವತ್ತಿನ ವಿನಿಯೋಗ", "ಸದಸ್ಯರಿಗೆ ಲಾಭಾಂಶ ಹಂಚಿಕೆ ನಿಷೇಧ."],
-    ["14. ಲೆಕ್ಕಪತ್ರ ಮತ್ತು ಲೆಕ್ಕಪರಿಶೋಧನೆ", "ವಾರ್ಷಿಕ CA / ಅರ್ಹ ಲೆಕ್ಕಪರಿಶೋಧಕರಿಂದ ಆಡಿಟ್ ಕಡ್ಡಾಯ."],
-    ["15. ವಿಘಟನೆ", "ಸಮಾಪ್ತಿ ವೇಳೆ ಆಸ್ತಿ ಸದಸ್ಯರಿಗೆ ಹಂಚಿಕೆ ಇಲ್ಲ; ಸಮಾನ ಉದ್ದೇಶದ ದತ್ತಿ ಸಂಸ್ಥೆಗೆ ವರ್ಗಾವಣೆ."],
-    ["16. ಬ್ಯಾಂಕ್ ಜಂಟಿ ಖಾತೆ", "Bank of Baroda (ರಾವಂದೂರು ಶಾಖೆ) ಜಂಟಿ ಖಾತೆ. ಗೌರವಾಧ್ಯಕ್ಷರು, ಅಧ್ಯಕ್ಷರು ಮತ್ತು ಖಜಾಂಚಿ ಜಂಟಿ ಸಹಿ ಕಡ್ಡಾಯ."]
-  ];
-
-  const EVENTS = [
-    { title: "ಮಾಸಿಕ ಸಭೆ", date: "ಪ್ರತಿ ತಿಂಗಳು 10ನೇ ತಾರೀಖು, ಬೆಳಿಗ್ಗೆ 10:00", place: "ವಾಲ್ಮೀಕಿ ಭವನ, ಕೆಳಗನಹಳ್ಳಿ" },
-    { title: "ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಜಯಂತಿ", date: "ಅಕ್ಟೋಬರ್", place: "ಕೆಳಗನಹಳ್ಳಿ" },
-    { title: "ಶ್ರೀ ಕಾಲಭೈರವೇಶ್ವರ ಮನೆದೇವರ ಉತ್ಸವ", date: "ವಾರ್ಷಿಕ ಉತ್ಸವ", place: "ಕೆಳಗನಹಳ್ಳಿ" },
-    { title: "ದೇವಮ್ಮ ಮನೆದೇವರ ಹಬ್ಬ", date: "ಕಡೆ ಕಾರ್ತಿಕ", place: "ಕೆಳಗನಹಳ್ಳಿ" },
-    { title: "ಸಂಘದ ಸಂಸ್ಥಾಪನಾ ದಿನ", date: "ನವೆಂಬರ್ 12", place: "ಕೆಳಗನಹಳ್ಳಿ" }
-  ];
-
-  const KEY = "valmiki_sanga_v2_state";
-  const defaultState = {
-    ledger: { expected: 20000, collected: 19000, expReg: 13650, expStamp: 1700 },
-    members: {
-      trustee_01: { registered: true, status: "approved", mobile: "9902763780", password: "", avatar: "assets/logo.svg", pendingAvatar: "" },
-      trustee_02: { registered: true, status: "approved", mobile: "7353684290", password: "", avatar: "assets/logo.svg", pendingAvatar: "" }
-    },
-    feeds: [
-      { id: "f1", memberId: "trustee_01", author: "ಶ್ರೀ ಲೋಹಿತ್ ಕುಮಾರ್.ಕೆ.ಕೆ", type: "suggestion", text: "ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘದ ಅಧಿಕೃತ ವೆಬ್ ಆಪ್ ಸಕ್ರಿಯವಾಗಿದೆ.", status: "approved" }
-    ],
-    gallery: [
-      { id: "g1", caption: "ಸಂಘದ ಮುಖ್ಯ ಚಿತ್ರ", src: "assets/hero.jpg", fallback: "assets/hero.svg", status: "approved", uploadedBy: "ಶ್ರೀ ಲೋಹಿತ್ ಕುಮಾರ್.ಕೆ.ಕೆ" },
-      { id: "g2", caption: "ಅಧಿಕೃತ ಲಾಂಛನ / ಮುದ್ರೆ", src: "assets/logo.png", fallback: "assets/logo.svg", status: "approved", uploadedBy: "ಶ್ರೀ ಲೋಹಿತ್ ಕುಮಾರ್.ಕೆ.ಕೆ" }
-    ]
-  };
-
-  let state = JSON.parse(localStorage.getItem(KEY) || "null") || defaultState;
-  let currentUser = null;
-  const save = () => localStorage.setItem(KEY, JSON.stringify(state));
-  const toast = (msg) => { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2500); };
-  window.closeModal = (id) => document.getElementById(id).classList.remove('open');
-
-  // Populate auth selects
-  const loginSel = document.getElementById('loginMemberSelect');
-  const regSel = document.getElementById('regMemberSelect');
-  MEMBERS.forEach(m => {
-    loginSel.add(new Option(`${m.name} (${m.role})`, m.id));
-    if (m.id !== "trustee_01") regSel.add(new Option(`${m.name} (${m.role})`, m.id));
-  });
-
-  document.getElementById('modeLoginBtn').onclick = () => {
-    document.getElementById('modeLoginBtn').classList.add('active');
-    document.getElementById('modeRegisterBtn').classList.remove('active');
-    document.getElementById('loginCard').classList.remove('hidden');
-    document.getElementById('registerCard').classList.add('hidden');
-  };
-  document.getElementById('modeRegisterBtn').onclick = () => {
-    document.getElementById('modeRegisterBtn').classList.add('active');
-    document.getElementById('modeLoginBtn').classList.remove('active');
-    document.getElementById('registerCard').classList.remove('hidden');
-    document.getElementById('loginCard').classList.add('hidden');
-  };
-  document.getElementById('loginMethod').onchange = (e) => {
-    document.getElementById('loginPasswordBox').classList.toggle('hidden', e.target.value !== 'password');
-    document.getElementById('loginOtpBox').classList.toggle('hidden', e.target.value !== 'otp');
-  };
-
-  document.getElementById('btnRegisterSubmit').onclick = () => {
-    const mid = regSel.value;
-    const mobile = document.getElementById('regMobileInput').value.replace(/\D/g, '').slice(-10);
-    const pwd = document.getElementById('regPasswordInput').value.trim();
-    const otp = document.getElementById('regOtpInput').value.trim();
-    if (mobile.length !== 10) return toast("10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ");
-    if (pwd.length < 4) return toast("ಕನಿಷ್ಠ 4 ಅಕ್ಷರಗಳ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ");
-    if (otp !== "123456") return toast("Demo OTP 123456 ನಮೂದಿಸಿ");
-
-    const isAdmin = Boolean(ADMINS[mid]);
-    state.members[mid] = {
-      registered: true,
-      status: isAdmin ? "approved" : "pending_approval",
-      mobile,
-      password: pwd,
-      avatar: state.members[mid]?.avatar || "assets/logo.svg",
-      pendingAvatar: state.members[mid]?.pendingAvatar || ""
-    };
-    save();
-    if (isAdmin) {
-      login(mid);
-    } else {
-      document.getElementById('registerCard').classList.add('hidden');
-      document.getElementById('pendingApprovalCard').classList.remove('hidden');
-      document.getElementById('pendingDetailText').textContent = `${MEMBERS.find(x=>x.id===mid).name} (+91 ${mobile}) — ಲೋಹಿತ್ ಅಥವಾ ಕೀರ್ತಿ ಅವರ ಅನುಮೋದನೆಗಾಗಿ ಕಾಯುತ್ತಿದೆ.`;
-    }
-  };
-
-  document.getElementById('btnBackToLoginFromPending').onclick = () => {
-    document.getElementById('pendingApprovalCard').classList.add('hidden');
-    document.getElementById('loginCard').classList.remove('hidden');
-  };
-
-  document.getElementById('btnLoginSubmit').onclick = () => {
-    const mid = loginSel.value;
-    const method = document.getElementById('loginMethod').value;
-    const rec = state.members[mid];
-    if (!rec || !rec.registered) {
-      return toast("ಮೊದಲು 'ಮೊದಲ ಬಾರಿ ನೋಂದಣಿ' ಟ್ಯಾಬ್ ಮೂಲಕ ನೋಂದಾಯಿಸಿ.");
-    }
-    if (rec.status !== "approved" && !ADMINS[mid]) {
-      document.getElementById('loginCard').classList.add('hidden');
-      document.getElementById('pendingApprovalCard').classList.remove('hidden');
-      document.getElementById('pendingDetailText').textContent = `${MEMBERS.find(x=>x.id===mid).name} — ಇನ್ನೂ Admin ಅನುಮೋದನೆ ಬಾಕಿಯಿದೆ.`;
-      return;
-    }
-    if (method === "password") {
-      const pwd = document.getElementById('loginPasswordInput').value.trim();
-      if (rec.password && pwd !== rec.password) return toast("ತಪ್ಪಾದ ಪಾಸ್‌ವರ್ಡ್");
-    } else {
-      const otp = document.getElementById('loginOtpInput').value.trim();
-      if (otp !== "123456") return toast("Demo OTP 123456 ನಮೂದಿಸಿ");
-    }
-    login(mid);
-  };
-
-  function login(mid) {
-    const m = MEMBERS.find(x => x.id === mid);
-    currentUser = { ...m, isAdmin: Boolean(ADMINS[mid]) };
-    document.getElementById('authView').classList.add('hidden');
-    document.getElementById('mainApp').classList.remove('hidden');
-    document.getElementById('bottomNav').classList.remove('hidden');
-    document.getElementById('headerActions').classList.remove('hidden');
-    document.getElementById('dashUserName').textContent = m.name;
-    document.getElementById('dashUserRole').textContent = m.role;
-    const badge = document.getElementById('dashRoleBadge');
-    badge.textContent = currentUser.isAdmin ? "ADMIN" : "MEMBER";
-    badge.className = "role-pill" + (currentUser.isAdmin ? " admin" : "");
-    document.getElementById('btnEditLedger').classList.toggle('hidden', !currentUser.isAdmin);
-    document.getElementById('adminMembersCard').classList.toggle('hidden', !currentUser.isAdmin);
-    document.getElementById('headerAvatar').src = state.members[mid]?.avatar || "assets/logo.svg";
-    renderAll();
-  }
-
-  document.getElementById('btnLogout').onclick = () => {
-    currentUser = null;
-    closeModal('profileModal');
-    document.getElementById('mainApp').classList.add('hidden');
-    document.getElementById('bottomNav').classList.add('hidden');
-    document.getElementById('headerActions').classList.add('hidden');
-    document.getElementById('authView').classList.remove('hidden');
-  };
-
-  document.getElementById('btnProfileMenu').onclick = () => {
-    const rec = state.members[currentUser.id] || {};
-    document.getElementById('profileInfoBox').innerHTML = `
-      <div><strong>${currentUser.name}</strong></div>
-      <div class="muted">${currentUser.role}</div>
-      <div class="muted">ಮೊಬೈಲ್: +91 ${rec.mobile || currentUser.mobile || "N/A"}</div>
-      <div class="muted">ಸ್ಥಿತಿ: ${rec.status || "approved"}</div>
-    `;
-    document.getElementById('profileModal').classList.add('open');
-  };
-
-  document.getElementById('btnRequestAvatar').onclick = () => {
-    const f = document.getElementById('profilePicInput').files[0];
-    if (!f) return toast("ಫೋಟೋ ಆಯ್ಕೆ ಮಾಡಿ");
-    const reader = new FileReader();
-    reader.onload = () => {
-      state.members[currentUser.id].pendingAvatar = reader.result;
-      save();
-      updateAdminQueueBadge();
-      toast("ಪ್ರೊಫೈಲ್ ಫೋಟೋ Admin ಅನುಮೋದನೆಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!");
-    };
-    reader.readAsDataURL(f);
-  };
-
-  // Feeds
-  document.getElementById('btnSubmitFeed').onclick = () => {
-    const text = document.getElementById('feedText').value.trim();
-    if (!text) return toast("ಸಂದೇಶ ಬರೆಯಿರಿ");
-    state.feeds.unshift({
-      id: "f_" + Date.now(),
-      memberId: currentUser.id,
-      author: currentUser.name,
-      type: document.getElementById('feedType').value,
-      text,
-      status: currentUser.isAdmin ? "approved" : "pending"
-    });
-    save();
-    document.getElementById('feedText').value = "";
-    renderFeeds();
-    updateAdminQueueBadge();
-    toast(currentUser.isAdmin ? "ಫೀಡ್ ಪ್ರಕಟವಾಗಿದೆ!" : "Admin ಅನುಮೋದನೆಗೆ ಸಲ್ಲಿಸಲಾಗಿದೆ!");
-  };
-
-  // Gallery
-  document.getElementById('btnUploadGallery').onclick = () => {
-    const f = document.getElementById('galleryFileInput').files[0];
-    const cap = document.getElementById('galleryCaption').value.trim() || "ಸಂಘದ ಫೋಟೋ";
-    if (!f) return toast("ಫೋಟೋ ಆಯ್ಕೆ ಮಾಡಿ");
-    const reader = new FileReader();
-    reader.onload = () => {
-      state.gallery.unshift({
-        id: "g_" + Date.now(),
-        caption: cap,
-        src: reader.result,
-        fallback: "assets/hero.svg",
-        status: currentUser.isAdmin ? "approved" : "pending",
-        uploadedBy: currentUser.name
-      });
-      save();
-      document.getElementById('galleryCaption').value = "";
-      document.getElementById('galleryFileInput').value = "";
-      renderGallery();
-      updateAdminQueueBadge();
-      toast(currentUser.isAdmin ? "ಗ್ಯಾಲರಿಯಲ್ಲಿ ಸೇರಿಸಲಾಗಿದೆ!" : "Admin ಅನುಮೋದನೆಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!");
-    };
-    reader.readAsDataURL(f);
-  };
-
-  // Ledger
-  document.getElementById('btnEditLedger').onclick = () => {
-    document.getElementById('inCollected').value = state.ledger.collected;
-    document.getElementById('inExpReg').value = state.ledger.expReg;
-    document.getElementById('inExpStamp').value = state.ledger.expStamp;
-    document.getElementById('ledgerModal').classList.add('open');
-  };
-  document.getElementById('btnSaveLedger').onclick = () => {
-    state.ledger.collected = Number(document.getElementById('inCollected').value) || 0;
-    state.ledger.expReg = Number(document.getElementById('inExpReg').value) || 0;
-    state.ledger.expStamp = Number(document.getElementById('inExpStamp').value) || 0;
-    save();
-    closeModal('ledgerModal');
-    renderLedger();
-    toast("ಲೆಕ್ಕಪತ್ರ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ!");
-  };
-  document.getElementById('btnCopyLedger').onclick = () => {
-    const { collected, expReg, expStamp } = state.ledger;
-    const total = expReg + expStamp;
-    const bal = collected - total;
-    const txt = `ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.), ಕೆಳಗನಹಳ್ಳಿ\nಜಮಾ: ₹${collected.toLocaleString('en-IN')} | ಬಾಕಿ (ಅಭಿಜಿತ್ ನಾಯಕ): ₹1,000\nವೆಚ್ಚ: ₹${total.toLocaleString('en-IN')} (₹${expReg.toLocaleString('en-IN')} + ₹${expStamp.toLocaleString('en-IN')})\nಉಳಿಕೆ (ಖಜಾಂಚಿ ಶ್ರೀ ಕೆ.ಎಸ್. ಮಂಜುನಾಥ): ₹${bal.toLocaleString('en-IN')}`;
-    navigator.clipboard?.writeText(txt);
-    toast("ಲೆಕ್ಕಪತ್ರ ಕಾಪಿ ಆಗಿದೆ!");
-  };
-
-  function renderAll() {
-    renderLedger();
-    renderFeeds();
-    renderGallery();
-    renderEventsAndBirthdays();
-    renderBylaws();
-    renderMembers();
-    updateAdminQueueBadge();
-  }
-
-  function renderLedger() {
-    const { expected, collected, expReg, expStamp } = state.ledger;
-    const total = expReg + expStamp;
-    const bal = collected - total;
-    const pct = Math.min(100, Math.round((collected / expected) * 100));
-    document.getElementById('ledgerProgress').style.width = pct + "%";
-    document.getElementById('ledgerPctText').textContent = `${pct}% ಜಮಾ ಆಗಿದೆ (₹${collected.toLocaleString('en-IN')} / ₹${expected.toLocaleString('en-IN')})`;
-    document.getElementById('lCollected').textContent = `₹${collected.toLocaleString('en-IN')}`;
-    document.getElementById('lPending').textContent = `₹${Math.max(0, expected - collected).toLocaleString('en-IN')}`;
-    document.getElementById('lExpReg').textContent = `₹${expReg.toLocaleString('en-IN')}`;
-    document.getElementById('lExpStamp').textContent = `₹${expStamp.toLocaleString('en-IN')}`;
-    document.getElementById('lExpTotal').textContent = `₹${total.toLocaleString('en-IN')}`;
-    document.getElementById('lBalance').textContent = `₹${bal.toLocaleString('en-IN')}`;
-  }
-
-  function renderFeeds() {
-    const mine = state.feeds.filter(f => f.memberId === currentUser.id);
-    document.getElementById('myFeedsList').innerHTML = mine.length ? mine.map(f => `
-      <div class="list-item">
-        <div><div>${f.text}</div><div class="muted">${f.type}</div></div>
-        <span class="status-pill st-${f.status}">${f.status.toUpperCase()}</span>
-      </div>`).join("") : `<p class="muted">ನೀವು ಇನ್ನೂ ಯಾವುದೇ ಫೀಡ್ ಸಲ್ಲಿಸಿಲ್ಲ.</p>`;
-
-    const approved = state.feeds.filter(f => f.status === "approved");
-    document.getElementById('approvedFeedsList').innerHTML = approved.map(f => `
-      <div class="list-item">
-        <div><strong>${f.author}</strong><div>${f.text}</div></div>
-        <span class="role-pill">${f.type}</span>
-      </div>`).join("");
-  }
-
-  function renderGallery() {
-    const approved = state.gallery.filter(g => g.status === "approved");
-    document.getElementById('galleryGrid').innerHTML = approved.map(g => `
-      <div class="gallery-item">
-        <img src="${g.src}" onerror="this.src='${g.fallback || 'assets/hero.svg'}'" alt="${g.caption}" />
-        <div class="gallery-cap"><strong>${g.caption}</strong><div class="muted">${g.uploadedBy}</div></div>
-      </div>`).join("");
-  }
-
-  function renderEventsAndBirthdays() {
-    document.getElementById('eventsBox').innerHTML = `<h2>ಕಾರ್ಯಕ್ರಮಗಳು & ಸಭೆಗಳು</h2>` + EVENTS.map(e => `
-      <div class="list-item"><div><strong>${e.title}</strong><div class="muted">${e.date} | ${e.place}</div></div></div>`).join("");
-    document.getElementById('birthdaysBox').innerHTML = `<h2>ಸದಸ್ಯರ ಹುಟ್ಟುಹಬ್ಬ (20 ಸದಸ್ಯರು)</h2>` + MEMBERS.map(m => `
-      <div class="list-item"><div><strong>${m.name}</strong><div class="muted">${m.role}</div></div><strong>🎂 ${m.birthday}</strong></div>`).join("");
-  }
-
-  function renderBylaws() {
-    const box = document.getElementById('bylawsAccordion');
-    box.innerHTML = `<h2>📜 ಸಂಪೂರ್ಣ ಟ್ರಸ್ಟ್ ಪತ್ರ ಮತ್ತು ಬೈಲಾ (1–16)</h2>` + BYLAWS.map(([title, body]) => `
-      <button class="accordion-header" onclick="this.nextElementSibling.classList.toggle('open')">${title} <span>▼</span></button>
-      <div class="accordion-body">${body}</div>`).join("");
-  }
-
-  function renderMembers() {
-    document.getElementById('membersDirectory').innerHTML = MEMBERS.map((m, i) => {
-      const rec = state.members[m.id];
-      return `<div class="list-item">
-        <div><strong>${i+1}. ${m.name}</strong><div class="muted">${m.role}</div></div>
-        <span class="status-pill ${rec?.status === 'approved' ? 'st-approved' : 'st-pending'}">${rec?.status === 'approved' ? 'Active' : 'Pending'}</span>
-      </div>`;
-    }).join("");
-
-    if (currentUser?.isAdmin) {
-      document.getElementById('adminActiveMembersList').innerHTML = MEMBERS.map(m => {
-        const rec = state.members[m.id] || {};
-        return `<div class="list-item">
-          <div><strong>${m.name}</strong><div class="muted">${m.role}</div></div>
-          <div style="text-align:right; font-size:11px;">
-            <div>📱 +91 ${rec.mobile || m.mobile || "Not set"}</div>
-            <div class="muted">${rec.status || "Not registered"}</div>
-          </div>
-        </div>`;
-      }).join("");
-    }
-  }
-
-  function updateAdminQueueBadge() {
-    if (!currentUser?.isAdmin) return;
-    const pReg = Object.values(state.members).filter(r => r.status === "pending_approval").length;
-    const pAv = Object.values(state.members).filter(r => r.pendingAvatar).length;
-    const pFeed = state.feeds.filter(f => f.status === "pending").length;
-    const pGal = state.gallery.filter(g => g.status === "pending").length;
-    const total = pReg + pAv + pFeed + pGal;
-    const badge = document.getElementById('pendingBadge');
-    badge.textContent = total;
-    badge.classList.toggle('hidden', total === 0);
-    const bar = document.getElementById('adminNotifBar');
-    bar.classList.toggle('hidden', total === 0);
-    document.getElementById('adminNotifText').textContent = `🔔 ಬಾಕಿ ಅನುಮೋದನೆಗಳು: ${total} (Reg:${pReg}, Pic:${pAv}, Feed:${pFeed}, Gallery:${pGal})`;
-  }
-
-  function openAdminModal() {
-    const qReg = document.getElementById('qRegistrations');
-    const pendingRegs = Object.entries(state.members).filter(([_, r]) => r.status === "pending_approval");
-    qReg.innerHTML = pendingRegs.length ? pendingRegs.map(([id, r]) => {
-      const m = MEMBERS.find(x => x.id === id);
-      return `<div class="list-item"><div><strong>${m.name}</strong><div class="muted">+91 ${r.mobile}</div></div>
-        <div style="display:flex;gap:4px;">
-          <button class="btn btn-success btn-sm" onclick="actReg('${id}','approve')">Approve</button>
-          <button class="btn btn-danger btn-sm" onclick="actReg('${id}','reject')">Reject</button>
-        </div></div>`;
-    }).join("") : `<p class="muted">ಇಲ್ಲ</p>`;
-
-    const qAv = document.getElementById('qAvatars');
-    const pendingAvs = Object.entries(state.members).filter(([_, r]) => r.pendingAvatar);
-    qAv.innerHTML = pendingAvs.length ? pendingAvs.map(([id, r]) => {
-      const m = MEMBERS.find(x => x.id === id);
-      return `<div class="list-item"><div style="display:flex;gap:8px;align-items:center;"><img src="${r.pendingAvatar}" style="width:38px;height:38px;border-radius:50%;object-fit:cover;"/><strong>${m.name}</strong></div>
-        <div style="display:flex;gap:4px;">
-          <button class="btn btn-success btn-sm" onclick="actAv('${id}','approve')">Approve</button>
-          <button class="btn btn-muted btn-sm" onclick="actAv('${id}','ignore')">Ignore</button>
-        </div></div>`;
-    }).join("") : `<p class="muted">ಇಲ್ಲ</p>`;
-
-    const qFeed = document.getElementById('qFeeds');
-    const pendingFeeds = state.feeds.filter(f => f.status === "pending");
-    qFeed.innerHTML = pendingFeeds.length ? pendingFeeds.map(f => `
-      <div class="list-item"><div><strong>${f.author}</strong><div>${f.text}</div></div>
-        <div style="display:flex;gap:4px;">
-          <button class="btn btn-success btn-sm" onclick="actFeed('${f.id}','approved')">Approve</button>
-          <button class="btn btn-muted btn-sm" onclick="actFeed('${f.id}','ignored')">Ignore</button>
-          <button class="btn btn-danger btn-sm" onclick="actFeed('${f.id}','delete')">Delete</button>
-        </div></div>`).join("") : `<p class="muted">ಇಲ್ಲ</p>`;
-
-    const qGal = document.getElementById('qGallery');
-    const pendingGal = state.gallery.filter(g => g.status === "pending");
-    qGal.innerHTML = pendingGal.length ? pendingGal.map(g => `
-      <div class="list-item"><div style="display:flex;gap:8px;align-items:center;"><img src="${g.src}" style="width:44px;height:44px;object-fit:cover;border-radius:6px;"/><strong>${g.caption}</strong></div>
-        <div style="display:flex;gap:4px;">
-          <button class="btn btn-success btn-sm" onclick="actGal('${g.id}','approve')">Approve</button>
-          <button class="btn btn-danger btn-sm" onclick="actGal('${g.id}','delete')">Delete</button>
-        </div></div>`).join("") : `<p class="muted">ಇಲ್ಲ</p>`;
-
-    document.getElementById('adminModal').classList.add('open');
-  }
-
-  document.getElementById('btnAdminBell').onclick = openAdminModal;
-  document.getElementById('btnOpenQueueFromBar').onclick = openAdminModal;
-
-  window.actReg = (id, mode) => {
-    if (mode === "approve") state.members[id].status = "approved";
-    else state.members[id].registered = false;
-    save(); renderAll(); openAdminModal(); toast("ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ");
-  };
-  window.actAv = (id, mode) => {
-    if (mode === "approve") state.members[id].avatar = state.members[id].pendingAvatar;
-    state.members[id].pendingAvatar = "";
-    save();
-    if (currentUser.id === id) document.getElementById('headerAvatar').src = state.members[id].avatar;
-    renderAll(); openAdminModal(); toast("ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ");
-  };
-  window.actFeed = (id, mode) => {
-    if (mode === "delete") state.feeds = state.feeds.filter(f => f.id !== id);
-    else { const f = state.feeds.find(x => x.id === id); if (f) f.status = mode; }
-    save(); renderAll(); openAdminModal(); toast("ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ");
-  };
-  window.actGal = (id, mode) => {
-    if (mode === "delete") state.gallery = state.gallery.filter(g => g.id !== id);
-    else { const g = state.gallery.find(x => x.id === id); if (g) g.status = "approved"; }
-    save(); renderAll(); openAdminModal(); toast("ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ");
-  };
-
-  // Navigation
-  document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll('#mainApp > section').forEach(s => s.classList.add('hidden'));
-      document.getElementById(btn.dataset.tab).classList.remove('hidden');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
-    };
-  });
-  document.getElementById('subEventsBtn').onclick = () => {
-    document.getElementById('subEventsBtn').classList.add('active');
-    document.getElementById('subBirthdaysBtn').classList.remove('active');
-    document.getElementById('eventsBox').classList.remove('hidden');
-    document.getElementById('birthdaysBox').classList.add('hidden');
-  };
-  document.getElementById('subBirthdaysBtn').onclick = () => {
-    document.getElementById('subBirthdaysBtn').classList.add('active');
-    document.getElementById('subEventsBtn').classList.remove('active');
-    document.getElementById('birthdaysBox').classList.remove('hidden');
-    document.getElementById('eventsBox').classList.add('hidden');
-  };
-</script>
+  <script src="app.js"></script>
 </body>
 </html>
