@@ -132,7 +132,8 @@ function findMemberByInput(raw) {
 }
 
 $("btnRegisterSubmit").onclick = () => {
-  const mid = $("regMemberSelect").value;
+  const mid = $("regMemberSelect")?.value || "";
+  if (!mid) return toast("ದಯವಿಟ್ಟು ಸದಸ್ಯರ ಹೆಸರು ಆಯ್ಕೆ ಮಾಡಿ");
   const mobile = $("regMobileInput").value.replace(/\D/g, "").slice(-10);
   const pwd = $("regPasswordInput").value;
   const confirmPwd = $("regConfirmPasswordInput")?.value ?? "";
@@ -162,7 +163,8 @@ $("btnRegisterSubmit").onclick = () => {
 };
 
 $("btnLoginSubmit").onclick = () => {
-  const selectedVal = $("loginMemberSelect").value;
+  const selectedVal = $("loginMemberSelect")?.value || "";
+  if (!selectedVal) return toast("ದಯವಿಟ್ಟು ಸದಸ್ಯರ ಹೆಸರು ಆಯ್ಕೆ ಮಾಡಿ");
   const member = findMemberByInput(selectedVal);
   const mid = member ? member.id : selectedVal;
   const pwd = $("loginPasswordInput").value;
@@ -470,7 +472,8 @@ if ($("photoLightbox")) {
   }
   if ($("btnResetPasswordSubmit")) {
     $("btnResetPasswordSubmit").onclick = () => {
-      const mid = $("fpMemberSelect").value;
+      const mid = $("fpMemberSelect")?.value || "";
+  if (!mid) return toast("ದಯವಿಟ್ಟು ಸದಸ್ಯರ ಹೆಸರು ಆಯ್ಕೆ ಮಾಡಿ");
       const mobile = ($("fpMobileInput").value || "").replace(/\D/g, "").slice(-10);
       const newPwd = $("fpNewPasswordInput").value || "";
       const confirmPwd = $("fpConfirmPasswordInput")?.value || "";
@@ -494,3 +497,36 @@ if ($("photoLightbox")) {
     };
   }
 })();
+
+
+function populateMemberDropdowns() {
+  if (typeof MEMBERS === "undefined" || !Array.isArray(MEMBERS)) return;
+  const targets = [
+    { id: "loginMemberSelect", skipFirstAdmin: false },
+    { id: "regMemberSelect", skipFirstAdmin: true },
+    { id: "fpMemberSelect", skipFirstAdmin: false }
+  ];
+  targets.forEach(({ id, skipFirstAdmin }) => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    const prev = sel.value;
+    sel.innerHTML = "";
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "-- ಸದಸ್ಯರ ಹೆಸರು ಆಯ್ಕೆ ಮಾಡಿ --";
+    sel.appendChild(placeholder);
+    MEMBERS.forEach((m) => {
+      if (skipFirstAdmin && m.id === "trustee_01") return;
+      const opt = document.createElement("option");
+      opt.value = m.id;
+      opt.textContent = `${m.name} (${m.role})`;
+      sel.appendChild(opt);
+    });
+    if (prev && Array.from(sel.options).some((o) => o.value === prev)) {
+      sel.value = prev;
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", populateMemberDropdowns);
+setTimeout(populateMemberDropdowns, 0);
