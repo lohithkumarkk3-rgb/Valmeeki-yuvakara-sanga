@@ -12,11 +12,14 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div id="authView" class="app-shell">
-    <header class="header header-ornate">
+  <!-- WELCOME SCREEN (Requirement 12) -->
+  <div id="welcomeView" class="app-shell">
+    <header class="header">
       <div class="header-motto">|| ಶ್ರೀ ದೇವಮ್ಮ ಭೈರವೇಶ್ವರ ಸ್ವಾಮಿ ಪ್ರಸನ್ನ ||</div>
       <div class="header-row">
-        <img src="assets/logo.png" onerror="this.src='assets/logo.svg'" alt="Sanga Seal" class="logo-img" />
+        <button type="button" class="logo-btn" data-logo-home title="ಮುಖಪುಟ">
+          <img src="assets/logo.png" onerror="this.src='assets/logo.svg'" alt="Sanga Seal" class="logo-img" />
+        </button>
         <div class="header-title">
           <h1>ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.)</h1>
           <p>ಕೆಳಗನಹಳ್ಳಿ | ನೋಂ. ಸಂ: KRN-4-00093-2026-27</p>
@@ -24,8 +27,36 @@
       </div>
     </header>
     <main class="content">
-      <div class="card card-maroon auth-hero">
-        <div class="muted">ನೋಂದಣಿ: 12-11-2026 | ಪಿನ್: 571108</div>
+      <div class="welcome-card">
+        <img src="assets/valmiki-master.jpg" onerror="this.src='assets/valme4main.jpg'" alt="Maharshi Valmiki" class="welcome-img" />
+        <div class="welcome-body">
+          <h2>ಸ್ವಾಗತ — ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.)</h2>
+          <p class="muted">ಕೇಂದ್ರ ಕಛೇರಿ: ಕೆಳಗನಹಳ್ಳಿ ಗ್ರಾಮ, ರಾವಂದೂರು ಹೋಬಳಿ, ಪಿರಿಯಾಪಟ್ಟಣ ತಾ., ಮೈಸೂರು - 571108</p>
+          <div class="ledger-row"><span>ಟ್ರಸ್ಟ್ ನೋಂದಣಿ ದಿನಾಂಕ</span><strong>09-12-2026 (ಕೃಷ್ಣರಾಜ ನಗರ)</strong></div>
+          <div class="ledger-row"><span>ಟ್ರಸ್ಟ್ ಪತ್ರ ದಿನಾಂಕ</span><strong>12-11-2026</strong></div>
+          <div class="ledger-row"><span>ಮಾಸಿಕ ಸಭೆ</span><strong>ಪ್ರತಿ ತಿಂಗಳು 10ನೇ ತಾರೀಖು • ರಾತ್ರಿ 7:00 (ದೇವರ ಮನೆ, ಕೆಳಗನಹಳ್ಳಿ)</strong></div>
+          <button type="button" class="btn btn-primary" id="btnEnterAuth" style="margin-top:10px;">ಮುಂದುವರಿಯಿರಿ (Login / Register) →</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- AUTH VIEW -->
+  <div id="authView" class="app-shell hidden">
+    <header class="header">
+      <div class="header-motto">|| ಶ್ರೀ ದೇವಮ್ಮ ಭೈರವೇಶ್ವರ ಸ್ವಾಮಿ ಪ್ರಸನ್ನ ||</div>
+      <div class="header-row">
+        <button type="button" class="logo-btn" data-logo-home title="ಮುಖಪುಟ">
+          <img src="assets/logo.png" onerror="this.src='assets/logo.svg'" alt="Sanga Seal" class="logo-img" />
+        </button>
+        <div class="header-title">
+          <h1>ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.)</h1>
+          <p>ನೋಂದಣಿ: 09-12-2026 (ಕೃಷ್ಣರಾಜ ನಗರ)</p>
+        </div>
+      </div>
+    </header>
+    <main class="content">
+      <div class="card card-maroon">
         <h2>ಸದಸ್ಯರ ಲಾಗಿನ್ ಮತ್ತು ನೋಂದಣಿ</h2>
         <div class="filter-row">
           <button type="button" class="chip active" id="modeLoginBtn">ಲಾಗಿನ್</button>
@@ -48,19 +79,22 @@
         <input type="tel" id="regMobileInput" maxlength="10" placeholder="ಉದಾ: 9902763780" />
         <label for="regPasswordInput">ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ (ಕನಿಷ್ಠ 6 ಅಕ್ಷರ)</label>
         <input type="password" id="regPasswordInput" placeholder="ಪಾಸ್‌ವರ್ಡ್ ರಚಿಸಿ" />
-        <button type="button" class="btn btn-gold" id="btnRegisterSubmit">ನೋಂದಣಿ ಮಾಡಿ (Register)</button>
+        <button type="button" class="btn btn-gold" id="btnRegisterSubmit">ನೋಂದಣಿ ಸಲ್ಲಿಸಿ (Admin ಅನುಮೋದನೆ ಅಗತ್ಯ)</button>
       </div>
     </main>
   </div>
 
+  <!-- MAIN APP -->
   <div id="mainApp" class="app-shell hidden">
-    <header class="header header-ornate">
+    <header class="header">
       <div class="header-motto">|| ಶ್ರೀ ದೇವಮ್ಮ ಭೈರವೇಶ್ವರ ಸ್ವಾಮಿ ಪ್ರಸನ್ನ ||</div>
       <div class="header-row">
-        <img src="assets/logo.png" onerror="this.src='assets/logo.svg'" alt="Sanga Seal" class="logo-img" />
+        <button type="button" class="logo-btn" data-logo-home title="Refresh & Home">
+          <img src="assets/logo.png" onerror="this.src='assets/logo.svg'" alt="Sanga Seal" class="logo-img" />
+        </button>
         <div class="header-title">
-          <h1 id="topHeaderTitle">ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.)</h1>
-          <p id="topHeaderSub">ಕೆಳಗನಹಳ್ಳಿ ಗ್ರಾಮ, ಪಿರಿಯಾಪಟ್ಟಣ ತಾ||, ಮೈಸೂರು ಜಿಲ್ಲೆ - 571108</p>
+          <h1>ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.)</h1>
+          <p>ಕೆಳಗನಹಳ್ಳಿ | ನೋಂ. 09-12-2026 (ಕೃಷ್ಣರಾಜ ನಗರ)</p>
         </div>
         <div class="header-actions">
           <button type="button" class="icon-btn" id="btnAdminBell" title="Admin Approvals">🔔<span id="pendingBadge" class="badge hidden">0</span></button>
@@ -70,7 +104,7 @@
     </header>
 
     <main class="content">
-      <!-- TAB 1: HOME (Matches second reference image) -->
+      <!-- 1. HOME -->
       <section id="tab-home" class="tab-section">
         <div class="greeting-strip" id="btnOpenProfileFromHome">
           <img id="homeProfilePhoto" src="assets/logo.png" onerror="this.src='assets/logo.svg'" alt="Profile" class="greeting-avatar" />
@@ -82,85 +116,112 @@
         </div>
 
         <div class="corpus-card">
-          <div class="corpus-heading">ಸಂಘದ ಒಟ್ಟು ಉಳಿತಾಯ ನಿಧಿ</div>
+          <div class="corpus-heading">ರಿಜಿಸ್ಟ್ರೇಷನ್ ನಿಧಿ / ಉಳಿತಾಯ ಸ್ಥಿತಿ</div>
           <div class="corpus-grid">
-            <div class="ring-wrap">
-              <div class="ring-chart" id="corpusRing" style="--pct: 65%;">
-                <div class="ring-inner">
-                  <div class="ring-val" id="corpusAmount">₹32,400</div>
-                  <div class="ring-sub">/ ₹50,000</div>
-                </div>
+            <div class="ring-chart" id="corpusRing" style="--pct: 95%;">
+              <div class="ring-inner">
+                <div class="ring-val" id="corpusCollected">₹19,000</div>
+                <div class="ring-sub">/ ₹20,000</div>
               </div>
             </div>
             <div class="corpus-details">
-              <div class="corpus-pct">65% Loan corpus threshold</div>
-              <div class="corpus-note">ರೂ. 50,000 ಮೂಲನಿಧಿ ಗುರಿ (ಬೈಲಾ ನಿಯಮಾವಳಿ 5ಎ)</div>
+              <div class="corpus-pct" id="corpusPctLabel">95% ಜಮಾ ಆಗಿದೆ</div>
+              <div class="corpus-note">ಖಜಾಂಚಿ ಬಳಿ ಉಳಿಕೆ: <strong id="corpusRemaining">₹3,650</strong></div>
               <div class="corpus-stats">
-                <div><span>ಸದ್ಯದ ಬ್ಯಾಂಕ್ ಶಿಲ್ಕು:</span><strong id="corpusBankBal">₹32,400</strong></div>
-                <div><span>ಮಾಸಿಕ ಉಳಿತಾಯ:</span><strong>₹100/ಸದಸ್ಯ</strong></div>
+                <div><span>ಒಟ್ಟು ವೆಚ್ಚ:</span><strong id="corpusExpense">₹15,350</strong></div>
+                <div><span>ಮಾಸಿಕ ಸಭೆ:</span><strong>10ನೇ ತಾರೀಖು • 7 PM</strong></div>
               </div>
               <div class="bank-pill">🏛️ ಬ್ಯಾಂಕ್ ಆಫ್ ಬರೋಡ ಜಂಟಿ ಖಾತೆ</div>
             </div>
           </div>
         </div>
 
-        <div class="section-label">Quick Links</div>
         <div class="quick-links-grid">
-          <button type="button" class="quick-card" data-jump-tab="tab-bylaws">
-            <div class="quick-ico">📜</div>
-            <div>ಬೈಲಾ &amp; ನೋಂದಣಿ</div>
-          </button>
-          <button type="button" class="quick-card" data-jump-tab="tab-members">
-            <div class="quick-ico">👥</div>
-            <div>ಸದಸ್ಯರ ಪಟ್ಟಿ (20)</div>
-          </button>
-          <button type="button" class="quick-card" data-jump-tab="tab-events">
-            <div class="quick-ico">📅</div>
-            <div>ಕಾರ್ಯಕ್ರಮಗಳು &amp; ಹಬ್ಬಗಳು</div>
-          </button>
-          <button type="button" class="quick-card" data-jump-tab="tab-feeds">
-            <div class="quick-ico">📒</div>
-            <div>ಖಾತೆ &amp; ಲೆಕ್ಕಪತ್ರ</div>
-          </button>
-        </div>
-
-        <div class="birthday-banner">
-          <div class="cake-ico">🎂</div>
-          <div class="bday-copy">
-            <div class="bday-kicker">ಇಂದಿನ ಹುಟ್ಟುಹಬ್ಬ:</div>
-            <div class="bday-name">ದೀಕ್ಷಿತ್ ಕೆ.ಎಸ್ <span class="muted">(ಕಾರ್ಯಕಾರಿ ಮಂಡಳಿ ಸದಸ್ಯರು)</span></div>
-            <a class="wa-wish-btn" target="_blank" href="https://wa.me/?text=%E0%B2%B6%E0%B3%8D%E0%B2%B0%E0%B3%80%20%E0%B2%AE%E0%B2%B9%E0%B2%B0%E0%B3%8D%E0%B2%B7%E0%B2%BF%20%E0%B2%B5%E0%B2%BE%E0%B2%B2%E0%B3%8D%E0%B2%AE%E0%B3%80%E0%B2%95%E0%B2%BF%20%E0%B2%AF%E0%B3%81%E0%B2%B5%E0%B2%95%E0%B2%B0%20%E0%B2%B8%E0%B2%82%E0%B2%98%E0%B2%A6%20%E0%B2%AA%E0%B2%B0%E0%B2%B5%E0%B2%BE%E0%B2%97%E0%B2%BF%20%E0%B2%A6%E0%B3%80%E0%B2%95%E0%B3%8D%E0%B2%B7%E0%B2%BF%E0%B2%A4%20%E0%B2%95%E0%B3%86.%E0%B2%8E%E0%B2%B8%E0%B3%8D%20%E0%B2%85%E0%B2%B5%E0%B2%B0%E0%B2%BF%E0%B2%97%E0%B3%86%20%E0%B2%B9%E0%B3%81%E0%B2%9F%E0%B3%8D%E0%B2%9F%E0%B3%81%E0%B2%B9%E0%B2%AC%E0%B2%A6%20%E0%B2%B6%E0%B3%81%E0%B2%AD%E0%B2%BE%E0%B2%B6%E0%B2%AF%E0%B2%97%E0%B2%B3%E0%B3%81!">💬 ಶುಭಾಶಯ ಕೋರಿ (Wish on WhatsApp)</a>
-          </div>
+          <button type="button" class="quick-card" data-jump-tab="tab-feeds"><div class="quick-ico">📰</div><div>ಫೀಡ್ಸ್</div></button>
+          <button type="button" class="quick-card" data-jump-tab="tab-events"><div class="quick-ico">📅</div><div>ಕಾರ್ಯಕ್ರಮ</div></button>
+          <button type="button" class="quick-card" data-jump-tab="tab-bylaws"><div class="quick-ico">📜</div><div>ಬೈಲಾ</div></button>
+          <button type="button" class="quick-card" data-jump-tab="tab-accounts"><div class="quick-ico">📒</div><div>ಲೆಕ್ಕಪತ್ರ</div></button>
         </div>
 
         <div class="card">
-          <h2>ಸಂಘದ ಕಾರ್ಯಕ್ರಮಗಳು</h2>
+          <h2>ಮಾಸಿಕ ಸಭೆ &amp; ನೋಂದಣಿ ಮಾಹಿತಿ</h2>
           <div class="event-row">
             <div class="event-ico">📅</div>
             <div>
-              <strong>ಮುಂದಿನ ಸಭೆ: ಮಾಸಿಕ ಸಭೆ - ಜನವರಿ 10</strong>
-              <div class="muted">Every Month 10th • ಬೆಳಿಗ್ಗೆ 10:00 • ವಾಲ್ಮೀಕಿ ಭವನ</div>
+              <strong>ಮಾಸಿಕ ಸಭೆ: ಪ್ರತಿ ತಿಂಗಳು 10ನೇ ತಾರೀಖು, ರಾತ್ರಿ 7:00 ಗಂಟೆಗೆ</strong>
+              <div class="muted">ಸ್ಥಳ: ದೇವರ ಮನೆ, ಕೆಳಗನಹಳ್ಳಿ</div>
             </div>
           </div>
           <div class="event-row">
-            <div class="event-ico">🌼</div>
+            <div class="event-ico">🏛️</div>
             <div>
-              <strong>ಮುಂಬರುವ ಹಬ್ಬಗಳು:</strong>
-              <div class="muted">ಕಾಲಭೈರವೇಶ್ವರ ಮನೆದೇವರ ಉತ್ಸವ | ದೇವಮ್ಮ ಮನೆದೇವರ ಹಬ್ಬ (ಕಡೆ ಕಾರ್ತಿಕ)</div>
+              <strong>ಟ್ರಸ್ಟ್ ನೋಂದಣಿ: ಡಿಸೆಂಬರ್ 9, 2026 — ಕೃಷ್ಣರಾಜ ನಗರ</strong>
+              <div class="muted">ನೋಂ. ಸಂ: KRN-4-00093-2026-27 | ಟ್ರಸ್ಟ್ ಪತ್ರ: 12-11-2026</div>
             </div>
           </div>
         </div>
+      </section>
 
-        <div id="homeNoticeBar" class="notice-strip">
-          <span>🔔 <strong>ಮುಖ್ಯ ಪ್ರಕಟಣೆ:</strong> ತಿಂಗಳ 10ನೇ ತಾರೀಖಿನೊಳಗೆ ಉಳಿತಾಯ ಹಣ ಪಾವತಿಸಿ</span>
-          <button type="button" id="btnDismissNotice">✕</button>
+      <!-- 2. FEEDS -->
+      <section id="tab-feeds" class="tab-section hidden">
+        <div class="card">
+          <h2>✍️ ಹೊಸ ಫೀಡ್ (Admin ಅನುಮೋದನೆ ಕಡ್ಡಾಯ)</h2>
+          <select id="feedType">
+            <option value="birthday">🎂 ಹುಟ್ಟುಹಬ್ಬದ ಶುಭಾಶಯ</option>
+            <option value="festival">🪔 ಹಬ್ಬದ ಶುಭಾಶಯ</option>
+            <option value="suggestion">💡 ಸಲಹೆ</option>
+            <option value="useful">📌 ಉಪಯುಕ್ತ ಮಾಹಿತಿ</option>
+          </select>
+          <textarea id="feedText" rows="3" placeholder="ಶುಭಾಶಯ, ಸಲಹೆ ಅಥವಾ ಉಪಯುಕ್ತ ಮಾಹಿತಿ ಬರೆಯಿರಿ..."></textarea>
+          <button type="button" class="btn btn-primary" id="btnSubmitFeed">ಅನುಮೋದನೆಗೆ ಸಲ್ಲಿಸಿ</button>
+        </div>
+        <div class="card">
+          <h2>✨ ಅನುಮೋದಿತ ಫೀಡ್‌ಗಳು</h2>
+          <div id="approvedFeedsList"></div>
         </div>
       </section>
 
-      <!-- TAB 2: MEMBERS -->
+      <!-- 3. GALLERY -->
+      <section id="tab-gallery" class="tab-section hidden">
+        <div class="card">
+          <h2>🖼️ ಸಂಘದ ಗ್ಯಾಲರಿ</h2>
+          <input type="text" id="galleryCaption" placeholder="ಫೋಟೋ ವಿವರ..." />
+          <input type="file" id="galleryFileInput" accept="image/*" />
+          <button type="button" class="btn btn-gold" id="btnUploadGallery">ಗ್ಯಾಲರಿಗೆ ಸೇರಿಸಿ</button>
+          <div id="galleryGrid" class="gallery-grid" style="margin-top:10px;"></div>
+        </div>
+      </section>
+
+      <!-- 4. EVENTS -->
+      <section id="tab-events" class="tab-section hidden">
+        <div class="card">
+          <h2>📅 ಕಾರ್ಯಕ್ರಮಗಳು &amp; ಮಾಸಿಕ ಸಭೆ</h2>
+          <div id="eventsBox"></div>
+        </div>
+      </section>
+
+      <!-- 5. BYE-LAWS & REGISTRATION DOC -->
+      <section id="tab-bylaws" class="tab-section hidden">
+        <div class="card card-maroon">
+          <h2>📄 ನೋಂದಣಿ ಮಾಹಿತಿ &amp; ಟ್ರಸ್ಟ್ ಪತ್ರ</h2>
+          <div class="ledger-row"><span>ನೋಂದಣಿ ದಿನಾಂಕ</span><strong>09-12-2026 (ಕೃಷ್ಣರಾಜ ನಗರ)</strong></div>
+          <div class="ledger-row"><span>ಟ್ರಸ್ಟ್ ಪತ್ರ ದಿನಾಂಕ</span><strong>12-11-2026</strong></div>
+          <div class="ledger-row"><span>ನೋಂದಣಿ ಸಂಖ್ಯೆ</span><strong>KRN-4-00093-2026-27</strong></div>
+          <div class="grid-2" style="margin-top:8px;">
+            <a class="btn btn-primary btn-sm" href="docs/trust-deed-bylaws.pdf" target="_blank">ಟ್ರಸ್ಟ್ ಪತ್ರ PDF ತೆರೆಯಿರಿ</a>
+            <button type="button" class="btn btn-outline btn-sm" id="btnToggleDeedPreview">ಪತ್ರದ ಸಾರಾಂಶ</button>
+          </div>
+          <div id="deedDocSummary" class="muted" style="margin-top:8px;">
+            ಲಗತ್ತಿಸಲಾದ ದಾಖಲೆ: <strong>ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ - ಟ್ರಸ್ಟ್ ಪತ್ರ ಮತ್ತು ಬೈಲಾ (10 ಪುಟಗಳು)</strong>. (GitHub ನ <code>docs/trust-deed-bylaws.pdf</code> ನಲ್ಲಿ PDF ಇರಿಸಿ.)
+          </div>
+        </div>
+        <div class="card" id="bylawsAccordion"></div>
+      </section>
+
+      <!-- 6. MEMBERS (Requirement 1: photo, name, role, profile info, phone; NO birthdays) -->
       <section id="tab-members" class="tab-section hidden">
         <div class="card">
-          <h2>ಸದಸ್ಯರ ವಿವರ (20 ಸಂಸ್ಥಾಪಕ ಸದಸ್ಯರು)</h2>
+          <h2>👥 ಸದಸ್ಯರ ವಿವರ (20 ಸಂಸ್ಥಾಪಕ ಸದಸ್ಯರು)</h2>
           <input type="text" id="memberSearchInput" placeholder="ಹೆಸರು ಅಥವಾ ಹುದ್ದೆ ಹುಡುಕಿ..." />
           <div class="filter-row">
             <button type="button" class="chip active" data-member-filter="all">ಎಲ್ಲಾ ಸದಸ್ಯರು (20)</button>
@@ -171,69 +232,33 @@
         </div>
       </section>
 
-      <!-- TAB 3: BYE-LAWS -->
-      <section id="tab-bylaws" class="tab-section hidden">
-        <div class="card card-maroon">
-          <h2>ಟ್ರಸ್ಟ್ ನೋಂದಣಿ ವಿವರಗಳು</h2>
-          <div class="ledger-row"><span>ಸಂಸ್ಥೆಯ ಹೆಸರು</span><strong>ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.)</strong></div>
-          <div class="ledger-row"><span>ನೋಂದಣಿ ಸಂಖ್ಯೆ</span><strong>KRN-4-00093-2026-27</strong></div>
-          <div class="ledger-row"><span>ನೋಂದಣಿ ದಿನಾಂಕ</span><strong>12-11-2026</strong></div>
-          <div class="ledger-row"><span>ಬ್ಯಾಂಕ್</span><strong>Bank of Baroda (Ravandur) Joint A/c</strong></div>
-        </div>
-        <div class="card" id="bylawsAccordion"></div>
-      </section>
-
-      <!-- TAB 4: EVENTS & BIRTHDAYS -->
-      <section id="tab-events" class="tab-section hidden">
-        <div class="filter-row">
-          <button type="button" class="chip active" id="subEventsBtn">ಸಭೆಗಳು &amp; ದಿನಗಳು</button>
-          <button type="button" class="chip" id="subBirthdaysBtn">ಹುಟ್ಟುಹಬ್ಬದ ಪಟ್ಟಿ (20)</button>
-        </div>
-        <div id="eventsBox" class="card"></div>
-        <div id="birthdaysBox" class="card hidden"></div>
-      </section>
-
-      <!-- TAB 5: FEEDS & LEDGER -->
-      <section id="tab-feeds" class="tab-section hidden">
+      <!-- 7. ACCOUNTS / BALANCE SHEET (Requirement 9) -->
+      <section id="tab-accounts" class="tab-section hidden">
         <div class="card">
           <h2>
-            <span>💰 ರಿಜಿಸ್ಟ್ರೇಷನ್ ನಿಧಿ ಲೆಕ್ಕಪತ್ರ</span>
+            <span>📒 ಲೆಕ್ಕಪತ್ರ / Balance Sheet</span>
             <button type="button" class="btn btn-gold btn-sm hidden" id="btnEditLedger">Edit Ledger</button>
           </h2>
-          <div class="ledger-row"><span>ಜಮಾ ಆದಂತಹ ಹಣ</span><strong id="lCollected">₹19,000</strong></div>
-          <div class="ledger-row"><span>ಬಾಕಿ (ಅಭಿಜಿತ್ ನಾಯಕ್ ಕೆ ಎಸ್)</span><strong id="lPending">₹1,000</strong></div>
-          <div class="ledger-row"><span>ರಿಜಿಸ್ಟ್ರೇಷನ್ &amp; ಬ್ರೋಕರ್ ವೆಚ್ಚ</span><strong id="lExpReg">₹13,650</strong></div>
-          <div class="ledger-row"><span>ಸ್ಟಾಂಪ್ ಹಾಗೂ ಸೀಲು ವೆಚ್ಚ</span><strong id="lExpStamp">₹1,700</strong></div>
-          <div class="ledger-row total"><span>ಪ್ರಸ್ತುತ ಉಳಿಕೆ</span><span id="lBalance">₹3,650</span></div>
-          <button type="button" class="btn btn-outline btn-sm" id="btnCopyLedger" style="margin-top:8px;">📋 Copy Balance Sheet</button>
-        </div>
-        <div class="card">
-          <h2>✍️ ಹೊಸ ಫೀಡ್ / ಶುಭಾಶಯ</h2>
-          <textarea id="feedText" rows="3" placeholder="ನಿಮ್ಮ ಶುಭಾಶಯ ಅಥವಾ ಮಾಹಿತಿ ಬರೆಯಿರಿ..."></textarea>
-          <button type="button" class="btn btn-primary" id="btnSubmitFeed">ಪ್ರಕಟಿಸಿ / ಸಲ್ಲಿಸಿ</button>
-          <div id="approvedFeedsList" style="margin-top:10px;"></div>
-        </div>
-      </section>
-
-      <!-- TAB 6: GALLERY -->
-      <section id="tab-gallery" class="tab-section hidden">
-        <div class="card">
-          <h2>🖼️ ಸಂಘದ ಗ್ಯಾಲರಿ</h2>
-          <input type="text" id="galleryCaption" placeholder="ಫೋಟೋ ವಿವರ..." />
-          <input type="file" id="galleryFileInput" accept="image/*" />
-          <button type="button" class="btn btn-gold" id="btnUploadGallery">ಗ್ಯಾಲರಿಗೆ ಸೇರಿಸಿ</button>
-          <div id="galleryGrid" class="gallery-grid" style="margin-top:10px;"></div>
+          <div class="ledger-row"><span>1. 20 ಸದಸ್ಯರ ತಲಾ ₹1,000 ಜಮಾ ಹಣ</span><strong id="lCollected">₹19,000</strong></div>
+          <div class="ledger-row"><span>2. ಬಾಕಿ (ಅಭಿಜಿತ್ ನಾಯಕ್ ಕೆ ಎಸ್)</span><strong style="color:var(--danger);" id="lPending">₹1,000</strong></div>
+          <div class="ledger-row"><span>3. ರಿಜಿಸ್ಟ್ರೇಷನ್, ಅಧಿಕಾರಿಗಳು &amp; ಬ್ರೋಕರ್ ವೆಚ್ಚ</span><strong id="lExpReg">₹13,650</strong></div>
+          <div class="ledger-row"><span>4. ಸ್ಟಾಂಪ್ ಹಾಗೂ ಸೀಲು ವೆಚ್ಚ</span><strong id="lExpStamp">₹1,700</strong></div>
+          <div class="ledger-row"><span>ಒಟ್ಟು ವೆಚ್ಚ</span><strong id="lExpTotal">₹15,350</strong></div>
+          <div class="ledger-row total"><span>5. ಖಜಾಂಚಿ (ಶ್ರೀ ಕೆ.ಎಸ್. ಮಂಜುನಾಥ) ಬಳಿ ಉಳಿಕೆ</span><span id="lBalance">₹3,650</span></div>
+          <button type="button" class="btn btn-outline btn-sm" id="btnCopyLedger" style="margin-top:10px;">📋 Copy Balance Sheet</button>
         </div>
       </section>
     </main>
 
+    <!-- TAB ORDER (Requirement 2): Home, Feeds, Gallery, Events, Bye-laws, Members, Accounts -->
     <nav class="bottom-nav" id="bottomNav">
       <button type="button" class="nav-btn active" data-tab="tab-home"><span>🏠</span>ಮುಖಪುಟ</button>
-      <button type="button" class="nav-btn" data-tab="tab-members"><span>👥</span>ಸದಸ್ಯರು</button>
-      <button type="button" class="nav-btn" data-tab="tab-bylaws"><span>📜</span>ಬೈಲಾ</button>
-      <button type="button" class="nav-btn" data-tab="tab-events"><span>📅</span>ಕಾರ್ಯಕ್ರಮಗಳು</button>
-      <button type="button" class="nav-btn" data-tab="tab-feeds"><span>📒</span>ಫೀಡ್ಸ್</button>
+      <button type="button" class="nav-btn" data-tab="tab-feeds"><span>📰</span>ಫೀಡ್ಸ್</button>
       <button type="button" class="nav-btn" data-tab="tab-gallery"><span>🖼️</span>ಗ್ಯಾಲರಿ</button>
+      <button type="button" class="nav-btn" data-tab="tab-events"><span>📅</span>ಕಾರ್ಯಕ್ರಮ</button>
+      <button type="button" class="nav-btn" data-tab="tab-bylaws"><span>📜</span>ಬೈಲಾ</button>
+      <button type="button" class="nav-btn" data-tab="tab-members"><span>👥</span>ಸದಸ್ಯರು</button>
+      <button type="button" class="nav-btn" data-tab="tab-accounts"><span>📒</span>ಲೆಕ್ಕಪತ್ರ</button>
     </nav>
   </div>
 
@@ -245,21 +270,25 @@
         <button type="button" onclick="closeModal('profileModal')">✕</button>
       </div>
       <img id="profilePreviewImg" src="assets/logo.png" onerror="this.src='assets/logo.svg'" alt="Preview" class="modal-avatar-preview" />
-      <label for="profilePicInput">ಪ್ರೊಫೈಲ್ ಫೋಟೋ ಬದಲಾಯಿಸಿ</label>
+      <label for="profilePicInput">ಪ್ರೊಫೈಲ್ ಫೋಟೋ ಬದಲಾಯಿಸಿ (Admin ಅನುಮೋದನೆ ಅಗತ್ಯ)</label>
       <input type="file" id="profilePicInput" accept="image/*" />
-      <button type="button" class="btn btn-gold" id="btnRequestAvatar" style="margin-bottom:8px;">ಫೋಟೋ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ</button>
+      <button type="button" class="btn btn-gold" id="btnRequestAvatar" style="margin-bottom:8px;">ಅನುಮೋದನೆಗೆ ಸಲ್ಲಿಸಿ</button>
       <button type="button" class="btn btn-danger" id="btnLogout">Logout</button>
     </div>
   </div>
 
-  <!-- ADMIN MODAL -->
+  <!-- ADMIN APPROVAL MODAL (Requirement 3) -->
   <div id="adminModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
         <h2>Admin Approval Queue</h2>
         <button type="button" onclick="closeModal('adminModal')">✕</button>
       </div>
-      <div id="qRegistrations"></div>
+      <h3>1. ನೋಂದಣಿ ಅನುಮೋದನೆ</h3>
+      <div id="qRegistrations" style="margin-bottom:10px;"></div>
+      <h3>2. ಪ್ರೊಫೈಲ್ ಫೋಟೋ ಅನುಮೋದನೆ</h3>
+      <div id="qAvatars" style="margin-bottom:10px;"></div>
+      <h3>3. ಫೀಡ್ ಅನುಮೋದನೆ</h3>
       <div id="qFeeds"></div>
     </div>
   </div>
@@ -273,7 +302,7 @@
       </div>
       <label for="inCollected">ಜಮಾ ಆದ ಹಣ (₹)</label>
       <input type="number" id="inCollected" />
-      <label for="inExpReg">ರಿಜಿಸ್ಟ್ರೇಷನ್ ವೆಚ್ಚ (₹)</label>
+      <label for="inExpReg">ರಿಜಿಸ್ಟ್ರೇಷನ್ &amp; ಬ್ರೋಕರ್ ವೆಚ್ಚ (₹)</label>
       <input type="number" id="inExpReg" />
       <label for="inExpStamp">ಸ್ಟಾಂಪ್ &amp; ಸೀಲು ವೆಚ್ಚ (₹)</label>
       <input type="number" id="inExpStamp" />
