@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5A060E"/>
+      <stop offset="55%" stop-color="#7D0A14"/>
+      <stop offset="100%" stop-color="#B85D19"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#g)"/>
+  <circle cx="400" cy="160" r="90" fill="none" stroke="#F5E6B3" stroke-width="4" opacity="0.5"/>
+  <text x="400" y="155" text-anchor="middle" font-size="34" font-weight="bold" fill="#F5E6B3">ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.)</text>
+  <text x="400" y="205" text-anchor="middle" font-size="24" fill="#FFFFFF">ಕೆಳಗನಹಳ್ಳಿ, ಪಿರಿಯಾಪಟ್ಟಣ ತಾಲ್ಲೂಕು, ಮೈಸೂರು ಜಿಲ್ಲೆ - 571108</text>
+  <text x="400" y="250" text-anchor="middle" font-size="18" fill="#F5E6B3">ನೋಂದಣಿ ಸಂಖ್ಯೆ: KRN-4-00093-2026-27 | ದಿನಾಂಕ: 12-11-2026</text>
+</svg>

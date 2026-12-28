@@ -1,1 +1,6 @@
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="95" fill="#7D0A14" stroke="#D4AF37" stroke-width="8"/>
+  <circle cx="100" cy="100" r="76" fill="#FDF6E3" stroke="#D4AF37" stroke-width="3"/>
+  <text x="100" y="92" text-anchor="middle" font-size="26" font-weight="bold" fill="#7D0A14">ವಾಲ್ಮೀಕಿ</text>
+  <text x="100" y="124" text-anchor="middle" font-size="16" font-weight="bold" fill="#5A060E">ಕೆಳಗನಹಳ್ಳಿ</text>
+</svg>
