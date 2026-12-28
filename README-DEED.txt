@@ -1,0 +1,1 @@
+Place your signed/scanned trust deed PDF at docs/trust-deed-bylaws.pdf
