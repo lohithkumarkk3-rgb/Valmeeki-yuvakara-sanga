@@ -100,3 +100,35 @@ label { display: block; font-size: 11.5px; font-weight: 700; color: var(--maroon
 .modal-head button { border: none; background: none; font-size: 18px; cursor: pointer; }
 .modal-avatar-preview { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); display: block; margin: 0 auto 10px; }
 .toast { position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%); background: #1E1B18; color: #fff; padding: 8px 14px; border-radius: 20px; font-size: 12px; z-index: 120; display: none; }
+
+.feed-attachment { margin-top: 6px; }
+.feed-attachment img { max-width: 100%; max-height: 180px; border-radius: 8px; border: 1px solid var(--border); display: block; margin-top: 4px; }
+.feed-file-link { display: inline-block; margin-top: 4px; font-size: 11.5px; font-weight: 700; color: var(--maroon); text-decoration: underline; }
+.feed-actions { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+
+.green-notice-banner {
+  background: linear-gradient(120deg, #1E9E56, #27B866);
+  color: #fff;
+  border: 1.5px solid #157A41;
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.green-notice-ico { font-size: 26px; }
+.green-notice-kicker { font-size: 11px; font-weight: 700; color: #E9FFF2; }
+.green-notice-body { font-size: 12.5px; font-weight: 700; line-height: 1.35; }
+.green-notice-close { background: rgba(0,0,0,0.2); border: none; color: #fff; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-weight: 700; }
+.lightbox-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+  z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.lightbox-backdrop.open { display: flex; }
+.lightbox-img { max-width: 100%; max-height: 88vh; border-radius: 10px; border: 2px solid var(--gold); object-fit: contain; }
+.lightbox-close {
+  position: fixed; top: 14px; right: 14px; width: 40px; height: 40px;
+  border-radius: 50%; border: 2px solid #fff; background: rgba(0,0,0,0.7);
+  color: #fff; font-size: 20px; font-weight: 700; cursor: pointer; z-index: 210;
+}

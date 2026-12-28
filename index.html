@@ -12,37 +12,8 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- WELCOME SCREEN (Requirement 12) -->
-  <div id="welcomeView" class="app-shell">
-    <header class="header">
-      <div class="header-motto">|| ಶ್ರೀ ದೇವಮ್ಮ ಭೈರವೇಶ್ವರ ಸ್ವಾಮಿ ಪ್ರಸನ್ನ ||</div>
-      <div class="header-row">
-        <button type="button" class="logo-btn" data-logo-home title="ಮುಖಪುಟ">
-          <img src="assets/logo.png" onerror="this.src='assets/logo.svg'" alt="Sanga Seal" class="logo-img" />
-        </button>
-        <div class="header-title">
-          <h1>ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.)</h1>
-          <p>ಕೆಳಗನಹಳ್ಳಿ | ನೋಂ. ಸಂ: KRN-4-00093-2026-27</p>
-        </div>
-      </div>
-    </header>
-    <main class="content">
-      <div class="welcome-card">
-        <img src="assets/valmiki-master.jpg" onerror="this.src='assets/valme4main.jpg'" alt="Maharshi Valmiki" class="welcome-img" />
-        <div class="welcome-body">
-          <h2>ಸ್ವಾಗತ — ಶ್ರೀ ಮಹರ್ಷಿ ವಾಲ್ಮೀಕಿ ಯುವಕರ ಸಂಘ (ರಿ.)</h2>
-          <p class="muted">ಕೇಂದ್ರ ಕಛೇರಿ: ಕೆಳಗನಹಳ್ಳಿ ಗ್ರಾಮ, ರಾವಂದೂರು ಹೋಬಳಿ, ಪಿರಿಯಾಪಟ್ಟಣ ತಾ., ಮೈಸೂರು - 571108</p>
-          <div class="ledger-row"><span>ಟ್ರಸ್ಟ್ ನೋಂದಣಿ ದಿನಾಂಕ</span><strong>09-12-2026 (ಕೃಷ್ಣರಾಜ ನಗರ)</strong></div>
-          <div class="ledger-row"><span>ಟ್ರಸ್ಟ್ ಪತ್ರ ದಿನಾಂಕ</span><strong>12-11-2026</strong></div>
-          <div class="ledger-row"><span>ಮಾಸಿಕ ಸಭೆ</span><strong>ಪ್ರತಿ ತಿಂಗಳು 10ನೇ ತಾರೀಖು • ರಾತ್ರಿ 7:00 (ದೇವರ ಮನೆ, ಕೆಳಗನಹಳ್ಳಿ)</strong></div>
-          <button type="button" class="btn btn-primary" id="btnEnterAuth" style="margin-top:10px;">ಮುಂದುವರಿಯಿರಿ (Login / Register) →</button>
-        </div>
-      </div>
-    </main>
-  </div>
-
   <!-- AUTH VIEW -->
-  <div id="authView" class="app-shell hidden">
+  <div id="authView" class="app-shell">
     <header class="header">
       <div class="header-motto">|| ಶ್ರೀ ದೇವಮ್ಮ ಭೈರವೇಶ್ವರ ಸ್ವಾಮಿ ಪ್ರಸನ್ನ ||</div>
       <div class="header-row">
@@ -143,6 +114,15 @@
           <button type="button" class="quick-card" data-jump-tab="tab-accounts"><div class="quick-ico">📒</div><div>ಲೆಕ್ಕಪತ್ರ</div></button>
         </div>
 
+        <div id="homeGreenNotification" class="green-notice-banner">
+          <div class="green-notice-ico">📢</div>
+          <div style="flex:1;">
+            <div class="green-notice-kicker">ಮುಖ್ಯ ಪ್ರಕಟಣೆ:</div>
+            <div id="homeGreenNotificationText" class="green-notice-body">ಪ್ರತಿ ತಿಂಗಳು 10ನೇ ತಾರೀಖು ರಾತ್ರಿ 7:00 ಗಂಟೆಗೆ ದೇವರ ಮನೆ, ಕೆಳಗನಹಳ್ಳಿಯಲ್ಲಿ ಮಾಸಿಕ ಸಭೆ.</div>
+          </div>
+          <button type="button" id="btnDismissGreenNotice" class="green-notice-close" title="Close">✕</button>
+        </div>
+
         <div class="card">
           <h2>ಮಾಸಿಕ ಸಭೆ &amp; ನೋಂದಣಿ ಮಾಹಿತಿ</h2>
           <div class="event-row">
@@ -160,6 +140,11 @@
             </div>
           </div>
         </div>
+
+        <div class="card">
+          <h2>✨ ಇತ್ತೀಚಿನ ಅನುಮೋದಿತ ಫೀಡ್‌ಗಳು</h2>
+          <div id="homeLatestFeeds"></div>
+        </div>
       </section>
 
       <!-- 2. FEEDS -->
@@ -173,6 +158,8 @@
             <option value="useful">📌 ಉಪಯುಕ್ತ ಮಾಹಿತಿ</option>
           </select>
           <textarea id="feedText" rows="3" placeholder="ಶುಭಾಶಯ, ಸಲಹೆ ಅಥವಾ ಉಪಯುಕ್ತ ಮಾಹಿತಿ ಬರೆಯಿರಿ..."></textarea>
+          <label for="feedAttachmentInput">ಲಗತ್ತು (ಫೋಟೋ / PDF / ದಾಖಲೆ - ಐಚ್ಛಿಕ)</label>
+          <input type="file" id="feedAttachmentInput" accept="image/*,.pdf,.doc,.docx" />
           <button type="button" class="btn btn-primary" id="btnSubmitFeed">ಅನುಮೋದನೆಗೆ ಸಲ್ಲಿಸಿ</button>
         </div>
         <div class="card">
@@ -194,10 +181,12 @@
 
       <!-- 4. EVENTS -->
       <section id="tab-events" class="tab-section hidden">
-        <div class="card">
-          <h2>📅 ಕಾರ್ಯಕ್ರಮಗಳು &amp; ಮಾಸಿಕ ಸಭೆ</h2>
-          <div id="eventsBox"></div>
+        <div class="filter-row">
+          <button type="button" class="chip active" id="subEventsBtn">ಕಾರ್ಯಕ್ರಮಗಳು &amp; ಸಭೆ</button>
+          <button type="button" class="chip" id="subBirthdaysBtn">ಹುಟ್ಟುಹಬ್ಬದ ಪಟ್ಟಿ</button>
         </div>
+        <div id="eventsBox" class="card"></div>
+        <div id="birthdaysBox" class="card hidden"></div>
       </section>
 
       <!-- 5. BYE-LAWS & REGISTRATION DOC -->
@@ -308,6 +297,12 @@
       <input type="number" id="inExpStamp" />
       <button type="button" class="btn btn-primary" id="btnSaveLedger">ಉಳಿಸಿ</button>
     </div>
+  </div>
+
+  <!-- PHOTO LIGHTBOX MODAL -->
+  <div id="photoLightbox" class="lightbox-backdrop">
+    <button type="button" id="btnCloseLightbox" class="lightbox-close" title="Close">✕</button>
+    <img id="lightboxImg" src="" alt="Preview" class="lightbox-img" />
   </div>
 
   <div id="toast" class="toast"></div>
