@@ -41,7 +41,6 @@
         <label for="loginPasswordInput">ಪಾಸ್‌ವರ್ಡ್</label>
         <input type="password" id="loginPasswordInput" placeholder="ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ" />
         <button type="button" class="btn btn-primary" id="btnLoginSubmit">ಲಾಗಿನ್ ಮಾಡಿ</button>
-        <button type="button" class="btn-link" id="btnOpenForgotPassword">ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ? (Forgot Password)</button>
       </div>
 
       <div id="registerCard" class="card hidden">
@@ -51,8 +50,6 @@
         <input type="tel" id="regMobileInput" maxlength="10" placeholder="ಉದಾ: 9902763780" />
         <label for="regPasswordInput">ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ (ಕನಿಷ್ಠ 6 ಅಕ್ಷರ)</label>
         <input type="password" id="regPasswordInput" placeholder="ಪಾಸ್‌ವರ್ಡ್ ರಚಿಸಿ" />
-        <label for="regConfirmPasswordInput">ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ (Confirm Password)</label>
-        <input type="password" id="regConfirmPasswordInput" placeholder="ಮತ್ತೊಮ್ಮೆ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ" />
         <button type="button" class="btn btn-gold" id="btnRegisterSubmit">ನೋಂದಣಿ ಸಲ್ಲಿಸಿ (Admin ಅನುಮೋದನೆ ಅಗತ್ಯ)</button>
       </div>
     </main>
@@ -306,28 +303,6 @@
   <div id="photoLightbox" class="lightbox-backdrop">
     <button type="button" id="btnCloseLightbox" class="lightbox-close" title="Close">✕</button>
     <img id="lightboxImg" src="" alt="Preview" class="lightbox-img" />
-  </div>
-
-  <!-- FORGOT PASSWORD MODAL -->
-  <div id="forgotPasswordModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-head">
-        <h2>ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸಿ (Reset Password)</h2>
-        <button type="button" onclick="closeModal('forgotPasswordModal')">✕</button>
-      </div>
-      <label for="fpMemberSelect">ಸದಸ್ಯರ ಹೆಸರು</label>
-      <select id="fpMemberSelect"></select>
-      <label for="fpMobileInput">ನೋಂದಾಯಿತ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (10 ಅಂಕಿ)</label>
-      <input type="tel" id="fpMobileInput" maxlength="10" placeholder="ಉದಾ: 9902763780" />
-      <label for="fpNewPasswordInput">ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ (ಕನಿಷ್ಠ 6 ಅಕ್ಷರ)</label>
-      <input type="password" id="fpNewPasswordInput" placeholder="ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ" />
-      <label for="fpConfirmPasswordInput">ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ (Confirm Password)</label>
-      <input type="password" id="fpConfirmPasswordInput" placeholder="ಮತ್ತೊಮ್ಮೆ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ" />
-      <button type="button" class="btn btn-gold" id="btnResetPasswordSubmit">ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಯಿಸಿ</button>
-      <p class="muted" style="margin-top:8px;">
-        ಗಮನಿಸಿ: ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಹೊಂದಿಕೆಯಾಗದಿದ್ದರೆ ಅಥವಾ ಸ್ಥಳೀಯ ದಾಖಲೆ ಇಲ್ಲದಿದ್ದರೆ Admin (ಶ್ರೀ ಲೋಹಿತ್ ಕುಮಾರ್.ಕೆ.ಕೆ / ಶ್ರೀ ಕೀರ್ತಿ.ಕೆ.ಎಸ್) ಅವರನ್ನು ಸಂಪರ್ಕಿಸಿ.
-      </p>
-    </div>
   </div>
 
   <div id="toast" class="toast"></div>
